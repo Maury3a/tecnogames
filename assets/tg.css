@@ -4,7 +4,7 @@
    COLOUR  white #ffffff ground, ink #111111, signal yellow #ffcc00 leads, pale yellow #fff6cc for active states, grey #6b6b6b for meta
    TYPE    Barlow 700/800 for headings and labels, Inter for text
    LAYOUT  3 columns from 1200px (index 270 / article / rail 300), 2 columns from 1000px, drawer index below; the 4:3 bottom screen gets a compact masthead */
-@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;700&family=Saira:wght@600;800&display=swap");
 :root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#5f5f5f;--line:#e6e6e6;--tint:#f6f6f4;--y:#ffcc00;--y2:#fff6cc;--yd:#8a6d00;--red:#c8331e;--fs:17px;--bar:56px;--side:270px;--rail:300px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--bar) + 14px);-webkit-text-size-adjust:100%}
@@ -191,3 +191,11 @@ figure.shot{text-align:center}figure.shot img{width:auto;max-width:100%;max-heig
 .cover img{object-position:55% 30%}.card .art img{object-position:80% 35%}.rcover img{object-position:70% center}
 figure.box-art .art{aspect-ratio:1093/600}
 @media (max-height:540px) and (orientation:landscape){figure.box-art .art{aspect-ratio:16/7}figure.box-art .art img{object-position:80% 30%}}
+
+/* brand: traced TG mark + wordmark, black on the yellow masthead */
+.brand{font-size:19px;gap:10px}.brand .mark{width:36px;height:36px;flex:none}
+.wm{font-family:Saira,Barlow,system-ui,sans-serif;font-size:1em;letter-spacing:.2em;line-height:1;text-transform:uppercase;color:#111;white-space:nowrap}
+.w1{font-weight:600}.w2{font-weight:800}
+@media (max-width:440px){.brand{font-size:15px;gap:7px}.brand .mark{width:28px;height:28px}.wm{letter-spacing:.12em}}
+@media (max-height:540px) and (orientation:landscape){.brand{font-size:17px}.brand .mark{width:30px;height:30px}}
+.wm{padding-top:.14em}
