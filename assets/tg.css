@@ -199,3 +199,25 @@ figure.box-art .art{aspect-ratio:1093/600}
 @media (max-width:440px){.brand{font-size:15px;gap:7px}.brand .mark{width:28px;height:28px}.wm{letter-spacing:.12em}}
 @media (max-height:540px) and (orientation:landscape){.brand{font-size:17px}.brand .mark{width:30px;height:30px}}
 .wm{padding-top:.14em}
+
+/* boss fights: collapsible cards, "Pelea contra boss: X" with + / − */
+details.boss{margin:22px 0;border:2px solid #111;border-radius:10px;overflow:hidden;background:var(--bg)}
+details.boss>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px 10px 16px;background:#111;color:#fff;font:800 clamp(17px,2.2vw,20px)/1.2 Barlow,sans-serif;-webkit-tap-highlight-color:transparent}
+details.boss>summary::-webkit-details-marker{display:none}
+details.boss>summary::after{content:"+";flex:none;margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font:800 26px/1 Barlow,sans-serif}
+details.boss[open]>summary::after{content:"−"}
+details.boss>summary:hover{background:#262626}
+details.boss>summary:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+details.boss .bk{color:var(--y);white-space:nowrap}
+details.boss .bn{min-width:0}
+details.boss.mini{border-color:#555}
+details.boss.mini>summary{background:#3a3a3a}
+details.boss.mini>summary:hover{background:#4a4a4a}
+.bbody{padding:14px 16px 8px;border-top:4px solid var(--y)}
+.bstats{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0 0 6px;padding:12px 14px;border-radius:8px;background:var(--tint);font-size:15px}
+.bstats dt{color:var(--soft)}
+.bstats dd{margin:0;font-weight:700}
+.bh{margin:16px 0 4px;font:800 16px Barlow,sans-serif;padding-left:10px;border-left:5px solid var(--y)}
+.bbody ul,.bbody ol{margin:4px 0 10px;padding-left:1.35em}
+.bbody li{margin:5px 0}
+@media (max-width:600px){.bstats{grid-template-columns:minmax(0,1fr)}.bstats dt{margin-top:4px}}

@@ -205,7 +205,7 @@
   const index = [];
   chapters.forEach(ch => {
     let anchor = ch.id, sub = '';
-    ch.querySelectorAll('.walk h3, .walk p, .walk li, .walk td, aside.box p, aside.box h4, .facts dd').forEach(el => {
+    ch.querySelectorAll('.walk h3, .walk p, .walk li, .walk td, .walk dd, details.boss > summary, aside.box p, .facts dd').forEach(el => {
       if (el.tagName === 'H3' && el.id) { anchor = el.id; sub = el.textContent; return; }
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) index.push({ ch: ch, a: anchor, sub: sub, t: t, n: norm(t) });
@@ -240,6 +240,7 @@
     const hits = []; let node;
     while ((node = walker.nextNode())) { const i = norm(node.nodeValue).indexOf(nq); if (i >= 0) hits.push([node, i]); }
     hits.forEach(([n, i]) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + q.length); const m = document.createElement('mark'); m.className = 'hl'; try { r.surroundContents(m); } catch (e) { /* split node */ } });
+    current.querySelectorAll('mark.hl').forEach(m => { const d = m.closest('details'); if (d) d.open = true; });
     const first = current.querySelector('mark.hl'); if (first) first.scrollIntoView({ block: 'center' });
   }
 
