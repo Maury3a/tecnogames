@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Walkthrough completo de Star Ocean (Super Famicom) en español: ruta, cofres, jefes, personajes reclutables y decisiones.">
+<meta name="theme-color" content="#06080e">
+<title>Star Ocean · Tecnogames</title>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/tg.css">
+</head>
+<body data-guide="star-ocean" data-title="Star Ocean · Tecnogames" data-updated="5 de diciembre de 2026" data-total="16">
+<header class="top">
+  <button class="ib menu-btn" id="menu" aria-label="Índice de la guía" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../../"><img src="../../assets/logo.svg" alt=""><span>Tecnogames</span></a>
+  <span class="sp"></span>
+  <button class="ib" id="fsm" aria-label="Texto más pequeño"><svg viewBox="0 0 24 24"><path d="M4 18l4-11 4 11M5.5 14h5M15 12h6"/></svg></button>
+  <button class="ib" id="fsp" aria-label="Texto más grande"><svg viewBox="0 0 24 24"><path d="M3 19l5-14 5 14M5 14h6M18 9v6M15 12h6"/></svg></button>
+  <button class="ib" id="sbtn" aria-label="Buscar en la guía" aria-controls="sbox" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+</header>
+<div class="sbox" id="sbox" role="search">
+  <label for="sin">Busca un objeto, un jefe, un pueblo o un personaje</label>
+  <input id="sin" type="search" placeholder="Ej.: Ocarina, Black Widow, Tataroy…" autocomplete="off">
+  <ul class="sres" id="sres"></ul>
+</div>
+<div class="ghead">
+  <div class="gh-in">
+    <div class="cover" data-scene="cover"></div>
+    <div><p class="gh-k">Guía y walkthrough · Super Famicom</p><p class="gh-t">Star Ocean</p><p class="gh-d">16 capítulos · personajes reclutables · todos los cofres</p></div>
+  </div>
+  <nav class="tabs" aria-label="Secciones de la guía">
+    <a href="#inicio" data-tab="inicio">Inicio</a>
+    <a href="#intro" data-tab="walk">Walkthrough</a>
+    <a href="#personajes" data-tab="personajes">Personajes</a>
+    <a href="#inicio-imperdibles" data-tab="imperdibles">Imperdibles</a>
+    <a href="#fuentes" data-tab="fuentes">Créditos</a>
+  </nav>
+</div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Índice de la guía">
+  <h2>Índice de la guía</h2>
+  <div class="prog"><span id="progtext">Progreso</span><div class="meter"><i id="progbar"></i></div></div>
+  <ul class="toc" id="toc"></ul>
+</nav>
+<main id="main">
+
+<section class="ch" id="inicio" data-n="★" data-short="Inicio de la guía" data-group="Comienzo" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Inicio</p>
+<h2>Todo lo que necesitas para terminar Star Ocean</h2>
+<p class="sum">Ruta completa desde el asalto a Clatos hasta la Torre Revorse y el contenido posterior al final, con todos los cofres, las decisiones que cambian el grupo y una ficha para cada jefe.</p>
+<div class="meta"><span>Capítulos: <b>16</b></span><span>Nombres: <b>traducción de DeJap</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="so"></div><figcaption>Ilustración: Planeta sobre un océano de estrellas</figcaption></figure>
+<p><a class="cta" id="continue" href="#intro" hidden>Seguir por <b>Prólogo</b></a></p>
+<div class="start-grid">
+  <a href="#intro"><b>Empezar</b><span>Capítulo 1: el asalto a Clatos y la epidemia de Cool.</span></a>
+  <a href="#personajes"><b>Personajes</b><span>Quién se une, dónde y qué decisiones lo impiden.</span></a>
+  <a href="#inicio-imperdibles"><b>Imperdibles</b><span>Objetos y momentos que solo pasan una vez.</span></a>
+</div>
+<div class="walk">
+<h3 id="inicio-uso">Cómo usar esta guía</h3>
+<ul>
+<li>Abre el menú <kbd>☰</kbd> para saltar a cualquier capítulo o apartado. Cada capítulo ocupa su propia página.</li>
+<li>Los tesoros aparecen en <span class="it" style="pointer-events:none">dorado</span>. Tócalos para marcarlos como recogidos: la guía recuerda lo que llevas en este dispositivo.</li>
+<li>Al final de cada capítulo puedes marcarlo como completado y ver cuántos tesoros te faltan.</li>
+<li>La lupa busca en toda la guía. Los botones <kbd>A</kbd> cambian el tamaño del texto.</li>
+<li>Con teclado: <kbd>←</kbd> <kbd>→</kbd> cambian de capítulo, <kbd>/</kbd> abre el buscador y <kbd>M</kbd> el menú. Con mando: <kbd>L1</kbd> <kbd>R1</kbd> cambian de capítulo, <kbd>Start</kbd> abre el menú, <kbd>Select</kbd> el buscador y la cruceta desplaza el texto.</li>
+</ul>
+<h3 id="inicio-imperdibles">Lo que no puedes perderte</h3>
+<ul>
+<li><b>La Ocarina</b>, en el muelle de Portmis justo después de rescatar a la chica gata de la Guarida de Velcant. Es la única oportunidad de conseguirla y sin ella no podrás reclutar a Perisie.</li>
+<li><b>La decisión de Hot</b>: Cius y Ashlay no pueden estar juntos en el grupo, y si te llevas a Fear al principio pierdes su habilidad secreta God of War.</li>
+<li><b>El Templo de Parj</b>: si te lo saltas, no podrás conseguir ni a Joshua ni (en algunas rutas) a Marvel.</li>
+<li><b>Los Charm de Milly</b>: solo te los regala si se unió en Ecdart. Si vuelve en Sylvalant, tendrás que fabricarlos.</li>
+<li><b>El palacio de Moore</b>: hazlo de una sentada. Si sales a mitad, pierdes los tesoros que llevabas recogidos.</li>
+<li><b>El Laboratorio del Tiempo y el Espacio</b> tiene un punto sin retorno antes del jefe. Prepara antes la creación de objetos y unos cuantos Stone Charm.</li>
+</ul>
+<h3 id="inicio-nombres">Nombres en la versión original y en el remake</h3>
+<p>Esta guía usa los nombres de la traducción de DeJap para Super Famicom. Si juegas al remake (First Departure o First Departure R), los personajes se llaman así:</p>
+<div class="tbl"><table>
+<thead><tr><th>SNES (DeJap)</th><th>Remake</th><th>SNES (DeJap)</th><th>Remake</th></tr></thead>
+<tbody>
+<tr><td>Ratix</td><td>Roddick</td><td>Ashlay</td><td>Ashlay</td></tr>
+<tr><td>Milly</td><td>Millie</td><td>Fear</td><td>Phia</td></tr>
+<tr><td>Dorn</td><td>Dorne</td><td>Joshua</td><td>Ioshua</td></tr>
+<tr><td>Ronixis</td><td>Ronyx</td><td>Marvel</td><td>Mavelle</td></tr>
+<tr><td>Iria</td><td>Ilia</td><td>Tinek</td><td>TT</td></tr>
+<tr><td>Cius</td><td>Cyuss</td><td>Perisie</td><td>Pericci</td></tr>
+</tbody></table></div>
+<p>El remake cambia algunos mapas y añade contenido, así que las rutas al detalle pueden no coincidir.</p>
+<h3 id="inicio-glosario">Términos rápidos</h3>
+<ul>
+<li><b>PA (Acción Privada)</b>: pulsa <kbd>Y</kbd> en el mapa, delante de una ciudad, y al entrar el grupo se separará. Así puedes hablar con cada personaje a solas. Las PA suben o bajan la afinidad entre ellos y desbloquean regalos y escenas.</li>
+<li><b>Talento Originality</b>: es uno de los talentos más valiosos. Si un recluta no lo trae de serie, merece la pena repetir su reclutamiento hasta que lo tenga.</li>
+<li><b>Objetos «?»</b>: hierbas, gemas o armas sin identificar. Se identifican con la habilidad correspondiente.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="ch" id="intro" data-n="1" data-short="Prólogo" data-group="Comienzo">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 1</p>
+<h2>Prólogo: Clatos, Cool y Mount Metox</h2>
+<p class="sum">Ratix, Milly y Dorn defienden Clatos de unos ladrones, descubren una epidemia en Cool y suben al Mount Metox en busca de una cura. Allí conocen a la tripulación de la Calnus.</p>
+<div class="meta"><span>Grupo: <b>Ratix, Milly, Dorn</b></span><span>Dificultad: <b>muy baja</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="intro"></div><figcaption>Ilustración: Aldea al amanecer bajo una montaña</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Thief, Boss Baird, Wolfhound, Little Bunny, Funny Thief, Killer Bee, Fellworm</dd>
+<dt>Objetos</dt><dd>200 Fol, Blueberry ×2, Blackberry, Flare Bomb, Resurrect Bottle, Savory ×2, Ruby</dd>
+<dt>Accesorios</dt><dd>Talisman, Necklace</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="intro-escena">La escena de apertura</h3>
+<p>El juego arranca con una nave que termina su misión de exploración y regresa a casa, hasta que una enorme ola de energía desconocida la sacude por sorpresa. Esta secuencia está en inglés con subtítulos en japonés, y el homenaje a Star Trek salta a la vista. No tienes que hacer nada: deja que corra.</p>
+
+<h3 id="intro-ladrones">Ladrones en Clatos</h3>
+<p>Antes de salir de la primera habitación, baja hasta el borde inferior de la pantalla: ahí te esperan una <span class="it">Blackberry</span>, una <span class="it">Flare Bomb</span> y una <span class="it">Resurrect Bottle</span>. No los necesitarás hasta dentro de un buen rato.</p>
+<p>Al salir de casa, unos ladrones asaltan el pueblo. Solo luchan Ratix y Dorn, y los combates empiezan cuando te acercas a uno. Primero vienen dos parejas de Thief; machacar el botón de ataque basta, y a veces sueltan Blueberries. Después llega el último grupo: tres Thief más su cabecilla, Boss Baird. La táctica es la misma.</p>
+
+<h3 id="intro-clatos">Clatos a la mañana siguiente</h3>
+<p>Tras la merienda, Ratix amanece en su casa. Sal y camina hacia el sur: detrás de un arbusto alto se esconde un cofre con un <span class="it">Talisman</span>. Equípaselo a Ratix.</p>
+<p>Ya puedes pasear por el pueblo y hasta salir por el norte o por el sur, pero las tiendas siguen cerradas y te conviene esperar a tener al grupo completo. Para avanzar, vuelve al cuartel de la patrulla, la casa de arriba a la derecha donde empezó todo.</p>
+
+<h3 id="intro-cool">Camino de Cool</h3>
+<p>El anciano os cuenta que en Cool, al norte, se ha desatado una epidemia. Después de la escena llega una paloma mensajera con malas noticias para Milly, que sale corriendo. Aunque parezca que se va al sur, va hacia el norte: síguela fuera del pueblo. Los enemigos del camino son muy débiles. Por esta zona Ratix aprende <b>Rift Wave</b>, una técnica de corto alcance que puedes gastar sin miedo, porque en Cool recuperarás los MP.</p>
+<p>A la derecha del camino verás una nave estrellada; de momento no puedes hacer nada con ella. Para recoger todo lo que hay en la ruta:</p>
+<ol>
+<li>En el primer cruce, desvíate al norte para coger un <span class="it">Savory</span> y vuelve para seguir hacia el oeste.</li>
+<li>En las escaleras, tuerce a la derecha y baja: hay una <span class="it">Blueberry</span>. Vuelve arriba.</li>
+<li>Sigue al oeste hasta una losa de piedra. Un poco más a la izquierda, unos escalones bajan a la playa; al sur de la arena hay otro <span class="it">Savory</span>.</li>
+<li>Vuelve a la losa y sube hacia el norte para encontrar <span class="it">200 Fol</span>. Regresa a la losa y continúa a la derecha.</li>
+<li>En la pantalla siguiente, en el cartel, toma el camino de arriba a la derecha. Justo antes de entrar en Cool, sal un momento a la izquierda para coger un <span class="it">Ruby</span>.</li>
+</ol>
+<p>Dentro del pueblo, sigue a Milly hasta la segunda casa. Tras la escena volverás a Clatos con Ratix y Milly. Dorn está a la izquierda del cuartel de la patrulla y se une en cuanto hablas con él. El siguiente objetivo es Mount Metox, donde está la cura.</p>
+
+<h3 id="intro-sur">Desvío opcional: el sur de Clatos</h3>
+<p>Antes de subir a la montaña merece la pena darse una vuelta por el sur del pueblo, ahora que Milly también lucha. Nada más salir hay un cofre a la vista con una <span class="it">Blueberry</span>. Ve a la izquierda, sube las escaleras y rodea hasta bajar a la arena. Pégate a la orilla y avanza a la derecha para encontrar un <span class="it">Necklace</span>.</p>
+<aside class="box"><p class="lab">Consejo</p><p>Pasa el Talisman a Milly y deja el Necklace para Ratix.</p></aside>
+<p>No hay nada más aquí. Vuelve al pueblo y regresa a Cool.</p>
+
+<h3 id="intro-metox">Mount Metox</h3>
+<p>Sal de Cool por la esquina superior izquierda, hacia el norte. Al ir al norte y luego a la derecha, dos Fellworms os cortan el paso en un combate obligatorio. Son flojos, y Milly cura sola cuando a alguien le baja la vida.</p>
+<p>Tras una escena corta, sigue el sendero hasta la cumbre. Las Killer Bee molestan un poco y aparecen más Fellworms al azar, pero nada serio. En un claro con flores cerca de la cima toca otro combate obligatorio contra dos Fellworms y otra escena breve.</p>
+<aside class="warn box"><p class="lab">Antes de seguir</p><p>Quítale el equipo a Dorn: dentro de poco dejará el grupo y lo que lleve puesto se irá con él.</p></aside>
+<p>En lo alto de la siguiente pantalla, dos desconocidos se materializan delante de vosotros: Ronixis e Iria. Os invitan a subir a su nave, la Calnus.</p>
+
+<h3 id="intro-calnus">A bordo de la Calnus</h3>
+<p>Iria os enseña la nave como invitada. La distribución es esta:</p>
+<ul>
+<li><b>Planta médica</b>: subiendo por el lado izquierdo de la cinta transportadora llegas a las cápsulas del ascensor. Al norte está la sala del teletransportador.</li>
+<li><b>Cápsula izquierda</b>: sube al puente, donde está Ronixis.</li>
+<li><b>Cápsula derecha, una planta abajo</b>: hacia abajo está la sala de holocubierta, que recrea Roak pero no tiene nada que hacer; hacia arriba, su sala de control.</li>
+<li><b>Más abajo</b>: los camarotes de la tripulación, con quien puedes hablar, y la planta de acceso a la nave.</li>
+</ul>
+<p>Cuando Ronixis llame a Iria, vuelve a la sala médica. Tras la conversación salta una alarma: corre hacia el norte hasta la plataforma del teletransportador. Por el camino hay dos combates contra parejas de Fellworm; con Rift Wave acabas antes.</p>
+<p>Ya con Ratix, coge la cápsula izquierda hasta el puente para ver una escena muy larga.</p>
+<aside class="warn box"><p class="lab">Muy importante</p><p>En cuanto recuperes el control, quítales todo el equipo a Milly y a Ronixis. Te vendrá de maravilla en el siguiente capítulo.</p></aside>
+<p>Después vuelve al puente (planta principal, cápsula izquierda). Tras otra escena, empieza la aventura de verdad.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="pasado" data-n="2" data-short="El pasado" data-group="Comienzo">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 2</p>
+<h2>El pasado: Clatos, Hot y Portmis</h2>
+<p class="sum">Ratix e Iria aparecen trescientos años atrás sin armas ni ropa adecuada. Toca vestirse, conseguir dinero con un encargo y decidir quién os acompaña.</p>
+<div class="meta"><span>Grupo: <b>Ratix, Iria (+ Cius)</b></span><span>Decisión: <b>Cius, Ashlay o Fear</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="pasado"></div><figcaption>Ilustración: Aldea al atardecer y un cruce de caminos</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Funny Thief, Slime, Little Bunny, Fellworm, Bandit, Bushwhacker, Assassin Bug</dd>
+<dt>Objetos</dt><dd>1.220 Fol en total, ?Herb (Mandrake), Blackberry, Flare Bomb, Resurrect Bottle ×2, Spectacles ×2, Spell Potion</dd>
+<dt>Armas</dt><dd>Knuckle, Long Sword</dd>
+<dt>Objetos clave</dt><dd>Pass</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="pasado-ropa">Ropa para Iria</h3>
+<p>Ratix despierta al sur de Clatos junto a Iria, que se da cuenta de que su uniforme llamaría demasiado la atención. Responde lo que quieras: el resultado es el mismo, y Ratix tiene que conseguirle ropa. Los cofres que no abriste en el futuro siguen aquí.</p>
+<p>Antes de nada, ve al extremo derecho del pueblo, junto a los árboles. Arriba hay una <span class="it">Blackberry</span>, abajo unas <span class="it">Spectacles</span> y cerca de ese cofre <span class="it">420 Fol</span>.</p>
+<p>La ropa se consigue de una de estas tres formas:</p>
+<ul>
+<li><b>Robarla</b>: acércate al tendedero del lado este y escoge la primera opción.</li>
+<li><b>Pedirla</b>: entra en la casa al norte del tendedero y habla con la anciana; con la primera opción te la regala.</li>
+<li><b>Comprarla</b>: en la tienda al sur del tendedero, habla con el hombre rubio de arriba, pregunta por la ropa (primera opción) y págala por 10 Fol (primera opción otra vez).</li>
+</ul>
+<p>Vuelve al sur del pueblo y Iria se cambiará y volverá al grupo. Aquí ya puedes hacer tu primera PA si quieres. No gastes nada en las tiendas.</p>
+
+<h3 id="pasado-hot">Hot</h3>
+<p>Ve al norte hacia Hot. El camino es el mismo de antes, sin la nave estrellada, y no aparecen monstruos, cosa de agradecer porque vais desarmados.</p>
+<p>Al llegar verás una escena entre un hombre corpulento y un vendedor de armas. Ve a la izquierda y luego arriba: a tu derecha hay un cofre con una <span class="it">Flare Bomb</span>. En la posada vuelves a cruzarte con el grandullón, sin más consecuencias.</p>
+<p>A la derecha de la posada está <b>Raddle el Viajero</b>, que se ha perdido camino de Portmis.</p>
+<aside class="choice box"><p class="lab">Decisión</p><p>Dile que vaya al <b>norte</b> (primera respuesta). Más adelante te lo agradecerá con un regalo.</p></aside>
+<p>Al este de Raddle hay una tienda, y más allá la tienda de habilidades. En su extremo izquierdo, el dependiente del centro vende tres paquetes de habilidades por 1.000 Fol en total: cómpralos todos.</p>
+<aside class="box"><p class="lab">Imprescindible</p><p>Enséñale <b>Gale</b> a cualquier personaje. Con ella podrás correr manteniendo pulsado el botón de cancelar, y más adelante la necesitarás para echar puertas abajo.</p></aside>
+<p>Reparte el resto de habilidades como prefieras y habla con el dependiente de la entrada, <b>Badam</b>. Te ofrece tres opciones: la (1) avanza la historia, la (2) cancela y la (3) abre la tienda. Con la (1) te propone un trabajo que no puedes aceptar porque no tenéis armas.</p>
+<p>Vuelve a la entrada del pueblo y habla con el vendedor de armas, que te ofrece una por 20 Fol. Al intentar comprarla, el grandullón interviene, te avisa de que es un timador y se marcha. Es buen momento para salir y guardar.</p>
+
+<h3 id="pasado-cius">Cius y el pase</h3>
+<p>Vuelve con Badam: el trabajo se lo ha quedado el hombre corpulento, que entra y se presenta como <b>Cius</b>. Accede a llevar a Ratix y a Iria con él. Para llegar a Portmis hace falta un pase, que estará listo al día siguiente. Mientras tanto recibes <span class="it">200 Fol</span>, una <span class="it">Long Sword</span> y un <span class="it">Knuckle</span>.</p>
+<aside class="box"><p class="lab">Consejo</p><p>Si el asistente de equipo está activado, se equiparán solos. Conviene desactivarlo: más adelante resulta pesado.</p></aside>
+<p>Si piensas quedarte con Cius, mira en su pantalla de estado si tiene el talento <b>Originality</b>. Si no lo tiene, quizá quieras reiniciar y repetir hasta que salga. Asígnale habilidades y, si te guardaste la Robe de Milly, pónsela: protege más que su armadura.</p>
+<p>Duerme en la posada (es obligatorio) y a la mañana siguiente habla con Badam para recibir el <span class="it">Pass</span>.</p>
+
+<h3 id="pasado-metox">Otra vez por Mount Metox</h3>
+<p>Sal por arriba a la izquierda, junto a Mount Metox. Desde ahora sí aparecen monstruos, también camino de Clatos, aunque con las armas nuevas no deberían ser un problema.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>Iria es frágil: dale el Talisman. Los <b>Bandit</b> envenenan, así que lleva Aquaberries. Y en cada combate acaba primero con los <b>Slime</b>, que pegan fuerte y se dividen en dos.</p></aside>
+<p>En la primera pantalla grande de la montaña hay un manantial que cura por completo: es el mejor sitio para subir niveles. Cuando estés listo, ve a la izquierda, hacia donde conociste a Ronixis e Iria; subiendo, a tu derecha hay una <span class="it">Resurrect Bottle</span>. Al llegar, desvíate a la izquierda hacia una zona nueva.</p>
+<p>Por el camino verás un cofre con una <span class="it">?Herb (Mandrake)</span>; todavía no puedes identificarla. Sigue subiendo hasta el mapa del mundo, y cuidado con los Bushwhacker, que pegan rápido y fuerte.</p>
+<ol>
+<li>En el poste indicador, el oeste está cortado: ve al este.</li>
+<li>En el cruce, baja para coger una <span class="it">Resurrect Bottle</span> y vuelve arriba.</li>
+<li>Antes del puente, toma el sendero de la izquierda hacia abajo: hay <span class="it">380 Fol</span>.</li>
+<li>Cruza el puente hacia la izquierda. El siguiente puente no lleva a ninguna parte, así que ve al norte y busca unas <span class="it">Spectacles</span> detrás de una roca.</li>
+<li>Sigue al norte hasta Portmis.</li>
+</ol>
+
+<h3 id="pasado-portmis">Portmis</h3>
+<p>Busca a Raddle por el pueblo: si le indicaste bien el camino, te da una <span class="it">Spell Potion</span>. En la tienda de habilidades compra todo y sube las habilidades que mejoran atributos hasta que empiecen a costar 7 SP o más. Ya puedes identificar la ?Herb.</p>
+<p>En la armería de arriba a la derecha recoge el encargo de Badam. Compra todas las armas y armaduras que podáis usar y gasta lo que sobre en objetos de curación.</p>
+
+<h3 id="pasado-decision">El pago de Badam y la gran decisión</h3>
+<p>Vuelve a Hot y entrega el encargo a Badam para cobrar <span class="it">600 Fol</span>. Al salir de la tienda, Cius te pregunta qué vais a hacer.</p>
+<aside class="choice box"><p class="lab">Decisión: ¿te quedas con Cius?</p>
+<p><b>(1)</b> Cius se une para siempre. <b>(2)</b> Te habla de la entrada a las Ruinas de Metox y te vuelve a preguntar. <b>(3)</b> Se marcha para siempre.</p>
+<p>Si lo dejas ir, pronto podrás reclutar a <b>Ashlay</b> o a <b>Fear</b>. Cius y Ashlay nunca pueden estar juntos en el grupo. A Fear puedes conseguirla también mucho más tarde, pero si te la llevas ahora perderás su habilidad secreta <b>God of War</b>.</p></aside>
+<p>De vuelta a Portmis, si Cius va contigo y le preguntaste por el tesoro, te señalará la entrada a las Ruinas de Metox.</p>
+<aside class="warn box"><p class="lab">No entres todavía</p><p>Los monstruos de las Ruinas de Metox son demasiado fuertes para ti ahora mismo. Si vas sin Cius, aprovecha para subir un par de niveles junto al manantial de la montaña.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="velcant" data-n="3" data-short="Guarida de Velcant" data-group="Comienzo">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 3</p>
+<h2>La Guarida de Velcant</h2>
+<p class="sum">Los piratas tienen bloqueadas las rutas marítimas desde Portmis. Hay que asaltar su guarida, aprender a usar la Flint Stone contra el gas y rescatar a una prisionera muy especial.</p>
+<div class="meta"><span>Nivel recomendado: <b>10-11 con Cius, 12-15 sin él</b></span><span>Debilidad clave: <b>fuego</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="velcant"></div><figcaption>Ilustración: Guarida pirata en un islote, de noche</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Bushwhacker, Kobold, Little Bunny, Wolfhound, Velcant, Robber Axe, Velcant Boss</dd>
+<dt>Objetos</dt><dd>Aquaberry, Blackberry, Blueberry ×2, Lavender, Liqueur Bottle ×2, Magic Card, Magic Color, Rainbow Diamond, Resurrect Bottle, Sapphire ×2</dd>
+<dt>Accesorios</dt><dd>Flint Stone, Ocarina, Reverse Doll, Saint Elmo</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="velcant-ben">El marinero Ben</h3>
+<p>En Portmis, entra en el muelle de la izquierda y habla con Ben, el marinero de la parte de arriba. Te cuenta que los piratas tienen asaltadas las rutas y te da tres opciones: la (2) te deja volver más tarde y la (3) te pide esperar veinte días, aunque dormir veinte veces en la posada no cambia nada. Tarde o temprano tendrás que escoger la <b>(1)</b>, que te da acceso al barco de la derecha y te lleva a la guarida.</p>
+<p>Antes de zarpar, equípate con lo mejor de la armería de Portmis y llena la bolsa de bayas. El barco que tienes a la espalda te devuelve a Portmis cuando quieras.</p>
+
+<h3 id="velcant-consejos">Cómo afrontar la guarida</h3>
+<p>Con el nivel recomendado y bien equipado, casi todo cae sin esfuerzo. La excepción son los <b>Velcant</b>: más de 2.000 HP, mucha evasión y golpes durísimos. Por suerte aparecen poco y son débiles al fuego, así que <b>Blaze Sword</b> de Ratix les hace mucho daño. Empieza a subir algunas habilidades de combate y, si puedes, las de escuela hasta nivel 2.</p>
+<p>Hay muchas puertas de madera. Unas se abren al tocarlas y otras hay que embestirlas corriendo: mantén el botón de carrera (necesitas Gale al menos a nivel 1 en alguien) y pulsa hacia la puerta. Con un paso de carrerilla basta, y tres embestidas la derriban.</p>
+
+<h3 id="velcant-p1">Primera y segunda planta</h3>
+<p>Entra por la puerta de la derecha y sigue recto hasta una <span class="it">Lavender</span>. Vuelve (el pasillo de la derecha es un callejón). La puerta de la izquierda da a una sala llena de gas: déjala para luego. Derriba la puerta central, justo encima de la entrada, y sube.</p>
+<p>En la segunda planta, la derecha también está bloqueada por gas, así que baja. Ve a la derecha y entra por la puerta para coger una <span class="it">Blackberry</span> y una <span class="it">Aquaberry</span>, y un poco más a la derecha hay una <span class="it">Resurrect Bottle</span>. Vuelve a la izquierda y baja hasta una puerta cerrada. El interruptor que la abre está a la derecha. Crúzala y sigue hasta la tercera planta.</p>
+
+<h3 id="velcant-flint">El primer jefe y la Flint Stone</h3>
+<p>A la derecha hay un aparato que te convierte en una bola de luz: es tu <b>primer punto de guardado</b>. Guarda, derriba la puerta y sube.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Robber Axe, Bushwhacker y compañía</h4>
+<p>El Bushwhacker no preocupa. El <b>Robber Axe</b> tiene poca vida pero golpea con muchísima fuerza: acaba con él lo primero y mantén a Iria lejos, arriba o abajo del todo en la formación. Después limpia al resto y cúrate con Blueberries.</p>
+<p class="rw">Recompensa: <span class="it">Flint Stone</span></p></aside>
+<p>En los cofres de la sala hay un <span class="it">Rainbow Diamond</span>, una <span class="it">Liqueur Bottle</span> y un <span class="it">Sapphire</span>.</p>
+<p>Equipa la Flint Stone a alguien: ahora el botón A lanza chispas que destruyen el gas de la guarida.</p>
+<aside class="warn box"><p class="lab">Ojo con el gas</p><p>Dispara siempre desde fuera de la nube. Si estás dentro cuando la destruyes, los HP del grupo caen a 1.</p></aside>
+<p>Baja a la primera planta y quema el gas de la sala de la izquierda: se abre un paso con una <span class="it">Blueberry</span> y una <span class="it">Liqueur Bottle</span>. Es buen momento para volver a Portmis a curarte y comprar.</p>
+
+<h3 id="velcant-p2">Hacia el fondo de la guarida</h3>
+<p>En la segunda planta, quema el gas que hay arriba a la derecha de la puerta que antes estaba cerrada y sigue el pasillo que aparece.</p>
+<aside class="warn box"><p class="lab">No toques este gas</p><p>En la siguiente sala, no destruyas la nube de dentro.</p></aside>
+<p>Primero ve a la derecha y sube por la puerta para coger un <span class="it">Magic Color</span> y una <span class="it">Magic Card</span>. Vuelve a la izquierda y baja. Los pinchos de la derecha quitan 20 HP por paso y llevan al mismo sitio, así que evítalos y baja dos tramos de escaleras.</p>
+<p>Aquí hay otro punto de guardado. A la izquierda, quema el gas para llegar a una <span class="it">Blueberry</span>. Vuelve a la derecha y derriba la puerta de arriba y la siguiente. A la izquierda solo hay callejones, así que ve a la derecha; ignora también las puertas de tu izquierda. La puerta que tienes justo encima, a la derecha, lleva al jefe.</p>
+<aside class="box"><p class="lab">Antes de entrar</p><p>Pon la inteligencia artificial de todos en «usar toda tu fuerza».</p></aside>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Velcant Boss y Velcant</h4>
+<p>Es un combate exigente: sin Cius conviene llegar al nivel 14-15. Los dos son débiles al fuego, así que las Flare Bombs y Blaze Sword funcionan bien. Si te ves atrapado entre los dos, Rift Wave te saca del apuro. Elimina primero al Velcant normal y después rodea al jefe por ambos lados. De vez en cuando grita y aparta a todo el grupo, pero sin su compañero eso apenas importa.</p>
+<p class="rw">Recompensa: Reverse Doll o Book of Hentai</p></aside>
+
+<h3 id="velcant-ocarina">La chica gata y la Ocarina</h3>
+<p>Sube por las escaleras de la izquierda. Tras la primera puerta hay otra <span class="it">Reverse Doll</span> y empezarás a oír una ocarina. La puerta siguiente guarda un <span class="it">Sapphire</span>. Al final del pasillo, a la izquierda, está la celda de una chica gata.</p>
+<p>La lleváis a Portmis, donde os hace una burla, sale corriendo y pierde algo brillante en el lado izquierdo del muelle.</p>
+<aside class="warn box"><p class="lab">¡Imprescindible!</p><p>Busca por donde corrió y recoge la <span class="it">Ocarina</span>. Es la única ocasión de conseguirla en todo el juego, y sin ella no podrás reclutar a Perisie.</p></aside>
+<p>Antes de dejar el puerto, habla con el chico de pelo azul que hay cerca para recibir el <span class="it">Saint Elmo</span>, un accesorio bastante útil.</p>
+
+<h3 id="velcant-ruta">¿Por dónde sigo?</h3>
+<ul>
+<li><b>Llevas a Cius</b>: <a href="#astral-cius">capítulo 4</a>.</li>
+<li><b>Quieres a Ashlay</b>: <a href="#astral-ashlay">capítulo 5</a>.</li>
+<li><b>Quieres a Fear</b>: <a href="#astral-fear">capítulo 6</a>.</li>
+<li><b>No quieres a ninguno</b>: puedes ir directo al <a href="#parj">Templo de Parj</a> o incluso a Van, aunque no es recomendable.</li>
+</ul>
+<aside class="choice box"><p class="lab">Consecuencias</p><p>En el Templo de Parj se consigue a <b>Joshua</b>. Con Cius, necesitas a Joshua para que <b>Marvel</b> se una. Con Fear pasa lo mismo, con una condición extra: o te quedas con Fear y Joshua, o se van los dos. Marvel se une siempre si llevas a Joshua o a Ashlay.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="astral-cius" data-n="4" data-short="Astral con Cius" data-group="Astral: elige tu ruta">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 4 · Ruta de Cius</p>
+<h2>Astral con Cius</h2>
+<p class="sum">Viaje al continente de Astral: Otanim, el pueblo de la arena, la cueva y el castillo, donde Fear os pide ayuda una noche contra un monstruo.</p>
+<div class="meta"><span>Nivel recomendado: <b>15 para la cueva</b></span><span>Jefe: <b>Black Widow</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="astral-cius"></div><figcaption>Ilustración: Castillo de Astral sobre el acantilado</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Robber Axe, Slime, Funny Thief, Sand Worm, Fudd, Armed Knight, Mandrake, Stroper, Pretty Bunny, Black Widow</dd>
+<dt>Objetos</dt><dd>1.200 Fol, 30 SP, ?Herb (Mandrake), ?Gem (Rune Metal), Aquaberry, Blackberry, Blueberry, Cinderella Vial, Crystal, Flare Bomb, Fresh Bottle, Iron, Resurrect Bottle, Sapphire ×2, Silver, Spectacles</dd>
+<dt>Accesorios</dt><dd>Luna Talisman, Necklace, Poison Charm ×2, Reverse Doll</dd>
+<dt>Armas</dt><dd>Claymore, Hard Knuckle, Long Sword +1, Saber</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="cius-otanim">Otanim</h3>
+<p>Ben ahora te lleva gratis a Astral; habla con él dos veces para zarpar. Para volver a Portmis, habla con el marinero de la parte de abajo del puerto.</p>
+<p>En Otanim, sube las escaleras: en la esquina superior derecha hay un <span class="it">Poison Charm</span> gratis. La tienda de habilidades vende <b>Technique 2</b>. Renueva el equipo de todos, porque el salto de atributos es grande.</p>
+<p>Dos curiosidades: un pintor retrata a Ratix o a Iria por 5 Fol, pero siempre entrega un garabato (Scribbles) que se vende por lo mismo, así que no pierdes nada. Y una señora vende un libro por 980 Fol que resulta ser un cómic sin ninguna utilidad (Stalkers Comic). En este pueblo hay una PA muy simpática.</p>
+
+<h3 id="cius-tatoroy">Camino de Tatoroy</h3>
+<p>Sal por el sur. Los únicos enemigos peligrosos son los <b>Robber Axe</b>: atacadlos de uno en uno entre todos. Los <b>Fudd</b> se dividen, así que no los dejes para el final.</p>
+<ol>
+<li>Una pantalla al sur, detrás de una roca, hay una <span class="it">?Herb (Mandrake)</span>.</li>
+<li>En el primer cruce ve a la izquierda (abajo no hay salida) y sigue arriba y a la izquierda cruzando el puente.</li>
+<li>Nada más entrar en la pantalla siguiente hay un cofre con una <span class="it">Blackberry</span>.</li>
+<li>Pasa otro puente y busca detrás del árbol grande una <span class="it">?Gem (Rune Metal)</span>.</li>
+<li>Ve a la izquierda y sube las escaleras hasta Tatoroy.</li>
+</ol>
+
+<h3 id="cius-arena">Tatoroy y la arena</h3>
+<p>En la esquina superior izquierda del pueblo hay una <span class="it">Resurrect Bottle</span>. Las tiendas repiten casi todo lo de Otanim, salvo el paquete <b>Battle 2</b>. Aquí vive Puffy, que te propone un mini-RPG, y está la arena de combates. Ratix solo debería superar sin problemas los dos primeros grupos.</p>
+<aside class="choice box"><p class="lab">Dos caminos al castillo</p><p><b>El rápido</b>: en el puerto al este del pueblo, el marinero de abajo te lleva a Astral por 80 Fol por persona. <b>El largo</b>: atravesar la cueva al oeste del pueblo. Es más duro, pero da buenos tesoros y los niveles que te van a hacer falta. Esta guía sigue el camino largo.</p></aside>
+
+<h3 id="cius-cueva">La cueva de Astral</h3>
+<p>Los <b>Armed Knight</b> aparecen constantemente y son duros. Sus bumeranes golpean a la ida y a la vuelta, y si te alcanzan las dos veces son 450 HP de daño. Llega con todo el grupo al menos a nivel 15.</p>
+<aside class="box"><p class="lab">Truco para subir de nivel</p><p>Fuera de Tatoroy, golpea una vez a un Fudd y deja que se multiplique. Cuando haya muchos, acaba con todos a la vez para llevarte mucha experiencia y Fol. Gástalo en Blackberries, porque dentro usarás técnicas sin parar. <b>Shock Sword</b> va de maravilla contra los caballeros, y los Slime a veces sueltan Blueberries.</p></aside>
+<p><b>Primer tramo.</b> Ve a la derecha dejando atrás la primera plataforma, sube la escalera, ve a la izquierda, baja otra escalera, sigue a la izquierda y baja un poco. Sube por la escala de mano para coger una <span class="it">Aquaberry</span> y una <span class="it">Blackberry</span>. Ignora el puente, que no lleva a ninguna parte. Desde aquí, arriba a la derecha, examina el cristal para conseguir un <span class="it">Sapphire</span>; en el grupo de cristales del extremo derecho hay otro <span class="it">Sapphire</span>, y bajando un poco una <span class="it">Blueberry</span>. El camino ancho de la izquierda es un callejón. Vuelve al principio (y al pueblo, si necesitas descansar).</p>
+<p><b>Segundo tramo.</b> En el cartel pequeño, pasa por debajo del puente hacia la izquierda y cambia de pantalla. Arriba hay un punto de guardado.</p>
+<ol>
+<li>Baja del todo y ve a la izquierda dejando atrás el caminito; tras la puertecita hay unas <span class="it">Spectacles</span>.</li>
+<li>Sal, ve a la izquierda y arriba, entra en esa puerta y pulsa el interruptor.</li>
+<li>Vuelve al punto de guardado y cruza la puerta que se ha abierto arriba.</li>
+<li>Ve a la izquierda y baja por la puerta. Abajo del todo, a la derecha y un poco hacia arriba, una puerta esconde <span class="it">1.200 Fol</span>.</li>
+<li>Vuelve a la entrada de esta planta y ve ahora todo a la derecha (sin bajar) hasta subir por una puerta. En los cristales de la izquierda hay un <span class="it">Crystal</span>. Sube la escalera y verás una escena corta.</li>
+</ol>
+<p><b>Tercer tramo.</b> Baja, cruza dos puertas y entra en la sala siguiente. Baja otra vez a por un <span class="it">Saber</span>, un <span class="it">Necklace</span> y una <span class="it">Fresh Bottle</span>. A la derecha hay dos puertas: coge la de arriba (la de abajo da la vuelta hasta aquí). A la derecha y arriba llegas a otro punto de guardado.</p>
+
+<h3 id="cius-interruptor">La sala del interruptor</h3>
+<p>Desde el punto de guardado, sube (a la izquierda se vuelve atrás). El interruptor controla las puertas de la sala principal, y cada pulsación abre un camino distinto:</p>
+<ol>
+<li><b>Antes de pulsarlo</b>: ve a la derecha, baja hasta la esquina inferior izquierda y entra por la puerta de abajo a la izquierda para coger una <span class="it">Claymore</span>.</li>
+<li><b>Primera pulsación</b>: baja, ve del todo a la derecha y sube. El cristal suelto de arriba a la derecha tiene un <span class="it">Silver</span>, y el cristal redondo pequeño a su izquierda, bajo el racimo de cristales, un <span class="it">Iron</span>. Sigue al norte, todo a la izquierda y arriba para coger un <span class="it">Hard Knuckle</span>.</li>
+<li><b>Segunda pulsación</b>: ve a la izquierda y arriba para coger una <span class="it">Flare Bomb</span>.</li>
+<li><b>Tercera pulsación</b>: ya puedes seguir todo recto hacia el norte.</li>
+</ol>
+<p>Llegarás a un punto de guardado con una <b>estatua dorada que restaura HP y MP</b>, perfecta para subir niveles. El camino de abajo a la derecha lo recorrerás pronto. Al norte está Astral, y puedes guardar justo antes de entrar.</p>
+
+<h3 id="cius-castillo">El pueblo de Astral</h3>
+<p>Tras la escena os alojáis en la posada y puedes elegir entre dormir o explorar. Explora primero. En la armería compra una o dos <b>Ring Mail</b> y un <b>Chinese Gi</b>, además de lo que os falte. Compra <b>Technique 3</b>, pero deja <b>Battle 3</b> para más tarde: solo trae Link Combo y Motormouth y ahora no compensa. Llena la bolsa de Blueberries y Blackberries y vete a dormir.</p>
+
+<h3 id="cius-noche">La misión nocturna con Fear</h3>
+<p>Te despiertan en plena noche. Sal por la parte inferior derecha del pueblo: <b>Fear</b> se une temporalmente, y sus dos cuchillas bumerán arrasan con todo lo de la zona.</p>
+<p>Desde la estatua dorada, toma el camino de abajo a la derecha. Por el camino, una puerta a la izquierda lleva a una sala con una <span class="it">Reverse Doll</span>. El sendero es largo; síguelo hasta un puente que baja. Ve a la izquierda (no subas), baja, sigue a la izquierda, cruza la puerta y ve a la derecha para encontrar un <span class="it">Poison Charm</span>.</p>
+<p>Vuelve a la sala principal. Arriba a la derecha hay una puerta de un solo sentido que te deja cerca del inicio de la cueva, junto a un punto de guardado. El monstruo está dos pantallas a la derecha.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Black Widow</h4>
+<p>Acaba primero con los <b>Stroper</b>, que se dividen y no quieres verte rodeado. La Black Widow se teletransporta, envenena y lanza una telaraña que alcanza a todo el grupo, aunque hace poco daño. Deja que Fear la ataque de lejos, que Ratix se encargue de los objetos y que los otros dos la machaquen por los lados.</p>
+<p class="rw">Recompensa: <span class="it">Long Sword +1</span></p></aside>
+
+<h3 id="cius-regalo">El regalo de Fear</h3>
+<p>Fear se despide tras el combate, pero os manda un mensajero con un regalo: una <span class="it">Cinderella Vial</span>, un <span class="it">Luna Talisman</span> y <span class="it">30 SP</span> para cada personaje. También os dice que el Templo de Parj podría tener pistas sobre vuestros amigos.</p>
+<aside class="choice box"><p class="lab">Decisión</p><p><b>(1)</b> Ir al Templo de Parj. <b>(2)</b> Saltártelo y viajar a Sylvalant. Ve a Parj: es la única forma de conseguir a Joshua y, con Cius en el grupo, también a Marvel.</p></aside>
+<p>Antes de partir, compra ya <b>Battle 3</b> si te llega el dinero y una <b>Ruby Wand</b> para Joshua. Sigue en el <a href="#parj">capítulo 7</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="astral-ashlay" data-n="5" data-short="Astral con Ashlay" data-group="Astral: elige tu ruta">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 5 · Ruta de Ashlay</p>
+<h2>Astral con Ashlay</h2>
+<p class="sum">El mismo continente que en la ruta de Cius, pero reclutando a Ashlay en la arena de Tatoroy. Aquí solo se explica lo que cambia.</p>
+<div class="meta"><span>Solo si <b>Cius se marchó</b></span><span>Jefe: <b>Black Widow</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="astral-ashlay"></div><figcaption>Ilustración: Castillo de Astral al anochecer</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos y tesoros</dt><dd>Idénticos a los de la <a href="#astral-cius">ruta de Cius</a>. Recoge los cofres siguiendo ese capítulo.</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="ashlay-ida">Otanim y el camino a Tatoroy</h3>
+<p>Todo igual que en la ruta de Cius: el viaje con Ben, el Poison Charm de Otanim, las compras y los tesoros del camino. Consúltalos en <a href="#cius-otanim">Otanim</a> y <a href="#cius-tatoroy">Camino de Tatoroy</a>.</p>
+
+<h3 id="ashlay-reclutar">Reclutar a Ashlay</h3>
+<ol>
+<li>Entra en la arena, cruza la puerta de la derecha y sube hasta arriba. Ashlay está justo encima de la pista, mirando los combates. Habla con él y se marchará.</li>
+<li>Vuelve abajo y participa en un combate de la arena. No hace falta ganarlo.</li>
+<li>Sal del pueblo y guarda.</li>
+<li>Vuelve a entrar y ve al puerto, al este. Ashlay te está esperando: acepta que se una y viajaréis en barco hasta el castillo de Astral.</li>
+</ol>
+<aside class="box"><p class="lab">Consejo</p><p>Ashlay llega mucho más fuerte que el resto y con dos técnicas aprendidas. Si no tiene el talento <b>Originality</b>, carga la partida que acabas de guardar y vuelve a buscarlo al puerto.</p></aside>
+
+<h3 id="ashlay-cueva">La cueva, a la vuelta</h3>
+<p>Ya en Astral, el camino rápido es salir por la derecha del puerto. Aun así, merece la pena volver en barco a Tatoroy (80 Fol por persona) y atravesar la cueva al oeste del pueblo por sus tesoros y la experiencia. Con Ashlay tienes fuerza suficiente para subir de nivel dentro. La ruta es idéntica a la de <a href="#cius-cueva">la cueva de Astral</a> y <a href="#cius-interruptor">la sala del interruptor</a>. La escena corta tras el Crystal solo aparece si no has ido antes a Astral en barco, y la Claymore no la puede usar nadie de tu grupo.</p>
+
+<h3 id="ashlay-warren">En casa de Warren</h3>
+<p>Esta vez, tras la escena, os alojáis en casa de Warren. Puedes explorar el pueblo antes de dormir. Ashlay no te acompaña, pero puedes espiar lo que habla con Ryas dentro de la mansión. Haz las mismas compras que en la ruta de Cius (Ring Mail, Chinese Gi, Technique 3 y bayas). Para dormir, métete en una de las camas del dormitorio de la derecha.</p>
+
+<h3 id="ashlay-noche">La noche del asalto</h3>
+<p>Os despiertan de madrugada. Sigue a Ashlay fuera de la habitación y, cuando recuperes el control, sal de la mansión. Persigue al asaltante hacia la derecha y hacia abajo, fuera del pueblo, y entra en la cueva. El recorrido hasta el jefe y sus tesoros son los mismos que en <a href="#cius-noche">la misión nocturna</a>: la Reverse Doll, el Poison Charm y el combate contra la <b>Black Widow</b>, que te da la <b>Long Sword +1</b>.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>Después del combate, Ashlay se va y Ratix e Iria tienen que volver solos atravesando toda la cueva. Si no la limpiaste antes, lo pasarás algo mal. La Long Sword +1 ayuda.</p></aside>
+
+<h3 id="ashlay-regalo">El regalo de Fear</h3>
+<p>De vuelta en el castillo, Fear os entrega el mismo regalo que en la otra ruta: <span class="it">Cinderella Vial</span>, <span class="it">Luna Talisman</span> y <span class="it">30 SP</span> por personaje. En la mansión de Ryas os habla del Templo de Parj.</p>
+<aside class="choice box"><p class="lab">Decisión</p><p><b>(1)</b> Templo de Parj o <b>(2)</b> Sylvalant. Con Ashlay, la única consecuencia de ir a Parj es conseguir a Joshua. Marvel se unirá igualmente.</p></aside>
+<p>Compra <b>Battle 3</b> si te llega y una <b>Ruby Wand</b>, y sigue en el <a href="#parj">capítulo 7</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="astral-fear" data-n="6" data-short="Astral con Fear" data-group="Astral: elige tu ruta">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 6 · Ruta de Fear</p>
+<h2>Astral con Fear</h2>
+<p class="sum">Si ni Cius ni Ashlay van contigo, una noche de alarma en el castillo os lleva hasta la celda de Fear. Aquí solo se explica lo que cambia.</p>
+<div class="meta"><span>Grupo: <b>Ratix e Iria</b></span><span>Sin <b>God of War</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="astral-fear"></div><figcaption>Ilustración: Castillo de Astral en alerta</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Robber Axe, Slime, Funny Thief, Sand Worm, Fudd, Armed Knight, Mandrake, Stroper</dd>
+<dt>Objetos</dt><dd>?Herb (Mandrake), ?Gem (Rune Metal), Resurrect Bottle</dd>
+<dt>Accesorios</dt><dd>Poison Charm ×2, Reverse Doll</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="fear-ida">Otanim, Tatoroy y el barco</h3>
+<p>Otanim y el camino a Tatoroy son iguales que en <a href="#cius-otanim">la ruta de Cius</a>. Para llegar al castillo, <b>coge el barco</b> en el puerto de Tatoroy (80 Fol por persona). Con solo Ratix e Iria, la cueva del oeste es demasiado dura.</p>
+<p>En Astral os alojáis en la posada. Explora y haz las compras de siempre (Ring Mail, Chinese Gi, Technique 3 y bayas) y vete a dormir.</p>
+
+<h3 id="fear-carcel">La fuga de Fear</h3>
+<ol>
+<li>De madrugada suenan las campanas y el pueblo se revoluciona.</li>
+<li>Ve al castillo y baja a la prisión del sótano: arriba a la derecha, rodea hacia la izquierda y baja las escaleras.</li>
+<li>Habla con el guardia para que te abra.</li>
+<li>Ve a la derecha y habla con Fear. Para avanzar, responde <b>2, 1 y 1</b>. Con otras respuestas la conversación termina, pero puedes volver a la celda y repetirla.</li>
+<li>Vuelve a la izquierda y abajo: Ratix deja fuera de combate al guardia.</li>
+<li>Regresa a la derecha para liberar a Fear, que se une al grupo. Apareceréis a las puertas de la cueva de Astral.</li>
+</ol>
+
+<h3 id="fear-cueva">La salida por la cueva</h3>
+<p>Sigue la misma ruta que en <a href="#cius-noche">la misión nocturna</a> para coger la <span class="it">Reverse Doll</span> y el <span class="it">Poison Charm</span>. En esta ruta no hay jefe: desde la sala principal, ve dos pantallas a la derecha y baja para salir.</p>
+<aside class="choice box"><p class="lab">Decisión: ¿se queda Fear?</p><p><b>(1)</b> Fear se une. <b>(2)</b> Se marcha para siempre.</p></aside>
+<aside class="choice box"><p class="lab">Decisión: ¿Templo de Parj?</p><p>Si vas a Parj, al final tendrás que quedarte con <b>Fear y Joshua a la vez</b> o perder a los dos. Si no vas, conservas a Fear sin Joshua. Lo más rentable es ir y quedarse con ambos.</p></aside>
+<aside class="warn box"><p class="lab">Ojo</p><p>Fear ya nunca volverá a entrar en Astral: si vas por la cueva o en barco, se quedará esperando fuera. Por eso la cueva pierde casi todo su interés, aunque puedes volver en barco a comprar <b>Battle 3</b> y una <b>Ruby Wand</b>.</p></aside>
+<p>Sigue en el <a href="#parj">capítulo 7</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="parj" data-n="7" data-short="Templo de Parj" data-group="El viaje">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 7</p>
+<h2>El Templo de Parj</h2>
+<p class="sum">Un templo falso en la entrada, uno verdadero escondido detrás y un sanador que puede cambiar tu grupo para siempre.</p>
+<div class="meta"><span>Nivel recomendado: <b>20</b></span><span>Recluta: <b>Joshua</b></span><span>Jefe: <b>4 Wolf Shape</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="parj"></div><figcaption>Ilustración: Templo antiguo en el bosque</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Robber Axe, Slime, Sand Worm, Fudd, Mandrake, Stroper, Funny Thief, Killer Bee, Pretty Bell, Cleric, Sargwen, Magius, Wolf Shape</dd>
+<dt>Objetos</dt><dd>1.000 Fol, 18 SP en total, Iron, Lion Statue, Moonite, Resurrect Bottle, Ruby, Smith Hammer, Spell Potion</dd>
+<dt>Accesorios</dt><dd>Resist Ring</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="parj-camino">El camino al templo</h3>
+<p>Coge el barco de vuelta a Tatoroy, sal por el sur y ve hacia el oeste. Por el camino hay una <span class="it">Moonite</span>.</p>
+<ol>
+<li>En el primer cruce, ve al norte.</li>
+<li>En el segundo, desvíate al oeste para coger un <span class="it">Ruby</span> y un <span class="it">Smith Hammer</span>, y después sigue a la derecha.</li>
+<li>En el tercero, sube (a la derecha no hay salida).</li>
+<li>Llegarás a dos cuevas: la izquierda guarda <span class="it">1.000 Fol</span> y un <span class="it">Iron</span>, y la derecha es la que continúa.</li>
+<li>En el claro grande, ve primero a la derecha y abajo para coger una <span class="it">Lion Statue</span>. Vuelve, deja la escalera para luego y ve a la izquierda.</li>
+</ol>
+<p>Esa gran portada es el Templo de Parj… o al menos su fachada, porque se acaba enseguida.</p>
+
+<h3 id="parj-falso">El templo de la entrada</h3>
+<aside class="warn box"><p class="lab">Enemigos peligrosos</p><p>Ve a por los <b>Magius</b> los primeros: su ataque giratorio es devastador, pero tienen que cargarlo y puedes impedírselo. Los <b>Sargwen</b> son Armed Knights mejorados. A estas alturas recuperas MP bastante rápido entre combates, así que usa las técnicas sin miedo.</p></aside>
+<p>Sube hasta una sala grande. A la izquierda y abajo hay una <span class="it">Resurrect Bottle</span> y una <span class="it">Spell Potion</span>. Vuelve y sal por abajo a la derecha, sube hasta una sala con un interruptor y púlsalo. En la sala grande se habrá abierto la puerta de arriba a la izquierda: su cristal da <span class="it">6 SP</span> a cada personaje. No hay nada más; sal del templo.</p>
+
+<h3 id="parj-joshua">Joshua y el templo verdadero</h3>
+<p>Ve al sur y a la derecha y sube la escalera que dejaste antes. Allí aparece <b>Joshua</b>, que os enseña la entrada real del templo.</p>
+<ul>
+<li><b>Con Cius o Fear</b>: discuten con Joshua. Puedes hacer que Ratix los separe (1) o no (2). En los dos casos Joshua se une temporalmente.</li>
+<li><b>Con Ashlay</b>: no hay discusión y Joshua entra solo.</li>
+</ul>
+<p>Síguelo dentro. Ojo con las gotas de gelatina azul que corretean por el templo: te teletransportan, casi siempre adonde no quieres ir.</p>
+<aside class="box"><p class="lab">Cuida de Joshua</p><p>Ponle el <b>Luna Talisman</b> para subir sus HP y dale la <b>Ruby Wand</b> si la compraste. Mantenlo siempre en la retaguardia. Por debajo del nivel 20 lo pasarás mal, pero con un sanador vivo y Blackberries se sube de nivel con comodidad. Más adentro hay cristales que restauran HP y MP.</p></aside>
+
+<h3 id="parj-gotas">Las salas de las gotas</h3>
+<p>Sube y verás dos puertas. Entra por la izquierda y pulsa el interruptor; luego entra por la derecha. Dentro, ve a la derecha y cruza la puerta para coger un <span class="it">Resist Ring</span> y tocar dos cristales que dan <span class="it">6 SP</span> más. Vuelve a la izquierda y sube.</p>
+<p>La sala siguiente está llena de gotas: si te toca una, vuelves al principio. Tu meta es la salida de arriba a la derecha y probablemente necesites varios intentos.</p>
+<p>Ya allí, ve a la izquierda (la derecha no tiene salida) y sube.</p>
+<ul>
+<li><b>Con Ashlay</b>: encuentras a Joshua luchando contra un Velcant, un Bushwhacker y un Robber Axe, el mismo grupo de la Guarida de Velcant. Acaba con ellos y Joshua se une. Dale el Luna Talisman y la Ruby Wand.</li>
+<li><b>Con Cius o Fear</b>: Joshua ya va contigo.</li>
+</ul>
+
+<h3 id="parj-interruptores">Los dos interruptores</h3>
+<ol>
+<li>De las dos puertas, entra por la derecha y, en el cruce, sigue a la derecha hasta una puerta con interruptor. Púlsalo.</li>
+<li>Vuelve a la izquierda y sube hasta otra puerta. Ve a la izquierda y arriba hasta el segundo interruptor y púlsalo.</li>
+<li>Baja a la pantalla anterior y cruza la puerta: apareces justo encima de la puerta izquierda del principio. Ve a la izquierda y sube por las dos puertas que acabas de abrir.</li>
+</ol>
+<p>Llegas a un punto de guardado. Sube; aquí todos los pasillos se conectan, así que ve a la derecha, arriba, a la derecha y entra por la puerta. Los cristales de la puerta izquierda restauran HP y MP, y los de la derecha dan otros <span class="it">6 SP</span>. Continúa a la derecha.</p>
+
+<h3 id="parj-rojas">El puzle de las gotas rojas</h3>
+<p>Una sala con muchas gotas rojas que te persiguen y una sola gota azul que no se mueve. Tienes que tocar la azul sin que te alcance ninguna roja.</p>
+<aside class="box"><p class="lab">Cómo resolverlo</p><p>Nada más entrar, corre hacia la derecha y arrastra a todas las rojas hacia una esquina. Después rodéalas y ve a por la azul.</p></aside>
+<p>Al tocarla vuelves al punto de guardado. Guarda y sube.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Cuatro Wolf Shape</h4>
+<p>Es un combate duro y lo más difícil es mantener vivo a Joshua. Funciona bien la formación <b>Astral Shift</b> con Joshua en la posición 4. Usa tus ataques más fuertes y rápidos.</p>
+<p class="rw">Recompensa: al menos una <span class="it">?Gem (Rune Metal)</span></p></aside>
+
+<h3 id="parj-decision">¿Se queda Joshua?</h3>
+<p>Sube a la sala siguiente para ver una escena larga. Apareceréis fuera del templo y Joshua empezará a despedirse.</p>
+<aside class="choice box"><p class="lab">Decisión</p><p>Responde <b>1</b> las dos veces para que se una para siempre. Si eliges 2 en cualquiera de las dos, se marcha.</p></aside>
+<p>Si llevas a Fear, las respuestas deciden el destino de los dos:</p>
+<div class="tbl"><table>
+<thead><tr><th>Respuestas</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>1, 1, 1, 1</td><td>Se unen los dos</td></tr>
+<tr><td>2, 1</td><td>Se unen los dos</td></tr>
+<tr><td>1, 1, 2</td><td>Fear se va tras Joshua: no se une ninguno</td></tr>
+<tr><td>1, 2</td><td>Fear se va tras Joshua: no se une ninguno</td></tr>
+<tr><td>1, 1, 1, 2</td><td>Joshua se va tras Fear: no se une ninguno</td></tr>
+<tr><td>2, 2</td><td>Joshua se va tras Fear: no se une ninguno</td></tr>
+</tbody></table></div>
+<p>Pase lo que pase, el siguiente destino es <b>Tropp</b>, una ciudad muy al oeste.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="van" data-n="8" data-short="Hacia Van" data-group="El viaje">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 8</p>
+<h2>La nave estrellada y el continente de Van</h2>
+<p class="sum">Una nave cae del cielo camino de Tropp, la arena de Tatoroy da sus mejores premios y, ya en el continente de Van, Milly, Marvel y Ronixis vuelven al grupo.</p>
+<div class="meta"><span>Misión secundaria: <b>el bosque de Foster</b></span><span>Recluta: <b>Milly, Marvel</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="van"></div><figcaption>Ilustración: Una nave estrellada en la pradera</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Robber Axe, Slime, Sand Worm, Fudd, Armed Knight, Mandrake, Stroper, Sargwen, Cleric, Pretty Bell, Lizard Axe, Dire Wolf, Kobold King, Grell, Dragonfly</dd>
+<dt>Objetos</dt><dd>Bijoubu, Blueberry, Cinderella Vial, Iron, Lavender, Liqueur Bottle, Magic Card, Meteorite, Mega Flare Bomb, Mind Bomb, Resurrect Bottle ×3, Ruby, Shadow Flower, Sour Syrup, Spectacles ×2, Spell Potion, Stink Bomb</dd>
+<dt>Armaduras</dt><dd>?Guard (Dwarven Mail), Dwarven Guard, Dwarven Helm, ?Guard (Dwarven Boots)</dd>
+<dt>Armas</dt><dd>Elven Bow</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="van-tropp">Rumbo a Tropp</h3>
+<p>Desanda todo el camino del templo hasta el pequeño cruce del cartel horizontal grande. Casi todo es de un solo sentido, así que no tiene pérdida. Desde allí:</p>
+<ol>
+<li>Ve a la izquierda hasta un claro con otro cartel y una losa. Abajo a la izquierda hay una <span class="it">Liqueur Bottle</span> y arriba una <span class="it">Resurrect Bottle</span>.</li>
+<li>Sigue a la izquierda hasta un puente, pero no lo cruces todavía: baja hasta la esquina inferior izquierda para coger un <span class="it">Ruby</span>.</li>
+<li>Vuelve, cruza el puente hacia la izquierda, sube, rodea por la derecha y baja hasta un <span class="it">Iron</span>.</li>
+<li>Sal por arriba a la izquierda.</li>
+</ol>
+<p>Avanzando hacia el oeste verás caer una nave sobre el planeta: es la misma que estaba estrellada entre Clatos y Cool trescientos años después. Responde lo que quieras.</p>
+<ol>
+<li>Sigue a la izquierda y abajo. Cerca de la esquina inferior derecha hay una <span class="it">Stink Bomb</span> y, más abajo, un <span class="it">Meteorite</span>.</li>
+<li>Vuelve arriba y cruza el puente hacia la izquierda. Abajo a la derecha hay un <span class="it">Sour Syrup</span>.</li>
+<li>Regresa a la izquierda y sube. Antes de entrar en el pueblo, desvíate a la derecha para coger una <span class="it">Spell Potion</span>, una <span class="it">Resurrect Bottle</span> y una <span class="it">Mega Flare Bomb</span>.</li>
+</ol>
+
+<h3 id="van-troppciudad">Tropp</h3>
+<p>Todavía no puedes hacer PA. Compra el paquete <b>Knowledge 3</b> y prueba el restaurante: un plato principal y un postre curan mucho para lo que cuestan. Arriba a la izquierda del pueblo hay una <span class="it">Cinderella Vial</span>. La armería no tiene nada que necesites.</p>
+<p>El marinero de arriba del puerto, a la izquierda del pueblo, te lleva a Portmis por 60 Fol por persona.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>Es un viaje solo de ida. Desde Portmis no hay barco directo de vuelta a Tropp.</p></aside>
+
+<h3 id="van-rodeo">El rodeo por Portmis y la arena</h3>
+<p>Desde Portmis, ve hasta Hot y baja hacia Clatos para echar un vistazo a la nave que acabas de ver caer. Después vuelve a Portmis y toma un barco a Otanim. Las Ruinas de Metox ya son una opción para subir niveles, aunque todavía cuestan; mejor dejarlas para más adelante.</p>
+<p>Por el camino, para en la <b>arena de Tatoroy</b> y gana todo lo que puedas:</p>
+<ul>
+<li>Con Ratix sobre el nivel 25-26 puedes arrasar el <b>rango C</b>, que regala una armadura excelente y la habilidad secreta <b>7-Star</b>.</li>
+<li>La <b>Star Guard</b> que ganas por el camino lanza estrellas que matan al instante a casi todo lo que sale en la arena. Pásasela a otros personajes, incluso a Iria o Joshua, y con algo de suerte también superarán el rango C.</li>
+<li>Las <b>Trumpet</b> del rango F se venden caras: quédate con una y vende el resto.</li>
+</ul>
+<p>Hacer esto ahora te facilita muchísimo lo que viene.</p>
+
+<h3 id="van-ecdart">Ecdart</h3>
+<p>Desde Tatoroy, ve a Tropp por tierra y paga el pasaje a Ecdart (80 Fol por persona).</p>
+<aside class="choice box"><p class="lab">¿Vuelve Milly?</p><p><b>Con Cius, o sin ningún recluta</b>: verás a Milly al salir del puerto. Está en la posada y se une al grupo. <b>Con Ashlay o Fear</b>: no pasa nada en Ecdart y Milly volverá más adelante, en Sylvalant.</p></aside>
+<p>Junto a la puerta de la casa que hay abajo a la izquierda de la entrada al puerto hay unas <span class="it">Spectacles</span>. La tienda de habilidades vende el último paquete, <b>Sensibility 3</b>, con <b>Effort</b>: es cara, pero abarata el SP necesario para aprender las demás. La chica rubia del extremo sur del pueblo te regala un <span class="it">Bijoubu</span>. Aquí tampoco hay PA todavía.</p>
+<aside class="box"><p class="lab">Consejo</p><p>Fuera aparece el <b>Kobold King</b>, muy rápido. Si Milly acaba de unirse, irá muy por detrás en nivel: cámbiala por Iria en el grupo activo para que suba. <b>Astral Shift</b> es la formación más cómoda.</p></aside>
+
+<h3 id="van-foster">Misión secundaria: el bosque de Foster</h3>
+<p>Solo si <b>Joshua</b> está en el grupo. Al salir de Ecdart, te señala un sendero del bosque a la izquierda. Al final vive <b>Foster</b>, que os cuenta que el bosque cercano está plagado de monstruos.</p>
+<aside class="choice box"><p class="lab">Decisión</p><p><b>(1)</b> Ir a por ellos. <b>(2)</b> Dormir: por la mañana los monstruos se han ido y te quedas sin misión, aunque los cofres siguen ahí.</p></aside>
+<p>El bosque está al norte de la casa y tiene un punto de guardado al principio. No hay combates aleatorios: los combates empiezan al tocar a los monstruos que deambulan. Hay grupos de tres <b>Grell</b> y grupos de dos o cuatro <b>Dragonfly</b>.</p>
+<aside class="warn box"><p class="lab">Ojo con los Grell</p><p>Atacan por la espalda: antes de tocarlos, invierte la formación para que la retaguardia quede delante. Además se dividen, así que despáchalos rápido. Las Dragonfly no dan guerra.</p></aside>
+<ol>
+<li><b>Primera pantalla</b>: dos grupos de Grell.</li>
+<li><b>A la izquierda</b>: tres grupos de Grell. Abajo a la izquierda hay una <span class="it">Blueberry</span>; rodeando justo a su derecha, unas <span class="it">Spectacles</span> y una <span class="it">?Guard (Dwarven Mail)</span>; arriba a la derecha, una <span class="it">Lavender</span>.</li>
+<li><b>Vuelve y sube</b>: los dos últimos grupos de Grell, sin tesoros.</li>
+<li><b>Desde ahí, a la izquierda</b>: un grupo de Dragonfly y un <span class="it">Dwarven Guard</span> en el extremo izquierdo.</li>
+<li><b>Vuelve a la derecha y baja</b>: dos grupos de Dragonfly. Abajo a la derecha hay un <span class="it">Dwarven Helm</span> y una <span class="it">Shadow Flower</span>. Sal por arriba a la derecha.</li>
+<li><b>Última pantalla</b>: tres grupos de Dragonfly y una <span class="it">?Guard (Dwarven Boots)</span> arriba a la izquierda.</li>
+</ol>
+<p>Vuelve con Foster y te regalará el <span class="it">Elven Bow</span>, un arma estupenda para Ronixis. Las Dwarven Boots le van bien a Joshua.</p>
+
+<h3 id="van-ionis">Ionis: Marvel y Ronixis</h3>
+<p>Vuelve a Ecdart si necesitas descansar y sigue por el camino, que vuelve a ser de un solo sentido, hasta Ionis. Al llegar hay una escena larga y lo que pase con <b>Marvel</b> depende de tu grupo:</p>
+<div class="tbl"><table>
+<thead><tr><th>Tu grupo</th><th>Marvel</th></tr></thead>
+<tbody>
+<tr><td>Con Joshua o con Ashlay</td><td>Se une automáticamente</td></tr>
+<tr><td>Con Cius o Fear, sin Joshua</td><td>Se marcha</td></tr>
+<tr><td>Sin ninguno de ellos</td><td>Te invitan a beber en el bar. Si bebes, descubres la verdad sobre ella pero no se une. Si no bebes, puedes reclutarla.</td></tr>
+</tbody></table></div>
+<p>Pase lo que pase, <b>Ronixis</b> vuelve al grupo.</p>
+<p>En el lado izquierdo del pueblo hay un cofre con una <span class="it">Resurrect Bottle</span> y al norte de la posada otro con una <span class="it">Magic Card</span>. No compres armas ni armaduras: pronto habrá algo mejor. Hay una tienda con todo lo necesario para crear objetos. Todavía no hay PA. Tu destino es Van, al oeste.</p>
+
+<h3 id="van-camino">Camino de Van</h3>
+<ol>
+<li>Ve al sur hasta la playa. No bajes a esa playa: no hay nada. Sigue a la izquierda.</li>
+<li>En el siguiente cruce, ve a la izquierda y ahora sí baja a la playa: abajo a la derecha hay una <span class="it">Mind Bomb</span>.</li>
+<li>Vuelve a la izquierda y sigue el camino hacia arriba, atravesando una pequeña cueva, hasta Van.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="ch" id="laberinto" data-n="9" data-short="Laberinto de la Prueba" data-group="El viaje">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 9</p>
+<h2>El Laberinto de la Prueba y el Emblema de Van</h2>
+<p class="sum">El rey de Van no os dejará pasar a Sylvalant sin demostrar lo que valéis: hay que superar el laberinto que hay bajo su castillo.</p>
+<div class="meta"><span>Jefe: <b>Peryton y 3 Whisper</b></span><span>Lleva: <b>Stone Charm</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="laberinto"></div><figcaption>Ilustración: El laberinto bajo el castillo y su emblema</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Lizard Axe, Pyre Sherry, Flood Sherry, Mary, Savage, Whisper, Peryton</dd>
+<dt>Objetos</dt><dd>Mithril, Mind Bomb, Resurrect Mist, Rune Metal, Spectacles</dd>
+<dt>Accesorios</dt><dd>Emerald Ring, Stone Charm</dd>
+<dt>Objetos clave</dt><dd>Van Emblem</dd>
+<dt>Habilidades secretas</dt><dd>Sacred Beast</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="lab-van">Van I Il</h3>
+<p>El nombre completo de la ciudad es Van I Il. Abajo a la derecha hay un cofre con unas <span class="it">Spectacles</span>, y al final del callejón estrecho a la izquierda de la posada (al sur de la armería) hay otra <span class="it">Mind Bomb</span>. Las tiendas dan un buen salto de calidad y un mercader vende Liqueur Bottles y Resurrect Bottles: abastécete.</p>
+<p>En el castillo, el rey os cuenta que los demonios vienen de Sylvalant, pero no os deja cruzar sin su permiso. Antes de darlo, os manda al Laberinto de la Prueba.</p>
+
+<h3 id="lab-entrada">Primer combate y retirada</h3>
+<p>Si no llevas a Ashlay, el primer combate empieza nada más entrar.</p>
+<aside class="warn box"><p class="lab">Prioridades</p><p>Elimina primero a las <b>Flood Sherry</b>, que lanzan Blizzard, y después a las <b>Pyre Sherry</b>.</p></aside>
+<p>Antes de explorar el laberinto, conviene volver a descansar y registrar el castillo. Para salir, sube por la escalera de abajo a la derecha, sal de la habitación y baja por la escalera hacia el sur hasta la sala de entrada. Desde allí, al sur se sale.</p>
+
+<h3 id="lab-castillo">Los tesoros del castillo</h3>
+<p>En el castillo, el pasillo norte del extremo derecho lleva al laberinto y el del extremo izquierdo sube a las plantas superiores. La segunda planta está vacía. Sube a la tercera por el pasillo de la misma posición, baja y entra por la puerta de la derecha. A la derecha hay dos cofres con una <span class="it">Resurrect Mist</span> y un <span class="it">Emerald Ring</span>, que reduce el coste de MP en combate: equípalo. Baja tres plantas para volver al laberinto.</p>
+
+<h3 id="lab-ruta">La ruta por el laberinto</h3>
+<p>Ignora las puertas laterales y entra por la central. Hay muchos callejones sin salida, así que ve con calma:</p>
+<ol>
+<li>Busca el entrante que queda arriba a tu izquierda y baja por él. Ve a la izquierda, arriba y entra por la puerta.</li>
+<li>La puerta de tu izquierda guarda un <span class="it">Mithril</span> y un <span class="it">Stone Charm</span>.</li>
+<li>Sal, ve arriba y a la derecha y baja por la salida. Llegas al mismo punto que si hubieras subido desde la sala principal.</li>
+<li>Entra por la puerta de la derecha y sigue al norte hasta una losa de piedra. Vuelve a salir por el norte.</li>
+<li>Mirando hacia arriba, examina el cristal que parpadea, justo a la derecha del cristal pequeño y redondo: tiene un <span class="it">Rune Metal</span>.</li>
+<li>Sal por arriba a la derecha hasta un punto de guardado. Al norte hay otra losa; sigue al norte, pulsa el interruptor y sal otra vez por el norte.</li>
+</ol>
+
+<h3 id="lab-puzle">El puzle de los interruptores</h3>
+<p>Cada sala de esta zona tiene un interruptor. Púlsalos en este orden:</p>
+<ol>
+<li>El de la sala del extremo derecho.</li>
+<li>El de la sala justo a la derecha del pasillo vertical.</li>
+<li>El de la sala justo a la izquierda del pasillo vertical.</li>
+</ol>
+<p>Se abre la puerta del norte. Crúzala y avanza hacia la izquierda.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Peryton y tres Whisper</h4>
+<p>Os tienden una emboscada y quedáis rodeados. Equipa antes el <b>Stone Charm</b> a alguien, mejor a Ratix. Que Ratix se centre en el Peryton mientras el resto se ocupa de los Whisper. Seguramente tendrás que resucitar a alguien con Resurrect Bottles, y es casi imprescindible llevar a Joshua o a Milly para lanzar Cure All.</p></aside>
+<p>Tras la victoria, ve a la izquierda y baja para salir.</p>
+
+<h3 id="lab-emblema">El Emblema de Van</h3>
+<p>El primer ministro os lleva ante el rey, que os entrega el <span class="it">Van Emblem</span> para presentarlo ante los otros reyes. Además, los personajes que puedan usarla aprenden la habilidad secreta <b>Sacred Beast</b>.</p>
+<p>Al día siguiente, Ronixis pregunta a Ratix si sabe adónde ir. Si respondes (2), te recuerda que hay que visitar los otros reinos para averiguar algo sobre el <b>Ojo de la Verdad</b>.</p>
+<aside class="box"><p class="lab">Solo con Cius</p><p>Antes de irte, haz una PA. Cius te pedirá prestados 1.000 Fol: dile que sí (1). Al salir de la ciudad te lo devuelve con creces: <span class="it">Silver Robe</span>, <span class="it">Sinclair</span>, <span class="it">Zweihander</span>, <span class="it">Plate Greaves</span>, <span class="it">Crossbow</span>, <span class="it">Plate Helm</span> y <span class="it">Knight's Shield</span>.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="sylvalant" data-n="10" data-short="Sylvalant" data-group="Los emblemas">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 10</p>
+<h2>El Emblema de Sylvalant</h2>
+<p class="sum">El reino de la nieve. Con su emblema se abren los puertos de todo el mundo y empieza la parte más libre del juego: nuevos reclutas, mazmorras opcionales y el camino a los demás reinos.</p>
+<div class="meta"><span>Objeto clave: <b>Elder Key</b></span><span>Recluta: <b>Milly</b> (rutas de Ashlay y Fear)</span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="sylvalant"></div><figcaption>Ilustración: El reino nevado de Sylvalant</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Whisper, Mephitis, Wolza, Mary, Petrogrell, Stroper, Scylla</dd>
+<dt>Objetos</dt><dd>?Gem (Sage's Stone), Blueberry, Damascus ×2, Diamond, Magic Card, Resurrect Mist, Sapphire</dd>
+<dt>Accesorios</dt><dd>Mental Ring</dd>
+<dt>Objetos clave</dt><dd>Sylvalant Emblem, Elder Key</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="syl-camino">Camino de Dulce</h3>
+<p>Sal de Van I Il hacia el oeste. Un centinela os deja pasar. Sigue hasta quedar justo debajo de la cueva que ves: en la esquina inferior derecha de esa pantalla hay un <span class="it">Mental Ring</span>. Entra en la cueva para llegar a las tierras nevadas de Sylvalant.</p>
+<p>En el primer cartel, ve a la derecha (arriba no hay salida). En el segundo, sube hasta <b>Dulce</b>. No tiene gran cosa: descansa, compra lo que necesites y vuelve a salir por el sur.</p>
+
+<h3 id="syl-capital">La capital</h3>
+<p>Ve a la izquierda y sigue el camino hasta un cruce donde puedes seguir a la derecha o subir; el desvío hacia arriba cuesta un poco de ver. Arriba hay una <span class="it">?Gem (Sage's Stone)</span>, un <span class="it">Diamond</span> y una <span class="it">Magic Card</span>. Vuelve y sigue a la derecha hasta la capital de Sylvalant.</p>
+<aside class="choice box"><p class="lab">Con Ashlay o Fear</p><p>Al entrar, una escena larga devuelve a <b>Milly</b> al grupo. Llega con muy poco nivel: ponle el Luna Talisman y renueva su equipo.</p></aside>
+<p>La armería y la tienda de objetos de combate están llenas de cosas buenas, probablemente más de lo que puedes pagar. Usar una Cinderella Vial para comprar aquí es buena idea.</p>
+<aside class="box"><p class="lab">Secreto</p><p>Detrás del árbol, a la derecha de la entrada de la mansión, se esconde <b>Santa</b>. Vende dos objetos carísimos: las <b>Santa Boots</b>, que apenas sirven, y el <b>Tri-emblem</b>, que es utilísimo. Tardarás bastante en poder pagarlo.</p></aside>
+<p>Sube hacia el castillo. Justo antes de la entrada, desvíate a la izquierda para coger un <span class="it">Damascus</span> y a la derecha para un <span class="it">Sapphire</span>. Dentro, el rey os entrega el <span class="it">Sylvalant Emblem</span> y la <span class="it">Elder Key</span>.</p>
+
+<h3 id="syl-castillo">Los tesoros del castillo</h3>
+<p>Sal de la sala del trono hacia abajo, sin tomar los pasillos laterales, hasta el vestíbulo con tres escalinatas. Baja de frente, ve a la derecha y arriba para coger otro <span class="it">Damascus</span>. Después ve a la izquierda y arriba hasta una sala con una <span class="it">Blueberry</span> y una <span class="it">Resurrect Mist</span>.</p>
+
+<h3 id="syl-puertos">Los puertos se abren</h3>
+<p>Desde el puerto de Sylvalant puedes viajar a Portmis (1), a Otanim (2) o a la isla donde está la entrada al Mundo Demoníaco (3). A partir de ahora, los puertos del resto del mundo también te llevan a cualquier destino, aunque algo más caro.</p>
+<aside class="box"><p class="lab">Los Charm de Milly</p><p><b>Si Milly se unió en Ecdart</b>: sal de la ciudad, haz una PA y vuelve a salir. Milly te regala un <span class="it">Charm</span>, un accesorio excelente. Repite y te dará un segundo <span class="it">Charm</span>. Solo los puede equipar Ratix, y con los dos sus atributos se disparan. <b>Si Milly se unió aquí</b>: solo podrás conseguirlos fabricándolos a partir de Ruby Persia.</p></aside>
+
+<h3 id="syl-reclutas">Huecos libres en el grupo</h3>
+<p>Aunque tengas a todos los reclutas posibles hasta ahora, te queda una plaza. Puedes ocuparla con <b>Fear</b>, <b>Tinek</b> o <b>Perisie</b>. Además, más adelante es posible «perder» a Marvel para liberar otra. Perisie es la única vía para conseguir el <b>Bunny Whistle</b>, que permite viajar rápido por el mapa sin combates (aunque tarda en llegar).</p>
+<ul>
+<li><b>Fear</b>: se ofrece a unirse cuando recibes el Emblema de Astral, si tienes hueco.</li>
+<li><b>Tinek</b>: lleva a Ratix al menos al rango C de la arena de Tatoroy y empieza otra tanda. Gana los cuatro primeros combates y Tinek aparece en lugar del jefe. Es imposible perder contra él. Al terminar, escoge (1).</li>
+<li><b>Perisie</b>: necesitas la Ocarina de Portmis. Ve a Clatos y haz una PA. Milly está junto a un gato y te pide que le pongas nombre: la mejor respuesta es la (3). Después equipa la Ocarina a Ratix y pulsa A para tocarla.</li>
+</ul>
+<p>Tienes el detalle de todos los personajes en el <a href="#personajes">apéndice A</a>.</p>
+<aside class="box"><p class="lab">Mazmorras opcionales</p><p>Es buen momento para intentar las Ruinas de Metox o las Ruinas de Sylvalant. Como las Ruinas de Metox están en el continente de Moore, empieza por ahí si piensas hacerlas.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="moore" data-n="11" data-short="Moore" data-group="Los emblemas">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 11</p>
+<h2>El Emblema de Moore</h2>
+<p class="sum">La sala del tesoro del palacio de Moore se ha llenado de monstruos. Dentro hay un equipo espectacular que solo podrás usar mientras estés allí.</p>
+<div class="meta"><span>Hazlo <b>de una sola vez</b></span><span>Jefe: <b>Succubus</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="moore"></div><figcaption>Ilustración: El palacio de Moore junto al mar</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Funny Thief, Whisper, Petrogrell, Grell, Mephitis, Stage, Succubus, Shadow Beast</dd>
+<dt>Objetos</dt><dd>20.000 Fol, 50 SP, Cure Paralysis, Cure Stone, Resurrect Bottle, Ancient Scroll ×2</dd>
+<dt>Armas</dt><dd>Extravagant Sword ×2 y Extravagant Staff ×2 (se devuelven al salir), Tri-Section Staff</dd>
+<dt>Armaduras</dt><dd>Extravagant Robe ×2 y Extravagant Armor (se devuelven al salir)</dd>
+<dt>Accesorios</dt><dd>Stun Half, Mental Ring</dd>
+<dt>Objetos clave</dt><dd>Moore Emblem</dd>
+<dt>Habilidades secretas</dt><dd>Pa Kwa Zhang, Cat-Fu!</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="moore-entrada">La sala del tesoro</h3>
+<p>Ve a Portmis y entra en el castillo que hay al norte. El primer ministro os lleva a la sala del tesoro del palacio, donde han empezado a aparecer monstruos.</p>
+<aside class="warn box"><p class="lab">Antes de entrar</p><p>Lleva provisiones de sobra y hazlo todo de una sentada. Si sales a mitad, pierdes el equipo que llevabas recogido y no vuelve a aparecer. Si quieres reclutar a Perisie, hazlo antes, porque aquí dentro hay una habilidad secreta para ella.</p></aside>
+<p>En cuanto abras las dos primeras salas del tesoro los combates se vuelven sencillos. Aun así:</p>
+<ul>
+<li><b>Stage</b>: vuela fuera del alcance de tus ataques y tiene un ataque en abanico muy potente.</li>
+<li><b>Mephitis</b>: lanza Blizzard y Cure All muy rápido. Elimínalo primero.</li>
+<li><b>Petrogrell</b>: puede petrificar.</li>
+</ul>
+
+<h3 id="moore-p1">Primera planta</h3>
+<ol>
+<li>Ve arriba y a la derecha y entra por la puerta que mira al norte: <span class="it">Extravagant Sword</span>, <span class="it">Extravagant Staff</span> y <span class="it">Extravagant Robe</span>. Repártelos: casi todos pueden usar alguna pieza y los combates se vuelven mucho más fáciles.</li>
+<li>La puerta de su derecha tiene otro lote: <span class="it">Extravagant Sword</span>, <span class="it">Extravagant Staff</span>, <span class="it">Extravagant Robe</span> y <span class="it">Extravagant Armor</span>.</li>
+<li>Sigue el pasillo a la derecha, abajo, a la izquierda y arriba hasta la sala siguiente. La primera puerta guarda una <span class="it">Cure Stone</span>, una <span class="it">Cure Paralysis</span> y un <span class="it">Ancient Scroll</span>. Úsalo con Iria o con Tinek para que aprenda la habilidad secreta <b>Pa Kwa Zhang</b>.</li>
+<li>La puerta siguiente tiene una <span class="it">Resurrect Bottle</span> y la habilidad secreta <b>Cat-Fu!</b> para Perisie; sin ella en el grupo el cofre no se abre.</li>
+<li>La última puerta está vacía. Baja a la siguiente planta.</li>
+</ol>
+
+<h3 id="moore-p2">Segunda planta y jefe</h3>
+<p>La primera puerta de la derecha está vacía: sigue bajando. Abajo del todo no hay salida, así que coge el primer desvío a la izquierda. La puerta que verás también está vacía; continúa hacia abajo, ve un poco a la derecha y entra arriba para coger otro <span class="it">Ancient Scroll</span>. Dáselo a quien no recibió el primero, Iria o Tinek.</p>
+<p>Baja a la última planta, donde hay un punto de guardado. Sube para enfrentarte al jefe.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Succubus y Shadow Beast</h4>
+<p>Si dejas tranquila a la <b>Succubus</b>, se cura con Cure All y lanza lanzas contra todo el grupo. Que Ratix vaya a por ella desde el principio mientras los otros dos (luchadores o un luchador y un mago) entretienen a las Shadow Beast.</p>
+<p class="rw">Recompensa: <span class="it">Tri-Section Staff</span></p></aside>
+<p>Subiendo, hay un <span class="it">Mental Ring</span>.</p>
+
+<h3 id="moore-emblema">La recompensa del rey</h3>
+<p>Al salir, el primer ministro recoge todo el equipo Extravagant, pero os compensa con <span class="it">20.000 Fol</span>, <span class="it">50 SP</span> para cada personaje y un <span class="it">Stun Half</span>. El rey de Moore os entrega el <span class="it">Moore Emblem</span>. En el castillo no hay más objetos.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="santuario" data-n="12" data-short="Astral y Santuario de Parj" data-group="Los emblemas">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 12</p>
+<h2>El Emblema de Astral y el Santuario interior de Parj</h2>
+<p class="sum">Con el último emblema, el rey de Van os manda de vuelta a Parj. Bajo el templo hay un complejo de tecnología antigua con tarjetas de seguridad, interruptores y el Ojo de la Verdad.</p>
+<div class="meta"><span>Objeto clave: <b>Eye of Truth</b></span><span>Respuesta final: <b>4, 3, 1, 1</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="santuario"></div><figcaption>Ilustración: Pasillos de tecnología antigua</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Mail Shape, Aspitel, Duel-Form, Flak-Form</dd>
+<dt>Objetos</dt><dd>?Herb (Artemis Leaf), ?Herb (Mandrake), ?Gem (Meteorite), ?Gem (Moonite), ?Gem (Rock), Fairy Potion, Mandrake, Savory ×2, Sour Syrup ×2-3, Sweet Syrup ×2, Wine</dd>
+<dt>Accesorios</dt><dd>Aqua Ring, Fairy Ring, Flare Ring, Lunatic Ring</dd>
+<dt>Objetos clave</dt><dd>Astral Emblem, Security Card R, Security Card B, Eye of Truth</dd>
+<dt>Habilidades secretas</dt><dd>God of War</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="santuario-astral">El Emblema de Astral</h3>
+<p>Ve en barco a Otanim, camina hasta Tatoroy y coge el barco a Astral. En el castillo, Fear os recibe y os lleva ante el rey.</p>
+<aside class="choice box"><p class="lab">Fear se ofrece</p><p>Si tienes un hueco libre en el grupo, Fear se ofrece a unirse. El rey te da el <span class="it">Astral Emblem</span> y, si Fear se ha unido aquí, le enseña la habilidad secreta <b>God of War</b>.</p></aside>
+<p>El castillo no tiene objetos. Vuelve en barco a Tatoroy, ve a pie hacia el oeste hasta Tropp y toma un barco a Van. El rey os manda otra vez al Templo de Parj. Viaja en barco a Tatoroy u Otanim y camina hasta el templo (al oeste de Astral, subiendo en el cruce). Llena la bolsa de Blackberries antes.</p>
+
+<h3 id="santuario-acceso">De vuelta al templo</h3>
+<p>Los monstruos del templo ya no son un problema. El camino rápido hasta la sala de los tres espíritus:</p>
+<ol>
+<li>Sube, entra por la puerta derecha y sigue hasta la sala de las gotas. Llega a la puerta de arriba a la derecha.</li>
+<li>Entra por la puerta izquierda, sigue a la izquierda y sube hasta el punto de guardado.</li>
+<li>Sube otra vez: derecha, arriba, derecha y entra por la puerta. Ignora las dos puertas y sigue a la derecha hasta la sala de las gotas rojas y la azul.</li>
+<li>Toca la gota azul y sube. La runa roja te lleva al santuario interior.</li>
+</ol>
+<aside class="warn box"><p class="lab">Enemigos</p><p>Los <b>Duel-Form</b> y <b>Flak-Form</b> tienen muchísima defensa física: lleva un mago y usa técnicas. Contra los <b>Aspitel</b>, equipa Shock Sword a Ratix; contra las formas mágicas va bien Rift Wave. Cerca de la entrada están los cristales que restauran HP, así que es buen sitio para subir de nivel.</p></aside>
+
+<h3 id="santuario-verde">Las pasarelas verdes</h3>
+<ol>
+<li>No subas todavía: ve a la derecha y sube a la plataforma verde. Al bajar de ella hay un <span class="it">Sweet Syrup</span>.</li>
+<li>Baja dos tramos de escaleras, rodeando entre uno y otro, y sigue el camino.</li>
+<li>Baja por la escalera hasta una sala con un <span class="it">Fairy Ring</span> y una <span class="it">?Herb (Mandrake)</span>. La puerta azul todavía no se puede abrir.</li>
+<li>Al salir de la pasarela verde, ve primero abajo a la izquierda para coger un <span class="it">Lunatic Ring</span> y luego pasa por debajo hacia abajo a la derecha.</li>
+<li>Sigue el camino hasta una escalera, bájala, rodea y baja la siguiente.</li>
+</ol>
+<aside class="box"><p class="lab">Curiosidad</p><p>En emulador hay un fallo que deja coger el Lunatic Ring desde la pasarela verde, aunque el cofre esté en realidad debajo.</p></aside>
+
+<h3 id="santuario-roja">La tarjeta roja</h3>
+<p>Entra por la puerta de arriba para coger una <span class="it">?Herb (Artemis Leaf)</span>. A la derecha hay un punto de guardado y una puerta roja cerrada. No subas aún por la escalera de encima ni entres en las puertas estrechas: sigue el camino hacia arriba.</p>
+<ol>
+<li>Tuerce a la derecha, cruza la puerta de arriba y baja la escalinata grande.</li>
+<li>Llegarás a dos puertas: la derecha tiene un <span class="it">Sour Syrup</span> y la izquierda un <span class="it">Savory</span>. La siguiente puerta a la izquierda guarda un <span class="it">Sweet Syrup</span>.</li>
+<li>Sube por el camino del extremo izquierdo hasta otra puerta con un <span class="it">Sour Syrup</span>. Examina el terminal para conseguir la <span class="it">Security Card R</span>.</li>
+<li>Vuelve a las tres puertas y sube por el segundo camino empezando por la derecha para regresar a la planta anterior.</li>
+</ol>
+
+<h3 id="santuario-azul">La tarjeta azul</h3>
+<p>Junto al punto de guardado, examina el panel rojo que parpadea para abrir la puerta cercana: dentro hay una <span class="it">?Gem (Moonite)</span>. Después ve arriba a la derecha y baja por la escalerita que dejaste antes.</p>
+<p>Hay tres interruptores redondos. Gíralos hasta que las tres ranuras queden en <b>vertical</b>. La puerta se cerrará, pero ábrela con la tarjeta roja y vuelve a subir. En la puerta de arriba hay un cofre con una <span class="it">Fairy Potion</span> y un terminal con la <span class="it">Security Card B</span>. Las dos puertas de la izquierda ya están abiertas: tienen una <span class="it">?Gem (Meteorite)</span> y una <span class="it">Mandrake</span>.</p>
+
+<h3 id="santuario-final">Hacia el Ojo de la Verdad</h3>
+<ol>
+<li>Con la tarjeta azul, ve abajo a la izquierda y sube dos plantas hasta la puerta azul: tiene un <span class="it">Wine</span>.</li>
+<li>Vuelve a la entrada del primer piso (puedes guardar y curarte en el templo). Esta vez pasa por debajo de la zona verde en lugar de ir a la derecha.</li>
+<li>Baja por la escalera hasta otra puerta azul; su interruptor está arriba a la izquierda. Sigue bajando y gira el interruptor hasta dejar la ranura en vertical.</li>
+<li>Regresa a la sala de la tarjeta roja (la de las tres puertas grises abajo). Sube por el camino del extremo derecho hasta una zona verde. El desvío de arriba lleva a un <span class="it">Sour Syrup</span>, aunque puede haber desaparecido si ya abriste ciertos cofres. Si no está, sigue a la izquierda en el cruce.</li>
+<li>Abre la puerta con la tarjeta y baja. Un poco abajo y a la izquierda hay un <span class="it">Aqua Ring</span>, y arriba un <span class="it">Flare Ring</span>.</li>
+<li>Vuelve abajo y a la derecha dejando atrás la puerta por la que entraste y sigue el camino hacia abajo (arriba hay un callejón corto). Coge el <span class="it">Savory</span> y entra por la puerta.</li>
+<li>Pasa de largo la entrada a otra zona verde y sigue hasta un pomo redondo que gira al tocarlo: déjalo en vertical. Vuelve, entra en la zona verde y síguela hasta la salida.</li>
+<li>Ignora los caminos que bajan a izquierda y derecha de la puerta: solo llevan a una <span class="it">?Gem (Rock)</span>. Baja de frente por la escalera y cruza la puerta hasta un punto de guardado.</li>
+</ol>
+<aside class="choice box"><p class="lab">El acertijo de la puerta</p><p>Examina la puerta de arriba. La opción (1) repite las cuatro pistas del rey de Astral, que en realidad no encajan con el acertijo. La respuesta correcta es <b>4, 3, 1, 1</b> (forma la palabra URTH).</p></aside>
+<p>Tras una escena larga, Ratix consigue el <span class="it">Eye of Truth</span>. Después de otra escena apareceréis en Van. El siguiente destino es el Mundo Demoníaco, al que se llega en barco desde Sylvalant.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="mundo-demoniaco" data-n="13" data-short="Mundo Demoníaco" data-group="Recta final">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 13</p>
+<h2>El Mundo Demoníaco</h2>
+<p class="sum">Dos duelos contra Del Argasi, las Force Swords y la última oportunidad de prepararse antes del tramo final.</p>
+<div class="meta"><span>Jefe: <b>Del Argasi (×2)</b></span><span>Prepara: <b>5-10 Stone Charm</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="mundo-demoniaco"></div><figcaption>Ilustración: El Mundo Demoníaco y su portal</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Del Argasi, Killer Rabbit, Mini-Devil, Alraune</dd>
+<dt>Objetos</dt><dd>?Herb (Lavender), ?Herb (Mandrake), ?Gem (Rock), Orihalcon</dd>
+<dt>Armas</dt><dd>?Weapon (Berserk Sword), ?Weapon (Slayer Sword), Force Sword ×2</dd>
+<dt>Accesorios</dt><dd>Emerald Ring, Misty Symbol</dd>
+<dt>Habilidades secretas</dt><dd>Dragon Summon</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="demonio-argasi">Del Argasi</h3>
+<aside class="warn box"><p class="lab">Guarda fuera</p><p>Haz una partida normal fuera de Sylvalant antes de seguir: en esta zona el juego puede colgarse alguna vez.</p></aside>
+<p>Ronixis abre la puerta del Mundo Demoníaco. Dentro, la estatua dorada te devuelve a la isla, y desde allí la salida sur lleva a Sylvalant. A la izquierda, por encima de la estatua, hay una <span class="it">?Herb (Mandrake)</span>. Al norte espera Del Argasi.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Del Argasi</h4>
+<p>No es especialmente duro, sobre todo si has hecho alguna mazmorra opcional. No dejes de golpearlo y apenas tendrá ocasión de responder. Tras vencerlo apareceréis en Astral para un segundo asalto casi idéntico; solo es algo más rápido.</p>
+<p class="rw">Recompensa: el anciano de Astral os da dos <span class="it">Force Sword</span>, armas brutales para Ratix, Cius, Fear y Ashlay.</p></aside>
+
+<h3 id="demonio-preparacion">Preparativos</h3>
+<p>Volverás a la entrada del Mundo Demoníaco. Es el momento de ir a Ionis y dedicarse a fondo a la creación de objetos: escribir, copiar, componer, lo que permitan tus habilidades. También ayuda tener personajes con distintos niveles de Familiar.</p>
+<aside class="warn box"><p class="lab">Imprescindible</p><p>Fabrica al menos cinco <b>Stone Charm</b>, y mejor diez, con Crafting sobre Iron o Gold. En la Torre Revorse los necesitarás de verdad. Más adelante hay un punto a partir del cual ya no se puede volver.</p></aside>
+<aside class="box"><p class="lab">Solo con Ashlay</p><p>Antes de entrar, haz una PA fuera de Sylvalant. Si Ashlay tiene una afinidad alta con Ratix, dentro del castillo aprenderá <b>Dragon Summon</b>, la llave de las técnicas más poderosas de Ratix.</p></aside>
+
+<h3 id="demonio-ruta">La ruta hasta el laboratorio</h3>
+<ol>
+<li>Sube dejando atrás la estatua. Ignora los primeros desvíos laterales y sigue recto.</li>
+<li>Junto al agujero redondo, ve a la izquierda para coger una <span class="it">?Herb (Lavender)</span>.</li>
+<li>Arriba hay salidas a izquierda y derecha. Ve primero a la izquierda: arriba a la izquierda hay una <span class="it">?Weapon (Slayer Sword)</span> y arriba a la derecha una <span class="it">?Weapon (Berserk Sword)</span>.</li>
+<li>Ve dos pantallas a la derecha. Abajo a la derecha hay una <span class="it">?Gem (Rock)</span> sin valor; subiendo, a la derecha y bajando, un <span class="it">Emerald Ring</span> que sí merece la pena.</li>
+<li>Arriba, a la izquierda y arriba llegas a un cruce con dos caminos hacia arriba, uno a la izquierda y otro a la derecha. El de la derecha lleva a un <span class="it">Orihalcon</span>; después vuelve y coge el de la izquierda.</li>
+<li>En el cruce de cuatro caminos, el de arriba a la izquierda tiene un <span class="it">Misty Symbol</span> y el de arriba a la derecha un punto de guardado. Guarda y sigue a la derecha hasta el Laboratorio del Tiempo y el Espacio.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="ch" id="laboratorio" data-n="14" data-short="Laboratorio" data-group="Recta final">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 14</p>
+<h2>El Laboratorio del Tiempo y el Espacio</h2>
+<p class="sum">El cuartel de Asmodeus: pasillos llenos de criaturas en estasis, un equipo de primera y un punto sin retorno justo antes del combate más largo hasta ahora.</p>
+<div class="meta"><span>Jefes: <b>DARKEYE?, Asmodeus</b></span><span><b>Punto sin retorno</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="laboratorio"></div><figcaption>Ilustración: Laboratorio en el espacio</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Dora, Death Terror, Otif, Angel Knight, Death Charona, DARKEYE?, Asmodeus</dd>
+<dt>Objetos</dt><dd>?Herb (Artemis Leaf), ?Gem (Mithril), Blackberry, Blueberry ×4, Cinderella Vial, Cure Paralysis, Cure Stone, Mithril, Orihalcon, Rainbow Diamond, Star Ruby, Sweet Syrup</dd>
+<dt>Accesorios</dt><dd>?Jewelry (Fairy Ring), ?Jewelry (Star Ring), Stun Half, Protect Ring, Reverse Doll, Star Emblem</dd>
+<dt>Armaduras</dt><dd>?Guard (Sylvan Mail), ?Guard (Sylvan Helm), Duel Helm ×2, Duel Suit</dd>
+<dt>Hechizos</dt><dd>Gremlin's Lair</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="lab-enemigos">Los enemigos del laboratorio</h3>
+<p>Al entrar veréis monstruos en estasis; no les hagas caso. Los enemigos empiezan siendo un incordio, pero dan mucha experiencia y enseguida se quedan atrás.</p>
+<ul>
+<li><b>Otif</b>: se divide y petrifica.</li>
+<li><b>Death Terror</b>: una variante de los vampiros que lanzan lanzas.</li>
+<li><b>Angel Knight</b>: el peor de todos. Desactiva los ataques de Luz y Sombra cuando luches contra ellos.</li>
+</ul>
+<p>Con una Force Sword, el ataque normal de Ratix basta para casi todo, sobre todo si lleva uno o dos Charm.</p>
+
+<h3 id="lab-primera">Primera zona</h3>
+<ol>
+<li>Nada más empezar, baja por la escalerita, ve a la derecha y sube hasta un cofre medio escondido con una <span class="it">Reverse Doll</span>.</li>
+<li>Vuelve a subir y ve a la derecha. En el cruce, arriba hay una <span class="it">Blackberry</span>; vuelve y toma el camino izquierdo hasta el <span class="it">Duel Suit</span>, una armadura magnífica para Iria o Perisie.</li>
+<li>Sigue hasta arriba a la derecha y sube la escalera. Ve a la izquierda, luego arriba (abajo da la vuelta) y baja al piso inferior.</li>
+<li>A la derecha, cruzando la pasarela estrecha, hay un <span class="it">Star Emblem</span> y un <span class="it">Protect Ring</span>. Vuelve a la izquierda y sube la escalera.</li>
+<li>Ve a la derecha (la izquierda da la vuelta), ignora el camino que baja y llegarás a un cruce de cuatro. Arriba no hay salida de momento: ve a la derecha.</li>
+<li>Baja la escalera y sigue hasta una <span class="it">Blueberry</span>. Vuelve arriba, ve dos veces a la derecha y sal de la pantalla.</li>
+</ol>
+
+<h3 id="lab-estasis">La sala de la estasis</h3>
+<ol>
+<li>No entres aún por la puerta: ve dos veces a la derecha para coger una <span class="it">Blueberry</span> y una <span class="it">Cure Paralysis</span>.</li>
+<li>Vuelve a la izquierda y sube en el cruce, por la escalerita, hasta una sala con un <span class="it">Duel Helm</span>.</li>
+<li>Regresa al cruce, ve a la izquierda y cruza la puerta. Sigue hasta que puedas bajar o seguir a la izquierda. Baja primero y sal a la derecha para coger otro <span class="it">Duel Helm</span>.</li>
+<li>Vuelve y ve a la izquierda hasta una sala llena de monstruos en estasis. Hacia abajo a la izquierda, y luego un poco arriba a la izquierda, hay un <span class="it">Sweet Syrup</span>.</li>
+<li>Sal primero por abajo a la derecha y sigue el camino hasta una <span class="it">?Herb (Artemis Leaf)</span>. Vuelve a la sala de la estasis y sal por la izquierda, a media altura.</li>
+<li>En el cruce, arriba y abajo no tienen salida: ve a la izquierda. Pasa de largo la puerta y sigue a la izquierda hasta un <span class="it">Stun Half</span>, una <span class="it">?Guard (Sylvan Helm)</span> y una <span class="it">?Guard (Sylvan Mail)</span>.</li>
+<li>Vuelve y entra por la puerta: hay un punto de guardado.</li>
+</ol>
+<p>Iria intenta piratear el ordenador central, fracasa y salta la alarma. Asmodeus aparece y os echa encima a sus secuaces.</p>
+<aside class="boss box"><p class="lab">Jefe</p><h4>DARKEYE? y Death Charona</h4>
+<p>Los Death Charona caen de un golpe o dos incluso con tus personajes más flojos, así que céntrate en el DARKEYE?. Su ataque giratorio hace mucho daño: rodéalo, mantenlo ocupado y, si puedes, aturdido. Desactiva los hechizos de Fuego y Sombra para este combate.</p></aside>
+
+<h3 id="lab-final">El último tramo</h3>
+<ol>
+<li>Cruza la puerta de arriba y sigue subiendo. Ve a la derecha y baja la escalera; sigue a la derecha, sube en el cruce (abajo no hay salida) y sal por la derecha: <span class="it">Cure Stone</span>, <span class="it">Cinderella Vial</span> y <span class="it">Star Ruby</span>.</li>
+<li>Vuelve arriba, ve a la izquierda y baja la escalera. Tienes tres salidas: abajo a la izquierda, abajo a la derecha y arriba.</li>
+<li>Abajo a la izquierda hay una <span class="it">Blueberry</span> y una <span class="it">?Jewelry (Fairy Ring)</span>. Por la salida del extremo inferior izquierdo se llega a una sala fácil de pasar por alto: el hechizo <b>Gremlin's Lair</b> para Ronixis, una <span class="it">Blueberry</span>, un <span class="it">Rainbow Diamond</span>, un <span class="it">Orihalcon</span> y un <span class="it">Mithril</span>.</li>
+<li>Vuelve y toma el camino de abajo a la derecha hasta una <span class="it">?Jewelry (Star Ring)</span> y una <span class="it">?Gem (Mithril)</span>.</li>
+<li>Regresa al cruce y toma el camino de arriba.</li>
+</ol>
+<aside class="warn box"><p class="lab">Punto sin retorno</p><p>Hasta aquí todavía puedes volver a Roak. En cuanto subas a la sala siguiente, ya no habrá vuelta atrás.</p></aside>
+<aside class="boss box"><p class="lab">Jefe</p><h4>Asmodeus</h4>
+<p>Tiene <b>28.000 HP</b> y varias formas:</p>
+<ol>
+<li>Primero lanza rayos.</li>
+<li>Después se desprende de la parte superior y lanza bombas de fuego. Mantenlo ocupado: si llega a lanzarlas, el grupo lo pasará muy mal.</li>
+<li>Se encoge hasta convertirse en un gran ojo mecánico que lanza Explode, Cure Light y Word of Death, capaz de matar de un golpe. Su evasión sube mucho.</li>
+<li>Por último se transforma en un ojo flotante que dispara un láser débil pero frecuente.</li>
+</ol>
+<p>Si lo mantienes aturdido el tiempo suficiente y le haces bastante daño, puede saltarse alguna forma antes de caer.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="revorse" data-n="15" data-short="Torre Revorse" data-group="Recta final">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 15</p>
+<h2>La Torre Revorse</h2>
+<p class="sum">El planeta Fargett y la última mazmorra. Llega con todo el grupo por encima del nivel 40 y los bolsillos llenos de Stone Charm.</p>
+<div class="meta"><span>Nivel recomendado: <b>40+</b></span><span>Jefe final: <b>Jie Revorse</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="revorse"></div><figcaption>Ilustración: La torre en un planeta lejano</figcaption></figure>
+<details class="facts"><summary>Enemigos y tesoros de la zona</summary><dl>
+<dt>Enemigos</dt><dd>Gladiator, Elder Magius, Dark Law, Medusa Eye, Lady Elvira, Spend Devil, Arachmene, Jie Revorse, Neo Revorse</dd>
+<dt>Objetos</dt><dd>Sour Syrup</dd>
+<dt>Armaduras</dt><dd>?Guard (Cat Band), ?Guard (Magical Bikini), ?Guard (Star Guard), Duel Suit, Elven Boots, Elven Cap ×2, Hermit Helm, Reflex ×2, Star Cloak ×2</dd>
+<dt>Armas</dt><dd>Doom Blade, Marvel Sword, Sylvan Bow ×2</dd>
+<dt>Hechizos</dt><dd>Meteor Swarm</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="revorse-llegada">Llegada a Fargett</h3>
+<p>Tras una larga secuencia de historia aparecéis en el planeta Fargett. Guarda si quieres y avanza hacia arriba: hay dos combates seguidos. Los <b>Gladiator</b> son más peligrosos que los Elder Magius, así que acaba con ellos primero.</p>
+<p>Tras otra escena estarás en la primera planta de la Torre Revorse. Hacia abajo vuelves a la sala donde os tuvieron presos. Hacia arriba hay una estatua que restaura HP y MP y, un poco más allá, un punto de guardado. Es el sitio perfecto para subir de nivel.</p>
+<aside class="warn box"><p class="lab">Los enemigos más peligrosos</p><p>Los <b>Medusa Eye</b> tienen un alcance enorme, te atraviesan y petrifican casi siempre que te tocan: los Stone Charm son vitales y conviene atacarlos de lejos. Los <b>Dark Law</b> paralizan, y las <b>Lady Elvira</b> son muy molestas. Sube a todo el grupo al menos al nivel 40. El combate del Clarinet 2 en la arena también ayuda; se puede ganar con buenas técnicas especiales como 7-Star Twin Slash.</p></aside>
+
+<h3 id="revorse-salas">El primer salón y sus puertas</h3>
+<ol>
+<li>Desde el punto de guardado, ve recto a la izquierda hasta un salón grande. La primera puerta de arriba tiene un <span class="it">Star Cloak</span>, un <span class="it">Sour Syrup</span>, una <span class="it">?Guard (Star Guard)</span> y una <span class="it">?Guard (Magical Bikini)</span>.</li>
+<li>Ve un poco a la izquierda y abajo. La puerta derecha guarda un <span class="it">Reflex</span>, un <span class="it">Star Cloak</span> y una <span class="it">Doom Blade</span>.</li>
+<li>Por la puerta izquierda, sube dos veces (abajo vuelves atrás) para coger un <span class="it">Hermit Helm</span> y una <span class="it">Marvel Sword</span>.</li>
+<li>Vuelve al salón y ve abajo a la izquierda. La puerta derecha tiene un <span class="it">Elven Cap</span>, un <span class="it">Reflex</span> y el hechizo <b>Meteor Swarm</b> para Ronixis y Joshua. La puerta izquierda es la que continúa.</li>
+</ol>
+
+<h3 id="revorse-interruptor">El interruptor y la subida</h3>
+<ol>
+<li>El primer desvío hacia abajo todavía no lleva a ninguna parte: sube. En el siguiente cruce, sube otra vez para coger dos <span class="it">Sylvan Bow</span> y una <span class="it">?Guard (Cat Band)</span>.</li>
+<li>Baja y sigue hasta otro cruce. Baja primero para coger un <span class="it">Elven Cap</span> y un <span class="it">Reflex</span>, y después sube.</li>
+<li>Llegas a una sala con un interruptor. Púlsalo y vuelve hasta la puerta inferior izquierda del primer salón.</li>
+<li>El desvío hacia abajo ya está abierto. Entra y sube la escalera.</li>
+<li>Entra por la puerta izquierda y sube del todo: la puerta de arriba a la izquierda tiene un <span class="it">Duel Suit</span> y la sala de arriba a la derecha unas <span class="it">Elven Boots</span>.</li>
+<li>Baja, entra por la puerta derecha y sube hasta un punto de guardado.</li>
+</ol>
+
+<h3 id="revorse-cinco">Las cinco salas</h3>
+<p>Cinco salas, cada una con un interruptor, que hay que pulsar en orden. Empieza por la de arriba a la izquierda y sigue en sentido contrario a las agujas del reloj:</p>
+<ol>
+<li>Ve a la izquierda y sube dos salas: pulsa el interruptor.</li>
+<li>Baja una sala: pulsa.</li>
+<li>Baja a la sala central: pulsa.</li>
+<li>Sube por el lado derecho: pulsa.</li>
+<li>Sube una más: pulsa.</li>
+</ol>
+<p>Ve a la izquierda y sube por la puerta. Sigue recto hacia arriba hasta un punto de guardado.</p>
+<aside class="warn box"><p class="lab">Guarda aquí</p><p>Haz una partida normal antes de seguir. Arriba está el jefe final.</p></aside>
+
+<h3 id="revorse-jefe">El combate final</h3>
+<p>Lleva a Milly y a dos luchadores con al menos una técnica especial cada uno; lo ideal es que Ratix tenga <b>7-Star Twin Slash</b>.</p>
+<aside class="boss box"><p class="lab">Jefe final · Primera fase</p><h4>Jie Revorse</h4>
+<p>No tiene mucha vida, pero sí una defensa muy alta. Encadena técnicas especiales sin parar y que Milly lance Fairy Light o Cure All continuamente. Aléjate cuando lo veas rodeado de un resplandor.</p></aside>
+<aside class="boss box"><p class="lab">Jefe final · Segunda fase</p><h4>Neo Revorse</h4>
+<p>Tras caer, muestra su verdadera forma con <b>32.000 HP</b>. Sigue igual: técnicas especiales, Fairy Light de Milly y mantenerlo ocupado y aturdido el mayor tiempo posible. Si cae alguien, resucítalo enseguida con una Resurrect Mist, mejor con Milly, porque si lo hace Ratix queda expuesto un momento.</p></aside>
+<p>El final cambia según la composición del grupo y la afinidad entre los personajes. Con Ashlay o Cius, Perisie, Marvel y Joshua verás una escena especial.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="epilogo" data-n="16" data-short="Después del final" data-group="Recta final">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 16</p>
+<h2>Después del final</h2>
+<p class="sum">La partida terminada guarda una sorpresa: la habilidad Oracle abre una sala secreta, la vuelta al laboratorio y las Ruinas de las Siete Estrellas.</p>
+<div class="meta"><span>Habilidad clave: <b>Oracle</b></span><span>Mazmorra extra: <b>Ruinas de las Siete Estrellas</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="epilogo"></div><figcaption>Ilustración: Siete estrellas sobre unas ruinas</figcaption></figure>
+<details class="facts"><summary>Tesoros de la zona</summary><dl>
+<dt>Objetos</dt><dd>Cure Stone, Mithril (puede faltar)</dd>
+<dt>Armaduras</dt><dd>Duel Suit</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="epilogo-oracle">La habilidad Oracle</h3>
+<p>Reinicia la consola: la partida terminada aparece marcada con una estrella. Cárgala, enseña a un personaje la habilidad <b>Oracle</b> y úsala desde el menú Special. Aparecerás en una especie de cueva.</p>
+<p>Las cinco puertas de arriba se abren a medida que subes de nivel Oracle, aunque dentro solo están los programadores del juego. Lo importante son las dos salidas: la izquierda lleva a la primera planta de la Torre Revorse y la derecha a Tatoroy.</p>
+<aside class="box"><p class="lab">Ruinas de las Siete Estrellas</p><p>Su entrada está exactamente en el punto de Tatoroy donde te deja Oracle. Es una mazmorra enorme y muy difícil.</p></aside>
+
+<h3 id="epilogo-laboratorio">Los últimos tesoros del laboratorio</h3>
+<p>Desde Sylvalant puedes volver en barco al Mundo Demoníaco y al Laboratorio del Tiempo y el Espacio. Llega hasta la sala de Asmodeus: ahora puedes pasar por detrás de donde estaba él. Sube por la escalera de mano y ve a la izquierda para coger una <span class="it">Cure Stone</span> y un <span class="it">Duel Suit</span>, y del todo a la derecha para un <span class="it">Mithril</span>.</p>
+<aside class="box"><p class="lab">Nota</p><p>Si ya cogiste el Mithril de la sala que hay pasado el DARKEYE?, este no aparecerá.</p></aside>
+<p>Cuando acabes, usa Oracle para volver a Tatoroy y prepárate para las ruinas.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="personajes" data-n="A" data-short="Personajes reclutables" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Apéndice A</p>
+<h2>Personajes reclutables</h2>
+<p class="sum">Quién puede unirse, dónde y qué decisiones lo impiden. El grupo admite un máximo de ocho personajes.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="hub"></div><figcaption>Ilustración: Horizonte estelar</figcaption></figure>
+<div class="walk">
+<h3 id="personajes-tabla">Todos los reclutas</h3>
+<div class="tbl"><table>
+<thead><tr><th>Personaje</th><th>Cómo se consigue</th><th>Incompatibilidades</th></tr></thead>
+<tbody>
+<tr><td><b>Milly</b></td><td>Vuelve en <a href="#van-ecdart">Ecdart</a> (con Cius o sin reclutas) o en <a href="#syl-capital">Sylvalant</a> (con Ashlay o Fear).</td><td>Solo regala los Charm si vuelve en Ecdart.</td></tr>
+<tr><td><b>Ronixis</b></td><td>Vuelve al grupo en <a href="#van-ionis">Ionis</a>.</td><td>Ninguna.</td></tr>
+<tr><td><b>Cius</b></td><td>Opción (1) al salir de la tienda de Badam en <a href="#pasado-decision">Hot</a>.</td><td>No puede coincidir con Ashlay.</td></tr>
+<tr><td><b>Ashlay</b></td><td>Arena de <a href="#ashlay-reclutar">Tatoroy</a>, siguiendo los pasos de su ruta.</td><td>Solo si Cius se marchó.</td></tr>
+<tr><td><b>Fear</b></td><td>Pronto, en la <a href="#fear-carcel">prisión de Astral</a>, o más tarde al recibir el <a href="#santuario-astral">Emblema de Astral</a>.</td><td>Si se une pronto pierde God of War y no puede volver a Astral. En Parj, Fear y Joshua van juntos.</td></tr>
+<tr><td><b>Joshua</b></td><td>Responde (1) dos veces al salir del <a href="#parj-decision">Templo de Parj</a>.</td><td>Con Fear, la tabla de respuestas de Parj decide.</td></tr>
+<tr><td><b>Marvel</b></td><td>En <a href="#van-ionis">Ionis</a>: automática con Joshua o Ashlay; sin nadie, no bebas en el bar.</td><td>Se va si llevas a Cius o Fear sin Joshua.</td></tr>
+<tr><td><b>Tinek</b></td><td>Rango C de la arena con Ratix, nueva tanda y cuatro victorias seguidas. Escoge (1) al final.</td><td>Necesita una plaza libre.</td></tr>
+<tr><td><b>Perisie</b></td><td>PA en Clatos, nombre (3) para el gato y Ocarina equipada a Ratix.</td><td>Sin la Ocarina de Portmis es imposible.</td></tr>
+</tbody></table></div>
+<h3 id="personajes-consejos">Combinaciones recomendadas</h3>
+<p>La ruta que consigue más personajes es la de <b>Cius o Ashlay + Joshua + Marvel</b>, completando después con Fear, Tinek o Perisie. Para ver la escena especial del final necesitas a Ashlay o Cius, Perisie, Marvel y Joshua en el grupo.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="fuentes" data-n="B" data-short="Créditos y fuentes" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Apéndice B</p>
+<h2>Créditos y fuentes</h2>
+<p class="sum">De dónde sale la información de esta guía.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="epilogo"></div><figcaption>Ilustración: Siete estrellas sobre unas ruinas</figcaption></figure>
+<div class="walk">
+<h3 id="fuentes-lista">Fuentes</h3>
+<p>Esta guía es un texto original de Tecnogames. Las rutas, la ubicación de los cofres, las respuestas a las decisiones y los datos de los jefes proceden de la comunidad de jugadores, sobre todo del santuario de Star Ocean de RPGClassics, que recomendamos visitar para consultar sus tablas de objetos, técnicas y misiones secundarias:</p>
+<ul>
+<li><a href="https://shrines.rpgclassics.com/snes/so1/">RPGClassics · Star Ocean Shrine</a></li>
+</ul>
+<p>Star Ocean salió a la venta en Japón el 19 de julio de 1996 para Super Famicom. Lo desarrolló tri-Ace y lo publicó Enix. Nunca se lanzó oficialmente fuera de Japón: los nombres de esta guía son los de la traducción de los fans de DeJap.</p>
+<h3 id="fuentes-capturas">Capturas de pantalla</h3>
+<p>Las ilustraciones de cada capítulo son originales. Cuando el autor añade capturas propias del juego, aparecen debajo del apartado correspondiente.</p>
+</div>
+</div>
+</section>
+
+</main>
+<aside class="rail" aria-label="Ficha del juego">
+  <div class="rcard">
+    <div class="rcover" data-scene="so"></div>
+    <h2>Star Ocean</h2>
+    <dl class="fact">
+      <dt>Plataforma</dt><dd>Super Famicom</dd>
+      <dt>Lanzamiento</dt><dd>19 de julio de 1996 (solo Japón)</dd>
+      <dt>Desarrollo</dt><dd>tri-Ace</dd>
+      <dt>Editora</dt><dd>Enix</dd>
+      <dt>Género</dt><dd>Rol de acción</dd>
+      <dt>Música</dt><dd>Motoi Sakuraba</dd>
+      <dt>Remakes</dt><dd>PSP (2007), PS4 y Switch</dd>
+      <dt>Traducción</dt><dd>DeJap (fans)</dd>
+    </dl>
+  </div>
+  <div class="rcard" id="jumpcard"><h2>En esta página</h2><ul class="jump" id="jump"></ul></div>
+</aside>
+</div>
+<footer class="gfoot">Tecnogames · Guía de fans sin afiliación con Square Enix ni tri-Ace. Star Ocean es una marca de sus respectivos propietarios.</footer>
+<script src="../../assets/scenes.js"></script>
+<script src="../../assets/guide.js"></script>
+</body>
+</html>
