@@ -221,3 +221,11 @@ details.boss.mini>summary:hover{background:#4a4a4a}
 .bbody ul,.bbody ol{margin:4px 0 10px;padding-left:1.35em}
 .bbody li{margin:5px 0}
 @media (max-width:600px){.bstats{grid-template-columns:minmax(0,1fr)}.bstats dt{margin-top:4px}}
+
+/* spoiler-safe index footer and folded spoiler lists */
+.tocfoot{margin:18px 8px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tocnote{margin:0;font-size:13px;color:var(--soft);line-height:1.4}
+.tocfoot button{min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:600 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.tocfoot button:hover{background:var(--tint)}
+details.spoil{margin:10px 0 18px}
+.spoilin{padding:0 14px 8px}

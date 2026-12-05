@@ -120,7 +120,6 @@
   S.intro = function (id, r) {
     var b = defs(id, '#2a5d8f', '#f4c48a', '#ffe6b0') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(980, 140, 34, '#fff0cf', id);
     b += ridge(r, 170, 60, 6, '#7d8fb3') + '<path d="M700,400 L860,90 L1010,400Z" fill="#6a7aa0"/><path d="M860,90 L1010,400 L900,400Z" fill="#000" opacity=".18"/><path d="M860,90 L832,150 L860,140 L884,152Z" fill="#fff" opacity=".8"/>';
-    b += '<path d="M840,0 L880,0 L900,95 L820,95Z" fill="#c8f6ff" opacity=".45"/>';
     b += ridge(r, 290, 18, 8, '#4f7a52');
     for (var i = 0; i < 9; i++) b += tree(40 + i * 70 + r() * 30, 330 + r() * 10, 0.9 + r() * 0.4, '#3f6b45', '#2b4a31');
     b += house(260, 352, 1.3, '#e7d2ab', '#b4553f') + house(380, 360, 1.1, '#dcc49c', '#8c4a3a') + house(150, 366, 1, '#e7d2ab', '#9a5a3d');
@@ -172,10 +171,19 @@
     var b = defs(id, '#3c7fc4', '#bfe3f0', '#fff6d0') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(1040, 80, 30, '#fff7da', id);
     b += ridge(r, 220, 30, 7, '#8fb0c8') + castle(200, 250, 0.45, '#b6bccb', '#4a6aa8', '#ffe6a3');
     b += ridge(r, 280, 16, 9, '#7fae66');
-    b += '<circle cx="660" cy="250" r="30" fill="#5d6470" opacity=".55"/><circle cx="690" cy="215" r="40" fill="#7a808c" opacity=".45"/><circle cx="650" cy="170" r="50" fill="#9aa0aa" opacity=".35"/>';
-    b += ship(620, 300, 1.7, 18, '#d4dce6', '#ff9d6b') + '<path d="M480,330 Q620,300 780,334Z" fill="#5c7a44"/>';
+    for (var t = 0; t < 6; t++) b += tree(470 + t * 55 + r() * 20, 338 + r() * 8, 0.9 + r() * 0.4, '#5c8f4a', '#3f6b35');
+    b += house(700, 345, 1, '#e8d6b0', '#a8553e');
     for (var i = 0; i < 7; i++) b += pine(860 + i * 50, 340 + r() * 8, 0.9 + r() * .5, '#3e6b3a', '#2a4c28');
     b += '<path d="M0,346 Q600,330 1200,348 V400 H0Z" fill="#577f45"/>';
+    return b;
+  };
+  S.vancastle = function (id, r) {
+    var b = defs(id, '#4a8fd0', '#d6ecf5', '#fff6d0') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(1020, 90, 32, '#fff7da', id);
+    b += ridge(r, 230, 35, 7, '#9db7cc') + ridge(r, 285, 18, 9, '#86ad6e');
+    b += castle(620, 300, 1.05, '#d2d6df', '#3f63a8', '#ffe6a3');
+    b += house(300, 352, 1.1, '#efe0c0', '#a8553e') + house(410, 360, 0.95, '#e5d3b0', '#8c4a3a') + house(850, 356, 1.05, '#efe0c0', '#9a5a3d') + house(960, 362, 0.9, '#e5d3b0', '#a8553e');
+    for (var i = 0; i < 5; i++) b += tree(60 + i * 45, 365 + r() * 6, 0.9 + r() * 0.3, '#5c8f4a', '#3f6b35');
+    b += '<path d="M0,362 Q600,346 1200,364 V400 H0Z" fill="#6c9655"/>';
     return b;
   };
   S.laberinto = function (id, r) {
@@ -256,7 +264,7 @@
     return b;
   };
 
-  var LABEL = { hub: 'Horizonte estelar', so: 'Planeta sobre un océano de estrellas', cover: 'Portada de la guía', digi: 'Amanecer digital', dq: 'Árbol gigante y espada en la roca', intro: 'Aldea al amanecer bajo una montaña', pasado: 'Aldea al atardecer y un cruce de caminos', velcant: 'Guarida pirata en un islote de noche', 'astral-cius': 'Castillo sobre un acantilado de noche', 'astral-ashlay': 'Castillo sobre un acantilado al anochecer', 'astral-fear': 'Castillo en alerta de noche', parj: 'Templo antiguo en el bosque', van: 'Nave estrellada en la pradera', laberinto: 'Laberinto subterráneo con un emblema', sylvalant: 'Reino nevado', moore: 'Palacio junto al mar', santuario: 'Pasillos de tecnología antigua', 'mundo-demoniaco': 'Mundo demoníaco con un portal', laboratorio: 'Laboratorio espacial', revorse: 'Torre en un planeta lejano', epilogo: 'Constelación de siete estrellas sobre unas ruinas' };
+  var LABEL = { hub: 'Horizonte estelar', so: 'Planeta sobre un océano de estrellas', cover: 'Portada de la guía', digi: 'Amanecer digital', dq: 'Árbol gigante y espada en la roca', intro: 'Aldea al amanecer bajo una montaña', pasado: 'Aldea al atardecer y un cruce de caminos', velcant: 'Guarida pirata en un islote de noche', 'astral-cius': 'Castillo sobre un acantilado de noche', 'astral-ashlay': 'Castillo sobre un acantilado al anochecer', 'astral-fear': 'Castillo de noche', parj: 'Templo antiguo en el bosque', van: 'Praderas camino del oeste', laberinto: 'Laberinto subterráneo con un emblema', vancastle: 'Una ciudad con castillo', sylvalant: 'Reino nevado', moore: 'Palacio junto al mar', santuario: 'Pasillos de tecnología antigua', 'mundo-demoniaco': 'Mundo demoníaco con un portal', laboratorio: 'Laboratorio espacial', revorse: 'Torre en un planeta lejano', epilogo: 'Constelación de siete estrellas sobre unas ruinas' };
   window.TGScene = function (kind) {
     var fn = S[kind] || S.so; uid++;
     var seed = 0; for (var i = 0; i < kind.length; i++) seed = seed * 31 + kind.charCodeAt(i);

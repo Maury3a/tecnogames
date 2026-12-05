@@ -6,7 +6,7 @@
   const KEY = 'tg:' + (body.dataset.guide || 'guide');
   let store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
-  store.done = store.done || {}; store.loot = store.loot || {};
+  store.done = store.done || {}; store.loot = store.loot || {}; store.visited = store.visited || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode */ } };
 
   const chapters = [...document.querySelectorAll('section.ch')];
@@ -62,7 +62,7 @@
     }
     const pg = document.createElement('nav');
     pg.className = 'pager'; pg.setAttribute('aria-label', 'Capítulos');
-    const prev = chapters[i - 1], next = chapters[i + 1];
+    const prev = chapters[i - 1], next = ch.dataset.next ? document.getElementById(ch.dataset.next) : chapters[i + 1];
     if (prev) pg.innerHTML += '<a href="#' + prev.id + '" class="pv"><span class="ar" aria-hidden="true">‹</span><span class="t"><small>Anterior</small><b></b></span></a>';
     if (next) pg.innerHTML += '<a href="#' + next.id + '" class="nx"><span class="t"><small>Siguiente</small><b></b></span><span class="ar" aria-hidden="true">›</span></a>';
     if (prev) pg.querySelector('.pv b').textContent = prev.dataset.short || prev.querySelector('h2').textContent;
@@ -71,11 +71,12 @@
   });
 
   /* sidebar */
-  let lastGroup = null;
+  let lastGroup = null, groupLi = null;
+  const tocItems = [], groupLis = [];
   chapters.forEach(ch => {
     if (ch.dataset.group && ch.dataset.group !== lastGroup) {
       lastGroup = ch.dataset.group;
-      const g = document.createElement('li'); g.className = 'grp'; g.textContent = lastGroup; toc.appendChild(g);
+      groupLi = document.createElement('li'); groupLi.className = 'grp'; groupLi.textContent = lastGroup; toc.appendChild(groupLi); groupLis.push(groupLi);
     }
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -83,6 +84,7 @@
     const n = document.createElement('span'); n.className = 'n'; n.textContent = ch.dataset.n || '·';
     const t = document.createElement('span'); t.textContent = ch.dataset.short || ch.querySelector('h2').textContent;
     a.append(n, t); li.appendChild(a);
+    tocItems.push({ ch: ch, li: li, t: t, grp: groupLi });
     const subs = [...ch.querySelectorAll('.walk h3[id]')];
     if (subs.length) {
       const ul = document.createElement('ul'); ul.hidden = true;
@@ -90,6 +92,37 @@
       li.appendChild(ul);
     }
     toc.appendChild(li);
+  });
+  const tocFoot = document.createElement('div'); tocFoot.className = 'tocfoot';
+  tocFoot.innerHTML = '<p class="tocnote"></p><button type="button" id="tocfull"></button><button type="button" id="tocreset">Volver a ocultar lo que va después de este capítulo</button>';
+  side.appendChild(tocFoot);
+
+  /* spoiler-safe index: only chapters already opened and the next one (without its title) */
+  const titleOf = ch => ch.dataset.short || ch.querySelector('h2').textContent;
+  const isExtra = ch => ch.dataset.count === 'no';
+  const nextOf = ch => ch.dataset.next ? document.getElementById(ch.dataset.next) : chapters[chapters.indexOf(ch) + 1];
+  const known = ch => !!store.fullToc || isExtra(ch) || !!store.visited[ch.id];
+  const labelOf = ch => known(ch) ? titleOf(ch) : (/^\d+$/.test(ch.dataset.n || '') ? 'Capítulo ' + ch.dataset.n : 'Siguiente capítulo');
+  function applyReveal() {
+    const full = !!store.fullToc, nexts = new Set();
+    chapters.forEach(ch => { if (store.visited[ch.id]) { const nx = nextOf(ch); if (nx) nexts.add(nx.id); } });
+    const shown = new Set();
+    tocItems.forEach(o => {
+      const vis = full || isExtra(o.ch) || !!store.visited[o.ch.id] || nexts.has(o.ch.id);
+      o.li.hidden = !vis;
+      o.t.textContent = labelOf(o.ch);
+      if (vis && o.grp) shown.add(o.grp);
+    });
+    groupLis.forEach(g => { g.hidden = !shown.has(g); });
+    document.querySelectorAll('.pager a').forEach(a => { const tgt = document.getElementById(a.getAttribute('href').slice(1)); if (tgt) a.querySelector('b').textContent = labelOf(tgt); });
+    tocFoot.querySelector('.tocnote').textContent = full ? 'Estás viendo el índice completo.' : 'Para no destripar nada, el índice solo muestra los capítulos que ya has abierto y el siguiente.';
+    document.getElementById('tocfull').textContent = full ? 'Ocultar los capítulos que aún no has leído' : 'Mostrar el índice completo (con spoilers)';
+  }
+  document.getElementById('tocfull').addEventListener('click', () => { store.fullToc = !store.fullToc; save(); applyReveal(); });
+  document.getElementById('tocreset').addEventListener('click', () => {
+    const cur = chapters.indexOf(current); store.visited = {}; store.fullToc = false;
+    chapters.forEach((c, i) => { if (i <= cur && !(i >= 4 && i <= 6 && c !== current && cur >= 4 && cur <= 6)) store.visited[c.id] = 1; });
+    save(); applyReveal();
   });
 
   function refresh() {
@@ -163,7 +196,8 @@
       document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
       if (crumb) crumb.textContent = ch.dataset.short || ch.querySelector('h2').textContent;
       document.title = (ch === chapters[0] ? '' : (ch.dataset.short || '') + ' · ') + (body.dataset.title || document.title);
-      if (ch !== chapters[0]) { store.last = ch.id; save(); }
+      if (ch !== chapters[0]) store.last = ch.id;
+      store.visited[ch.id] = 1; save();
     }
     toc.querySelectorAll('a[data-ch]').forEach(a => {
       const on = a.dataset.ch === ch.id;
@@ -176,7 +210,7 @@
     else if (!fromLoad || hash) window.scrollTo(0, 0);
     const act = toc.querySelector('a.on');
     if (act && side.scrollHeight > side.clientHeight) { const r = act.getBoundingClientRect(), sr = side.getBoundingClientRect(); if (r.top < sr.top || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - 80; }
-    refresh();
+    refresh(); applyReveal();
   }
   window.addEventListener('hashchange', () => { show(location.hash.slice(1)); closeMenu(); });
 
@@ -245,7 +279,7 @@
   }
 
   /* keyboard */
-  const go = d => { const i = chapters.indexOf(current) + d; if (chapters[i]) location.hash = chapters[i].id; };
+  const go = d => { const t = d > 0 ? nextOf(current) : chapters[chapters.indexOf(current) - 1]; if (t) location.hash = t.id; };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeSearch(); closeMenu(); return; }
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
