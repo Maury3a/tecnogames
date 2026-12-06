@@ -43,9 +43,9 @@ MARCAS = [
     ('playstation', r'state of play|playstation|ps5|ps vr', True),
     ('nintendo', r'nintendo|indie world|treehouse', True),
     ('xbox', r'xbox|developer direct|id@xbox', True),
-    ('sgf', r'summer game fest|day of the devs|wholesome direct|future games show|pc gaming show|ubisoft forward|devolver', True),
+    ('sgf', r'^summer game fest|wholesome direct|future games show|pc gaming show|ubisoft forward', True),
     ('gamescom', r'gamescom|opening night live', True),
-    ('tga', r'game awards', True),
+    ('tga', r'^the game awards', True),
     ('tgs', r'tokyo game show', True),
     ('e3', r'\be3\b', True),
 ]
@@ -141,7 +141,7 @@ def similares(a, b):
 
 def gematsu():
     """Lista de eventos de Gematsu desde hace unos meses hasta dentro de año y medio. None si no se pudo leer."""
-    d0 = (hoy() - dt.timedelta(days=150)).isoformat()
+    d0 = (hoy() - dt.timedelta(days=260)).isoformat()
     d1 = (hoy() + dt.timedelta(days=600)).isoformat()
     out, pag = [], 1
     while pag <= 8:
@@ -251,6 +251,28 @@ def mismo_evento(a, b):
     return similares(a['nombre'], b['nombre']) >= 0.5
 
 
+def traducir(texto):
+    """Google Translate y, si corta por exceso de peticiones, MyMemory. Si ninguno responde devuelve el texto tal cual."""
+    es = E.traducir(texto)
+    if es.strip() != texto.strip():
+        return es
+    try:
+        out = []
+        for frase in re.split(r'(?<=[.!?])\s+', texto[:900]):
+            if not frase.strip():
+                continue
+            u = 'https://api.mymemory.translated.net/get?' + urllib.parse.urlencode({'q': frase[:450], 'langpair': 'en|es'})
+            r = json.loads(P.http(u, tries=2).decode('utf-8'))
+            t = (r.get('responseData') or {}).get('translatedText') or ''
+            if not t or 'MYMEMORY' in t.upper():
+                return texto
+            out.append(html.unescape(t))
+        return ' '.join(out) or texto
+    except Exception as e:  # noqa: BLE001
+        log('  MyMemory tampoco:', e)
+        return texto
+
+
 def preparar(nuevo, previo, traducciones):
     """Rellena la descripción en español (solo se traduce lo nuevo o lo que ha cambiado)."""
     en = nuevo.pop('_desc_en', '') or ''
@@ -261,7 +283,7 @@ def preparar(nuevo, previo, traducciones):
     elif en and traducciones[0] > 0 and traducciones[1] < 2:
         traducciones[0] -= 1
         time.sleep(1.2)  # el traductor público corta con 429 si se le pide muy deprisa
-        es = E.traducir(en)
+        es = traducir(en)
         if es.strip() == en.strip():  # no tradujo: se deja en inglés y se reintenta en la próxima pasada
             traducciones[1] += 1
             nuevo['desc'], nuevo['h'] = E.recortar(en, 420), ''
