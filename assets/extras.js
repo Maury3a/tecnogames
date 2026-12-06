@@ -89,11 +89,11 @@
           videoId: t.id, host: 'https://www.youtube-nocookie.com',
           playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, playsinline: 1, cc_load_policy: 0, origin: location.origin },
           events: {
-            onReady: function (e) { e.target.mute(); e.target.playVideo(); ajustar(); },
+            onReady: function (e) { e.target.mute(); ajustar(); },
             onStateChange: function (e) {
               if (!vivo || !box) return;
               if (e.data === 1) {
-                if (!empezado) { empezado = true; clearTimeout(espera); ajustar(); box.classList.add('on'); }
+                if (!empezado) { empezado = true; clearTimeout(espera); ajustar(); setTimeout(function () { if (vivo && box) box.classList.add('on'); }, 1100); }
                 if (!bucle) bucle = setInterval(function () {
                   try { var d2 = player.getDuration(); if (d2 > 5 && player.getCurrentTime() >= d2 - 0.7) player.seekTo(0, true); } catch (er) {}
                 }, 400);

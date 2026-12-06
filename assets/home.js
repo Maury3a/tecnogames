@@ -9,6 +9,15 @@
     set: function (k, v) { try { localStorage.setItem('tg:' + k, JSON.stringify(v)); } catch (e) {} }
   };
   var favs = LS.get('favs', {});
+  var orden = LS.get('orden', []);
+  (function aplicarOrden() {
+    if (!orden.length) return;
+    var pos = {}; orden.forEach(function (id, i) { pos[id] = i; });
+    var nuevos = J.filter(function (g) { return !(g.id in pos); });
+    var viejos = J.filter(function (g) { return g.id in pos; }).sort(function (a, b) { return pos[a.id] - pos[b.id]; });
+    var todos = nuevos.concat(viejos); J.length = 0; todos.forEach(function (g) { J.push(g); });
+  })();
+  var ordenando = false, arrastrado = null;
   var params = new URLSearchParams(location.search);
   var filtro = params.get('f') || 'todos';
   var q = '';
@@ -70,6 +79,7 @@
     document.title = j.titulo + ' · Tecnogames';
     if (!same && !quiet) { var hx = $('hx'); hx.classList.remove('in'); void hx.offsetWidth; hx.classList.add('in'); }
     LS.set('sel', j.id);
+    if (ordenando) $('ord-t').textContent = j.titulo;
     marcar();
     if (fondoCtl) { fondoCtl.destroy(); fondoCtl = null; }
     if (window.TGExtras && !same) fondoCtl = TGExtras.fondo(j, art);
@@ -134,7 +144,21 @@
       else { var d = document.createElement('div'); d.className = 'scn'; d.innerHTML = window.TGScene ? window.TGScene(j.escena || 'hub') : ''; b.appendChild(d); }
       if (hasGuide(j)) b.insertAdjacentHTML('beforeend', '<span class="gi" title="Tiene guía"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>');
       else if (nMods(j)) b.insertAdjacentHTML('beforeend', '<span class="bd m">' + nMods(j) + ' MODS</span>');
-      b.addEventListener('click', function () { if (cur === j) location.href = ficha(j); else select(j); });
+      b.addEventListener('click', function () { if (ordenando || cur !== j) select(j); else location.href = ficha(j); });
+      if (ordenando) {
+        b.draggable = true;
+        b.addEventListener('dragstart', function (e) { arrastrado = j; b.classList.add('dragging'); try { e.dataTransfer.setData('text/plain', j.id); e.dataTransfer.effectAllowed = 'move'; } catch (er) {} });
+        b.addEventListener('dragend', function () { arrastrado = null; b.classList.remove('dragging'); });
+        b.addEventListener('dragover', function (e) { if (arrastrado && arrastrado !== j) { e.preventDefault(); b.classList.add('over'); } });
+        b.addEventListener('dragleave', function () { b.classList.remove('over'); });
+        b.addEventListener('drop', function (e) {
+          e.preventDefault(); b.classList.remove('over');
+          if (!arrastrado || arrastrado === j) return;
+          var de = J.indexOf(arrastrado), a = J.indexOf(j);
+          J.splice(de, 1); J.splice(a, 0, arrastrado);
+          cur = arrastrado; guardarOrden(); pintar(); select(arrastrado, true);
+        });
+      }
       row.appendChild(b);
     });
     if (P && filtro === 'todos') {
@@ -154,6 +178,29 @@
     var rbs = document.querySelectorAll('.rb[data-f]');
     for (var i = 0; i < rbs.length; i++) { var on = rbs[i].dataset.f === filtro; rbs[i].classList.toggle('on', on); rbs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
   }
+
+  function guardarOrden() { orden = J.map(function (g) { return g.id; }); LS.set('orden', orden); }
+  function ordMover(d) {
+    if (!cur) return;
+    var i = vis.indexOf(cur), k = i + d;
+    if (i < 0 || k < 0 || k >= vis.length) return;
+    var a = J.indexOf(cur), b = J.indexOf(vis[k]);
+    J[a] = vis[k]; J[b] = cur;
+    guardarOrden(); pintar();
+  }
+  function modoOrden(on) {
+    ordenando = !!on;
+    document.body.classList.toggle('ord', ordenando);
+    $('b-orden').setAttribute('aria-pressed', ordenando ? 'true' : 'false');
+    $('ordbar').hidden = !ordenando;
+    $('ord-t').textContent = cur ? cur.titulo : 'Elige un juego';
+    pintar();
+    if (ordenando) toast('Toca un juego y muévelo con Antes y Después, o arrástralo', 3200);
+  }
+  $('b-orden').addEventListener('click', function () { modoOrden(true); });
+  $('ord-ok').addEventListener('click', function () { modoOrden(false); });
+  $('ord-l').addEventListener('click', function () { ordMover(-1); });
+  $('ord-r').addEventListener('click', function () { ordMover(1); });
 
   function mover(d) {
     if (!vis.length) return;
@@ -196,6 +243,13 @@
   function escribiendo() { var a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); }
   document.addEventListener('keydown', function (e) {
     if ((P && P.abierta()) || (gui && gui.abierta()) || escribiendo() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (ordenando) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ordMover(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); ordMover(-1); }
+      else if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); modoOrden(false); }
+      return;
+    }
+    if (e.key === 'o' || e.key === 'O') { modoOrden(true); return; }
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); mover(1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); mover(-1); }
     else if (e.key === 'Enter') { var a = document.activeElement; if (!a || a === document.body || a.classList.contains('th')) { e.preventDefault(); $('b-pri').click(); } }
@@ -214,6 +268,14 @@
       var press = function (k) { return b[k] && !prev[k]; };
       if (P && P.abierta()) { if (press(1)) P.cerrar(); prev = b; requestAnimationFrame(pad); return; }
       if (gui && gui.abierta()) { if (press(1)) gui.cerrar(); prev = b; requestAnimationFrame(pad); return; }
+      if (ordenando) {
+        if (press(15) || press(5)) ordMover(1);
+        if (press(14) || press(4)) ordMover(-1);
+        if (Math.abs(ax) > .6) { if (now > hold) { ordMover(ax > 0 ? 1 : -1); hold = now + 280; } } else hold = 0;
+        if (press(0) || press(1)) modoOrden(false);
+        prev = b; requestAnimationFrame(pad); return;
+      }
+      if (press(7)) modoOrden(true);
       if (press(8)) anadir('');
       if (press(15) || press(5)) mover(1);
       if (press(14) || press(4)) mover(-1);
