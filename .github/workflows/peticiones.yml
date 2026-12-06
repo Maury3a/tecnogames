@@ -29,8 +29,9 @@ permissions:
   issues: write
   pages: write
 
+# Un grupo por petición: así nunca se cancela una que está esperando; si dos guardan a la vez, el script repite el cambio.
 concurrency:
-  group: tecnogames-datos
+  group: tecnogames-${{ github.event.issue.number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
