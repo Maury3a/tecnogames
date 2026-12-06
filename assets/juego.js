@@ -163,10 +163,11 @@
   if (location.hash === '#mods') setTimeout(function () { var y = $('t-mods').getBoundingClientRect().top + window.pageYOffset - 12; if (y > window.innerHeight * .45) window.scrollTo(0, y); }, 60);
 
   var gui = window.TGExtras ? TGExtras.guias(j, $('t-guias'), toast) : null;
+  var notas = window.TGNotas ? TGNotas.iniciar(j, $('t-notas'), toast) : null;
 
   /* teclado y mando: B o Escape vuelve a la portada, izquierda/derecha cambian de pestaña */
   document.addEventListener('keydown', function (e) {
-    if ((P && P.abierta()) || (gui && gui.abierta())) return;
+    if ((P && P.abierta()) || (gui && gui.abierta()) || (notas && notas.abierta())) return;
     var a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
     if (e.key === 'Escape') { e.preventDefault(); location.href = './'; }
     else if (e.key === 'ArrowRight') abrir('mods', true);
@@ -181,6 +182,7 @@
       var press = function (k) { return b[k] && !prev[k]; };
       if (P && P.abierta()) { if (press(1)) P.cerrar(); prev = b; requestAnimationFrame(pad); return; }
       if (gui && gui.abierta()) { if (press(1)) gui.cerrar(); prev = b; requestAnimationFrame(pad); return; }
+      if (notas && notas.abierta()) { prev = b; requestAnimationFrame(pad); return; }
       if (press(1)) location.href = './';
       if (press(3)) anadirMod();
       if (press(2)) gui && gui.abrir();
