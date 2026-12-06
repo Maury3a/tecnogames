@@ -7,6 +7,7 @@
   'use strict';
   var REPO = 'Maury3a/tecnogames';
   var KEY = 'tg:pendE';
+  var TOK = 'tg:tok';
   var MAX_PEND = 60 * 60 * 1000;
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -29,7 +30,7 @@
 
   var items = (window.TG_ESTRENOS || []).filter(function (e) { return e && e.id && e.titulo; });
   var filtro = 'todo';
-  var orden = 'recientes';
+  var orden = 'proximos';
   var sel = null;
   var diaSel = null;
   var vista = { y: +HOY.slice(0, 4), m: +HOY.slice(5, 7) - 1 };
@@ -62,6 +63,7 @@
     var t = p.tipo === 'estreno-juego' ? 'juego' : 'pelicula';
     return nombresDe(p).some(function (n) { return items.some(function (e) { return e.tipo === t && (norm(e.pedido) === norm(n) || norm(e.titulo) === norm(n)); }); });
   }
+  function nombreCorto(n) { var m = /^(?:https?:\/\/)?(?:www\.)?([^\/?#]+)/i.exec(n); return /^(https?:\/\/|www\.)/i.test(n) && m ? 'enlace de ' + m[1] : n; }
   function nombresDe(p) { return String(p.nombre || '').split(/\s*;\s*/).filter(Boolean); }
   function limpiarPend() {
     var l = leerPend(), quedan = l.filter(function (p) { return !resuelta(p); });
@@ -246,12 +248,12 @@
     h += '<div class="tx"><h3>' + esc(e.titulo) + '</h3>';
     h += '<div class="mt2">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + '<span>' + esc(meta(e)) + '</span></div>';
     h += '<div class="fl"><button type="button" class="pl" data-tv="' + esc(e.id) + '" aria-label="' + (e.trailer ? 'Ver el tráiler de ' : 'Buscar el tráiler de ') + esc(e.titulo) + '">' + ico('play') + '</button>';
-    if (d !== null && d >= 0) h += '<span class="bl2" title="Días que faltan">' + ico('bell') + d + '</span>';
+    if (d !== null && d >= 0) h += '<span class="bl2" title="Días que faltan">' + ico('clock') + d + '</span>';
     h += '<span class="st ' + st + '">' + ico(st === 'ya' ? 'check' : 'clock') + esc(fechaCorta(e)) + '</span></div></div></article>';
     return h;
   }
   function pendHTML(p) {
-    var nombre = p.tipo === 'estreno-eliminar' ? '' : nombresDe(p).join(' · ');
+    var nombre = p.tipo === 'estreno-eliminar' ? '' : nombresDe(p).map(nombreCorto).join(' · ');
     if (!nombre) return '';
     return '<article class="it pend" data-t="' + p.t + '"><div class="ph">' + ico(p.tipo === 'estreno-juego' ? 'pad' : 'film') + '</div>' +
       '<div class="tx"><h3>' + esc(nombre) + '</h3><div class="mt2"><span>Buscando datos, portada y tráiler…</span></div></div>' +
@@ -320,7 +322,7 @@
     var cuando = wd.slice(0, 3) + ' ' + p.d + ' ' + CORTOS[p.m - 1] + (p.y !== +HOY.slice(0, 4) ? ' ' + p.y : '') + (h ? ' · ' + h + ' h' : ' · todo el día');
     var txt = st === 'vivo' ? 'En directo' : st === 'hoy' ? 'Hoy' + (h ? ' a las ' + h : '') : st === 'fut' ? (d === 1 ? 'Mañana' : 'En ' + d + ' días') : 'Finalizado';
     var directo = /youtube|youtu\.be|twitch/.test(e.enlace || '');
-    var h2 = '<article class="ev" id="ev-' + esc(e.id) + '" style="--mc:' + m.c + '">';
+    var h2 = '<article class="evc" id="ev-' + esc(e.id) + '" style="--mc:' + m.c + '">';
     h2 += '<div class="evd"><b>' + p.d + '</b><span>' + CORTOS[p.m - 1] + '</span></div>';
     h2 += '<div class="evt"><span class="evb">' + esc(m.n) + '</span><h3>' + esc(e.nombre) + '</h3>';
     h2 += '<p class="evh">' + ico('clock') + esc(cuando) + '</p>';
@@ -408,31 +410,81 @@
     dlg.showModal();
   }
 
-  /* añadir y quitar (abren GitHub con la petición escrita) */
-  function issueUrl(p) {
+  /* añadir y quitar: con la clave guardada se crea la petición sin salir de la web; sin ella se abre GitHub */
+  function issueTexto(p) {
     var cuerpo = '<!-- tecnogames -->\ntipo: ' + p.tipo + '\n' + (p.id ? 'juego: ' + p.id + '\n' : '') + 'nombre: ' + p.nombre + '\n\n---\n';
     var titulo;
     if (p.tipo === 'estreno-eliminar') {
       titulo = 'Quitar estreno: ' + p.nombre;
       cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, ' + p.nombre + ' se quita del calendario y se borra su portada.';
     } else {
-      titulo = 'Añadir estreno: ' + p.nombre;
+      titulo = 'Añadir estreno: ' + nombresDe(p).map(nombreCorto).join(', ').slice(0, 90);
       cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, se busca ' + (p.tipo === 'estreno-juego' ? 'el juego en Releases.com (o en IGDB, Steam o PlayStation Store)' : 'la película en Filmaffinity') +
         ' y se añade solo al calendario, en español, en un par de minutos.';
     }
-    return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(cuerpo);
+    return { titulo: titulo, cuerpo: cuerpo };
   }
-  function enviar(p) {
-    var l = leerPend().filter(function (x) { return !(x.tipo === p.tipo && x.id === p.id && norm(x.nombre) === norm(p.nombre)); });
-    p.t = Date.now(); l.push(p); guardarPend(l);
+  function issueUrl(p) {
+    var x = issueTexto(p);
+    return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(x.titulo) + '&body=' + encodeURIComponent(x.cuerpo);
+  }
+  function token() { try { return localStorage.getItem(TOK) || ''; } catch (e) { return ''; } }
+  function guardarToken(t) { try { if (t) localStorage.setItem(TOK, t); else localStorage.removeItem(TOK); } catch (e) {} }
+  function api(ruta, opt, tk) {
+    opt = opt || {};
+    opt.headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + (tk || token()), 'Content-Type': 'application/json' };
+    return fetch('https://api.github.com/repos/' + REPO + ruta, opt);
+  }
+  function marcarPend(tt, cambios) {
+    guardarPend(leerPend().map(function (x) { if (x.t === tt) for (var k in cambios) x[k] = cambios[k]; return x; }));
+  }
+  function seguirIssue(p) {
+    var n = 0;
+    (function paso() {
+      if (++n > 70 || !token()) return;
+      api('/issues/' + p.issue + '/comments').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (cs) {
+        var c = cs.filter(function (x) { return x.user && /github-actions/i.test(x.user.login); })[0];
+        if (!c) { setTimeout(paso, 5000); return; }
+        marcarPend(p.t, { visto: true });
+        var t = String(c.body || '').replace(/\*\*/g, '').replace(/Se verá en el calendario[^.]*\./, '').replace(/\s+/g, ' ').trim();
+        var mal = /No he encontrado|No he podido|No se pudo|no he podido/.test(t);
+        if (mal && !/Añadido/.test(t)) { descartarPend(p.t); pintarLista(); }
+        toast(t.length > 260 ? t.slice(0, 257) + '…' : t, mal ? 10000 : 7000);
+      }).catch(function () { setTimeout(paso, 9000); });
+    })();
+  }
+  function enviarAPI(p) {
+    var x = issueTexto(p);
+    return api('/issues', { method: 'POST', body: JSON.stringify({ title: x.titulo, body: x.cuerpo }) }).then(function (r) {
+      if (r.status === 401 || r.status === 403 || r.status === 404) throw 'auth';
+      if (!r.ok) throw 'red';
+      return r.json();
+    }).then(function (j) { marcarPend(p.t, { issue: j.number }); p.issue = j.number; seguirIssue(p); vigilar(); });
+  }
+  function abrirGitHub(p) {
     var w = window.open(issueUrl(p), '_blank');
     if (!w) location.href = issueUrl(p);
     vigilar();
   }
+  function enviar(p) {
+    var l = leerPend().filter(function (x) { return !(x.tipo === p.tipo && x.id === p.id && norm(x.nombre) === norm(p.nombre)); });
+    p.t = Date.now(); l.push(p); guardarPend(l);
+    if (!token()) { abrirGitHub(p); return; }
+    enviarAPI(p).catch(function (er) {
+      if (er === 'auth') {
+        guardarToken('');
+        descartarPend(p.t); pintarLista();
+        toast('La clave de GitHub ya no vale. Vuelve a conectarla al añadir.', 6000);
+      } else {
+        toast('No he podido enviarla desde aquí; abro GitHub.', 4500);
+        abrirGitHub(p);
+      }
+    });
+  }
   var dlg, dform, dn;
   function abrirAnadir() {
     dlg = dlg || $('#dlg'); dform = dform || $('#dform'); dn = dn || $('#dn');
-    dform.classList.remove('mal'); dn.value = '';
+    dform.classList.remove('mal'); dn.value = ''; ocultarConexion();
     $$('input[name=t]', dform)[filtro === 'pelicula' ? 1 : 0].checked = true;
     ajustarDlg();
     dlg.showModal();
@@ -440,10 +492,35 @@
   }
   function ajustarDlg() {
     var peli = $$('input[name=t]', dform)[1].checked;
-    dn.placeholder = peli ? 'Título de la película' : 'Nombre del videojuego';
+    dn.placeholder = peli ? 'Título o enlace de la película' : 'Nombre o enlace del videojuego';
     $('#dlg-h').textContent = peli
-      ? 'Busco la película en Filmaffinity: fecha de estreno en cines, póster, sinopsis, reparto y tráiler. Para varias a la vez, sepáralas con punto y coma. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.'
-      : 'Busco el juego en Releases.com (si no está, en IGDB, Steam o PlayStation Store): fecha de lanzamiento, portada, sinopsis en español y tráiler. Para varios a la vez, sepáralos con punto y coma. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.';
+      ? 'Escribe el título o pega un enlace (Filmaffinity, IMDb…). La busco en Filmaffinity y añado fecha de estreno en cines, póster, sinopsis, reparto y tráiler. Varias a la vez: sepáralas con punto y coma.'
+      : 'Escribe el nombre o pega un enlace (Releases.com, Steam, PlayStation Store…). Lo busco y añado fecha, portada, sinopsis en español y tráiler. Varios a la vez: sepáralos con punto y coma.';
+  }
+  function tipoDeEnlace(t) {
+    if (!/^\s*(https?:\/\/|www\.)/i.test(t)) return '';
+    if (/filmaffinity|imdb\.|themoviedb|letterboxd|rottentomatoes|sensacine|boxofficemojo/i.test(t)) return 'estreno-pelicula';
+    return 'estreno-juego';
+  }
+  var porEnviar = null;
+  function mostrarConexion(p) {
+    porEnviar = p;
+    $('#conn').hidden = false; $('#dform').classList.add('con');
+    $('#d-ok').textContent = 'Guardar y añadir';
+    setTimeout(function () { $('#tk').focus(); }, 40);
+  }
+  function ocultarConexion() { porEnviar = null; $('#conn').hidden = true; $('#dform').classList.remove('con'); $('#d-ok').textContent = 'Añadir'; $('#tk').value = ''; $('#tk-e').textContent = ''; }
+  function conectar() {
+    var t = $('#tk').value.trim();
+    if (!t) { $('#tk-e').textContent = 'Pega aquí la clave que te da GitHub.'; $('#tk').focus(); return; }
+    $('#d-ok').disabled = true;
+    api('', { method: 'GET' }, t).then(function (r) {
+      $('#d-ok').disabled = false;
+      if (!r.ok) { $('#tk-e').textContent = 'GitHub no acepta esa clave. Comprueba que la has copiado entera y que elegiste el repositorio Maury3a/tecnogames.'; return; }
+      guardarToken(t);
+      var p = porEnviar; ocultarConexion(); $('#dlg').close();
+      if (p) { enviar(p); pintarLista(); toast('Conectado. Ya puedes añadir sin salir de aquí. Lo busco ahora.', 5000); }
+    }).catch(function () { $('#d-ok').disabled = false; $('#tk-e').textContent = 'No he podido comprobar la clave (¿sin conexión?).'; });
   }
 
   /* ---------- eventos ---------- */
@@ -456,7 +533,7 @@
         var id = b.dataset.del;
         if (confirmar !== id) { confirmar = id; pintarDetalle(); setTimeout(function () { if (confirmar === id) { confirmar = null; pintarDetalle(); } }, 4000); return; }
         confirmar = null;
-        var e2 = buscar(id); if (e2) { enviar({ tipo: 'estreno-eliminar', nombre: e2.titulo, id: e2.id }); sel = null; pintar(); toast('Se abrirá GitHub: pulsa el botón verde para confirmar. Mientras tanto lo oculto aquí.', 5200); }
+        var e2 = buscar(id); if (e2) { enviar({ tipo: 'estreno-eliminar', nombre: e2.titulo, id: e2.id }); sel = null; pintar(); toast(token() ? 'Enviado. Lo oculto aquí mientras se quita.' : 'Se abrirá GitHub: pulsa el botón verde para confirmar. Mientras tanto lo oculto aquí.', 5200); }
         return;
       }
       if ((b = t.closest('[data-ev-go]'))) { irAEvento(b.dataset.evGo); return; }
@@ -489,22 +566,35 @@
     $('#d-no').addEventListener('click', function () { $('#dlg').close(); });
     $('#dlg').addEventListener('click', function (e) { if (e.target === this) this.close(); });
     $$('input[name=t]').forEach(function (r) { r.addEventListener('change', function () { dform = $('#dform'); dn = $('#dn'); ajustarDlg(); dn.focus(); }); });
+    $('#dn').addEventListener('input', function () {
+      var t = tipoDeEnlace(this.value);
+      if (t) { $$('input[name=t]')[t === 'estreno-pelicula' ? 1 : 0].checked = true; dform = $('#dform'); dn = $('#dn'); ajustarDlg(); }
+    });
+    $('#d-gh').addEventListener('click', function () {
+      var p = porEnviar; if (!p) return;
+      ocultarConexion(); $('#dlg').close();
+      enviar(p); pintarLista();
+    });
     $('#dform').addEventListener('submit', function (e) {
       e.preventDefault();
+      if (porEnviar) { conectar(); return; }
       var nombre = $('#dn').value.replace(/\s+/g, ' ').trim();
       if (!nombre) { $('#dform').classList.remove('mal'); void $('#dform').offsetWidth; $('#dform').classList.add('mal'); $('#dn').focus(); return; }
       var tipo = $$('input[name=t]').filter(function (r) { return r.checked; })[0].value;
       var tt = tipo === 'estreno-juego' ? 'juego' : 'pelicula';
       var ya = nombresDe({ nombre: nombre }).map(function (n) { return items.filter(function (e) { return e.tipo === tt && (norm(e.titulo) === norm(n) || norm(e.pedido) === norm(n)); })[0]; });
-      $('#dlg').close();
       if (ya.length && ya.every(Boolean)) {
+        $('#dlg').close();
         filtro = 'todo'; seleccionar(ya[0].id, true);
         toast(ya.length === 1 ? '«' + ya[0].titulo + '» ya está en el calendario.' : 'Todos esos ya están en el calendario.', 3500);
         return;
       }
-      enviar({ tipo: tipo, nombre: nombre });
+      var p = { tipo: tipo, nombre: nombre };
+      if (!token()) { mostrarConexion(p); return; }
+      $('#dlg').close();
+      enviar(p);
       pintarLista();
-      toast('Se abrirá GitHub con la petición: pulsa el botón verde para enviarla.', 5200);
+      toast('Enviado. Lo busco y lo añado en un par de minutos.', 4500);
     });
     $('#tv-x').addEventListener('click', function () { $('#tv').close(); });
     $('#tv').addEventListener('click', function (e) { if (e.target === this) this.close(); });
@@ -526,6 +616,7 @@
     if (s && s.fecha && s.precision !== 'tbd') { var q = partes(s.fecha); vista = { y: q.y, m: q.m - 1 }; }
     diaSel = s && conDia(s) ? s.fecha : null;
     pintar();
+    leerPend().forEach(function (q) { if (q.issue && !q.visto && token()) seguirIssue(q); });
     vigilar();
   }
   arrancar();
