@@ -114,7 +114,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .spin.s{width:13px;height:13px;border-width:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .th .bd{position:absolute;left:5px;bottom:5px;padding:1px 6px;border-radius:4px;background:var(--y);color:#111;font:800 10px/1.5 Inter,sans-serif;letter-spacing:.02em}
-.th .bd.m{background:#fff}
+.th .bd.m{display:inline-flex;align-items:center;gap:3px;background:#fff;font-size:12px;padding:2px 7px 2px 5px;border-radius:999px}
+.th .bd.m svg.i{width:12px;height:12px;stroke:#111;stroke-width:2.4}
+.th .gi~.bd.m{left:34px;bottom:6px}
 .prog{width:82px;height:3px;margin-top:8px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
 .prog span{display:block;height:100%;width:0;border-radius:3px;background:#fff;transition:width .35s ease}
 .none{margin:6px 0 4px;color:var(--soft);font-size:14px}
@@ -237,6 +239,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
   .dbtn .btn{height:38px}
   .mod .mt{width:84px}
   .th .bd{font-size:8.5px;left:3px;bottom:3px;padding:0 4px}
+  .th .bd.m{font-size:10.5px;padding:1px 5px 1px 4px}
+  .th .bd.m svg.i{width:10px;height:10px}
+  .th .gi~.bd.m{left:26px;bottom:4px}
   .prog{margin-top:4px;width:64px}
   .gp .hero{min-height:0;padding-top:34px;max-width:80%}
   .tabs{margin:16px 0 12px}

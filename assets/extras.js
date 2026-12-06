@@ -60,8 +60,10 @@
     function ajustar() {
       if (!box || !player || !player.getIframe) return;
       var f = player.getIframe(); if (!f) return;
-      var cw = art.clientWidth, ch = art.clientHeight, w = Math.max(cw, ch * 16 / 9) * 1.4;
-      f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
+      /* El icono de YouTube sale justo en el centro del reproductor: se amplía y se desplaza para que ese centro quede fuera de la vista */
+      var cw = art.clientWidth, ch = art.clientHeight, w = Math.max(cw * 2.3, ch * 16 / 9 * 1.4), h = w * 9 / 16;
+      f.style.width = w + 'px'; f.style.height = h + 'px';
+      f.style.transform = 'none'; f.style.left = (cw - w) + 'px'; f.style.top = ((ch - h) / 2) + 'px';
     }
     /* El icono de YouTube sale cuando se llama a play/pause por API: se oculta el vídeo antes y se muestra pasado un rato */
     function ocultar() { clearTimeout(muestra); if (box) box.classList.remove('on'); }

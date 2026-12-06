@@ -143,7 +143,7 @@
       if (j.mini) { var im = new Image(); im.src = j.mini; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); }
       else { var d = document.createElement('div'); d.className = 'scn'; d.innerHTML = window.TGScene ? window.TGScene(j.escena || 'hub') : ''; b.appendChild(d); }
       if (hasGuide(j)) b.insertAdjacentHTML('beforeend', '<span class="gi" title="Tiene guía"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>');
-      else if (nMods(j)) b.insertAdjacentHTML('beforeend', '<span class="bd m">' + nMods(j) + ' MODS</span>');
+      if (nMods(j)) b.insertAdjacentHTML('beforeend', '<span class="bd m" title="' + nMods(j) + ' mods"><svg class="i" aria-hidden="true"><use href="#i-mods"/></svg>' + nMods(j) + '</span>');
       b.addEventListener('click', function () { if (ordenando || cur !== j) select(j); else location.href = ficha(j); });
       if (ordenando) {
         b.draggable = true;
