@@ -1,4 +1,4 @@
-# Tecnogames: atiende los botones «Añadir mod», «Añadir juego» y «Eliminar juego» de la web.
+# Tecnogames: atiende los botones «Añadir mod», «Añadir juego» y «Eliminar juego» de la web y el botón «Añadir» del calendario de estrenos.
 # La web abre un issue con la petición; esta Action la procesa, guarda los datos y cierra el issue.
 # Solo hace caso a los issues del dueño del repositorio.
 name: Peticiones de Tecnogames
@@ -11,13 +11,13 @@ on:
       tipo:
         description: 'Qué añadir'
         type: choice
-        options: [mod, juego, eliminar]
+        options: [mod, juego, eliminar, estreno-juego, estreno-pelicula, estreno-eliminar]
         default: mod
       nombre:
         description: 'Nombre del mod o del juego'
         required: true
       juego:
-        description: 'Id del juego en Tecnogames (para mods y para eliminar, p. ej. kingdom-come-2)'
+        description: 'Id del juego en Tecnogames (para mods y para eliminar, p. ej. kingdom-come-2) o del estreno (para estreno-eliminar)'
         required: false
       prueba:
         description: 'Solo probar, sin guardar nada'
@@ -48,7 +48,7 @@ jobs:
           python-version: '3.12'
 
       - name: Preparar
-        run: pip install --quiet pillow
+        run: pip install --quiet pillow beautifulsoup4
 
       - name: Procesar la petición
         env:
@@ -60,6 +60,8 @@ jobs:
           IN_NOMBRE: ${{ inputs.nombre }}
           IN_JUEGO: ${{ inputs.juego }}
           IN_PRUEBA: ${{ inputs.prueba }}
+          IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+          IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
         run: python .github/scripts/peticiones.py
 
       - name: Publicar la web
