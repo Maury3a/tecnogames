@@ -240,3 +240,44 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
   .st{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ---------- eventos especiales ---------- */
+.evs{margin:clamp(18px,3vw,34px) clamp(12px,3vw,38px) 0;padding-top:clamp(16px,2.4vw,26px);border-top:1px solid var(--line);scroll-margin-top:12px}
+.evs .hd{align-items:flex-end}
+.evnote{margin:4px 2px 0;max-width:640px;font-size:13px;color:var(--mut)}
+.evctl{display:flex;gap:8px;flex-wrap:wrap}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:14px;border-radius:26px;background:var(--box)}
+.ev{--mc:#8c93b8;position:relative;display:flex;gap:14px;align-items:stretch;padding:14px 14px 14px 12px;border-radius:20px;background:var(--dk);color:#fff;overflow:hidden;box-shadow:0 10px 22px rgba(18,20,42,.14)}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mc)}
+.ev.flash{animation:evflash 1.6s ease}
+@keyframes evflash{0%,60%{box-shadow:0 0 0 4px var(--y),0 10px 22px rgba(18,20,42,.14)}100%{box-shadow:0 10px 22px rgba(18,20,42,.14)}}
+.evd{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:16px;background:rgba(255,255,255,.08);padding:8px 0;margin-left:4px}
+.evd b{font-size:26px;line-height:1;font-weight:800}
+.evd span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c9cdea}
+.evt{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.evb{align-self:flex-start;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--mc) 28%,transparent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em;border:1px solid color-mix(in srgb,var(--mc) 70%,transparent)}
+.ev h3{margin:0;font-size:16px;line-height:1.25;font-weight:800}
+.evh{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600;color:var(--y2)}
+.evh svg.i{width:15px;height:15px}
+.evs2{margin:0;font-size:12.5px;line-height:1.45;color:#b9bedd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eva{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap;padding-top:4px}
+.est{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.1);color:#e5e7fa}
+.est.fut{background:rgba(255,204,0,.16);color:var(--y2)}
+.est.hoy{background:var(--y);color:#111}
+.est.vivo{background:#ff4757;color:#fff}
+.est.vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:latido 1.1s infinite}
+@keyframes latido{50%{opacity:.25}}
+.evl{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--y);color:#111;font-size:12.5px;font-weight:800;text-decoration:none}
+.evl:hover{background:#ffd633}
+.evl svg.i{width:14px;height:14px;stroke-width:2.4}
+.evl.sec{background:rgba(255,255,255,.12);color:#fff}
+.evl.sec:hover{background:rgba(255,255,255,.2)}
+.evnada{grid-column:1/-1;margin:6px;padding:22px;text-align:center;color:var(--mut);font-size:14px}
+.evmas{display:flex;justify-content:center;margin-top:12px}
+.dy .estrella{position:absolute;left:-5px;top:-6px;width:16px;height:16px;border-radius:50%;background:#ff4757;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.dy .estrella svg.i{width:9px;height:9px}
+.vacio .evdia{margin:12px 0 0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.vacio .evdia button{border:0;border-radius:999px;padding:7px 14px;background:#ff4757;color:#fff;font-weight:700;font-size:13px}
+@media (max-width:640px){.ev{padding:12px 12px 12px 10px;gap:10px}.evd{width:50px}.evd b{font-size:22px}.evctl{width:100%}.evnote{font-size:12px}}
+[hidden]{display:none!important}

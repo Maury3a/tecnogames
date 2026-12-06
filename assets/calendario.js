@@ -1,7 +1,8 @@
 /* Tecnogames, calendario de estrenos de videojuegos y películas.
    Los datos salen de data/estrenos.js (window.TG_ESTRENOS). Para añadir o quitar se abre un issue de GitHub
    con la petición escrita y la Action .github/workflows/peticiones.yml la procesa (IGDB/Steam/PlayStation para
-   los juegos, Filmaffinity para las películas). Mientras tanto la petición queda «buscando…» en este aparato. */
+   los juegos, Filmaffinity para las películas). Mientras tanto la petición queda «buscando…» en este aparato.
+   Los eventos especiales salen de data/eventos.js (window.TG_EVENTOS), que mantiene al día .github/workflows/eventos.yml. */
 (function () {
   'use strict';
   var REPO = 'Maury3a/tecnogames';
@@ -11,7 +12,7 @@
   var CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   var DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   var DIAS_CORTOS = ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
-  var FUENTES = { 'IGDB': 'IGDB', 'Steam': 'Steam', 'PlayStation Store': 'PlayStation Store', 'Filmaffinity': 'Filmaffinity' };
+  var FUENTES = { 'Releases.com': 'Releases.com', 'IGDB': 'IGDB', 'Steam': 'Steam', 'PlayStation Store': 'PlayStation Store', 'Filmaffinity': 'Filmaffinity' };
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -33,6 +34,20 @@
   var diaSel = null;
   var vista = { y: +HOY.slice(0, 4), m: +HOY.slice(5, 7) - 1 };
   var confirmar = null;
+  var eventos = (window.TG_EVENTOS || []).filter(function (e) { return e && e.id && e.nombre && e.fecha; });
+  var evTiempo = 'prox';
+  var evTipo = 'princ';
+  var evMax = 9;
+  var MARCAS = {
+    playstation: { n: 'PlayStation', c: '#2f6bff' }, nintendo: { n: 'Nintendo', c: '#ff4655' }, xbox: { n: 'Xbox', c: '#2fbf5b' },
+    sgf: { n: 'Summer Game Fest', c: '#ff8a3d' }, gamescom: { n: 'Gamescom', c: '#8a63ff' }, tga: { n: 'The Game Awards', c: '#e0b01f' },
+    tgs: { n: 'Tokyo Game Show', c: '#e0489a' }, e3: { n: 'E3', c: '#8b93a8' }, otros: { n: 'Evento', c: '#8c93b8' }
+  };
+  var FMT_H = null, FMT_D = null;
+  try {
+    FMT_H = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false });
+    FMT_D = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' });
+  } catch (er) {}
 
   /* ---------- peticiones pendientes (solo en este aparato) ---------- */
   function leerPend() {
@@ -45,8 +60,9 @@
   function resuelta(p) {
     if (p.tipo === 'estreno-eliminar') return !items.some(function (e) { return e.id === p.id; });
     var t = p.tipo === 'estreno-juego' ? 'juego' : 'pelicula';
-    return items.some(function (e) { return e.tipo === t && (norm(e.pedido) === norm(p.nombre) || norm(e.titulo) === norm(p.nombre)); });
+    return nombresDe(p).some(function (n) { return items.some(function (e) { return e.tipo === t && (norm(e.pedido) === norm(n) || norm(e.titulo) === norm(n)); }); });
   }
+  function nombresDe(p) { return String(p.nombre || '').split(/\s*;\s*/).filter(Boolean); }
   function limpiarPend() {
     var l = leerPend(), quedan = l.filter(function (p) { return !resuelta(p); });
     if (quedan.length !== l.length) guardarPend(quedan);
@@ -151,17 +167,18 @@
     if (on) tabs.scrollLeft = on.offsetLeft - tabs.clientWidth / 2 + on.offsetWidth / 2;
   }
   function pintarDias() {
-    var cont = $('#dias'), mapa = porDia();
+    var cont = $('#dias'), mapa = porDia(), evDia = eventosPorDia();
     var n = new Date(vista.y, vista.m + 1, 0).getDate(), h = '';
     for (var d = 1; d <= n; d++) {
       var f = vista.y + '-' + p2(vista.m + 1) + '-' + p2(d);
-      var ev = mapa[f] || [], wd = new Date(vista.y, vista.m, d).getDay();
+      var ev = mapa[f] || [], ee = evDia[f] || [], wd = new Date(vista.y, vista.m, d).getDay();
       var c = ev[0] && (ev[0].mini || ev[0].img);
       var cls = 'dy' + (ev.length ? ' ev' : '') + (c ? ' cv' : '') + (f === HOY ? ' hoy' : '') + (f === diaSel ? ' on' : '');
-      var lbl = d + ' de ' + MESES[vista.m] + (ev.length ? ': ' + ev.map(function (e) { return e.titulo; }).join(', ') : '');
+      var lbl = d + ' de ' + MESES[vista.m] + (ev.length ? ': ' + ev.map(function (e) { return e.titulo; }).join(', ') : '') + (ee.length ? '. Evento: ' + ee.map(function (x) { return x.nombre; }).join(', ') : '');
       h += '<button type="button" class="' + cls + '" data-f="' + f + '" aria-label="' + esc(lbl) + '"' + (f === diaSel ? ' aria-pressed="true"' : '') + '>' +
         '<span class="n"' + (c ? ' style="background-image:url(\'' + esc(c) + '\')"' : '') + '>' + (c ? '<b>' + d + '</b>' : d) +
-        (ev.length > 1 ? '<span class="mas">+' + (ev.length - 1) + '</span>' : '') + '</span>' +
+        (ev.length > 1 ? '<span class="mas">+' + (ev.length - 1) + '</span>' : '') +
+        (ee.length ? '<span class="estrella" title="Evento especial">' + ico('star') + '</span>' : '') + '</span>' +
         '<span class="w">' + DIAS_CORTOS[wd] + '</span></button>';
     }
     cont.innerHTML = h;
@@ -190,6 +207,7 @@
       var sig = proximo();
       cont.innerHTML = '<div class="vacio"><div><b>' + (diaSel ? 'Sin estrenos este día' : items.length ? 'Elige un estreno' : 'Todavía no hay estrenos') + '</b>' +
         (diaSel ? 'Pulsa un día con portada o elige uno de la lista.' : items.length ? 'Pulsa un día con portada o un estreno de la lista.' : 'Añade un videojuego o una película y aparecerá aquí con su portada, sinopsis y tráiler.') + '</div>' +
+        (diaSel && (eventosPorDia()[diaSel] || []).length ? '<div class="evdia"><span>Ese día hay eventos especiales:</span>' + eventosPorDia()[diaSel].map(function (x) { return '<button type="button" data-ev-go="' + esc(x.id) + '">' + esc(x.nombre) + '</button>'; }).join('') + '</div>' : '') +
         '<div class="acts">' + (sig && diaSel ? '<button type="button" class="b pri" data-go="' + esc(sig.id) + '">Ir al próximo estreno</button>' : '') +
         '<button type="button" class="b gh" data-add="1">' + ico('plus') + 'Añadir estreno</button></div></div>';
       return;
@@ -233,7 +251,7 @@
     return h;
   }
   function pendHTML(p) {
-    var nombre = p.tipo === 'estreno-eliminar' ? '' : p.nombre;
+    var nombre = p.tipo === 'estreno-eliminar' ? '' : nombresDe(p).join(' · ');
     if (!nombre) return '';
     return '<article class="it pend" data-t="' + p.t + '"><div class="ph">' + ico(p.tipo === 'estreno-juego' ? 'pad' : 'film') + '</div>' +
       '<div class="tx"><h3>' + esc(nombre) + '</h3><div class="mt2"><span>Buscando datos, portada y tráiler…</span></div></div>' +
@@ -261,7 +279,77 @@
     $$('.seg button').forEach(function (b) { var on = b.dataset.f === filtro; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $$('[data-nav]').forEach(function (b) { var on = b.dataset.nav === filtro; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   }
-  function pintar() { pintarFiltros(); pintarMeses(); pintarDias(); pintarDetalle(); pintarLista(); pintarNoti(); }
+  /* ---------- eventos especiales ---------- */
+  function evFecha(e) {
+    if (e.inicio && !e.todoDia && FMT_D) { var d = new Date(e.inicio); if (!isNaN(d)) return FMT_D.format(d); }
+    return e.fecha;
+  }
+  function evHora(e) {
+    if (!e.inicio || e.todoDia || !FMT_H) return '';
+    var d = new Date(e.inicio);
+    return isNaN(d) ? '' : FMT_H.format(d);
+  }
+  function evEstado(e) {
+    var ahora = Date.now();
+    if (e.inicio && !e.todoDia) {
+      var a = Date.parse(e.inicio), b = e.fin ? Date.parse(e.fin) : a + 2 * 36e5;
+      if (!isNaN(a)) {
+        if (ahora >= a && ahora <= b) return 'vivo';
+        if (ahora > b) return 'pas';
+        return evFecha(e) === HOY ? 'hoy' : 'fut';
+      }
+    }
+    var f = evFecha(e);
+    return f < HOY ? 'pas' : f === HOY ? 'hoy' : 'fut';
+  }
+  function evClave(e) { return evFecha(e) + ' ' + (e.inicio || ''); }
+  function eventosVisibles() { return eventos.filter(function (e) { return evTipo === 'todos' || e.principal; }); }
+  function eventosPorDia() {
+    var m = {};
+    eventosVisibles().forEach(function (e) { (m[evFecha(e)] = m[evFecha(e)] || []).push(e); });
+    return m;
+  }
+  function evListado() {
+    var l = eventosVisibles().filter(function (e) { return (evEstado(e) === 'pas') === (evTiempo === 'pas'); });
+    l.sort(function (a, b) { var x = evClave(a), y = evClave(b); return evTiempo === 'pas' ? (x < y ? 1 : x > y ? -1 : 0) : (x < y ? -1 : x > y ? 1 : 0); });
+    return l;
+  }
+  function evCard(e) {
+    var m = MARCAS[e.marca] || MARCAS.otros, f = evFecha(e), p = partes(f), h = evHora(e), st = evEstado(e), d = diasHasta(f);
+    var wd = DIAS_SEM[new Date(p.y, p.m - 1, p.d).getDay()];
+    var cuando = wd.slice(0, 3) + ' ' + p.d + ' ' + CORTOS[p.m - 1] + (p.y !== +HOY.slice(0, 4) ? ' ' + p.y : '') + (h ? ' · ' + h + ' h' : ' · todo el día');
+    var txt = st === 'vivo' ? 'En directo' : st === 'hoy' ? 'Hoy' + (h ? ' a las ' + h : '') : st === 'fut' ? (d === 1 ? 'Mañana' : 'En ' + d + ' días') : 'Finalizado';
+    var directo = /youtube|youtu\.be|twitch/.test(e.enlace || '');
+    var h2 = '<article class="ev" id="ev-' + esc(e.id) + '" style="--mc:' + m.c + '">';
+    h2 += '<div class="evd"><b>' + p.d + '</b><span>' + CORTOS[p.m - 1] + '</span></div>';
+    h2 += '<div class="evt"><span class="evb">' + esc(m.n) + '</span><h3>' + esc(e.nombre) + '</h3>';
+    h2 += '<p class="evh">' + ico('clock') + esc(cuando) + '</p>';
+    if (e.desc) h2 += '<p class="evs2">' + esc(e.desc) + '</p>';
+    h2 += '<div class="eva"><span class="est ' + st + '">' + esc(txt) + '</span>';
+    if (e.enlace) h2 += '<a class="evl" href="' + esc(e.enlace) + '" target="_blank" rel="noopener">' + ico('out') + (directo ? (st === 'pas' ? 'Ver el vídeo' : 'Ver en directo') : 'Más info') + '</a>';
+    var otra = e.fichaRl || (e.url && e.url !== e.enlace ? e.url : '');
+    if (otra) h2 += '<a class="evl sec" href="' + esc(otra) + '" target="_blank" rel="noopener">Ficha</a>';
+    return h2 + '</div></div></article>';
+  }
+  function pintarEventos() {
+    var cont = $('#evgrid'); if (!cont) return;
+    $$('#ev-tiempo button').forEach(function (b) { var on = b.dataset.t === evTiempo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('#ev-tipo button').forEach(function (b) { var on = b.dataset.k === evTipo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var l = evListado();
+    cont.innerHTML = l.slice(0, evMax).map(evCard).join('') ||
+      '<p class="evnada">' + (eventos.length ? (evTiempo === 'prox' ? 'No hay eventos próximos anunciados' + (evTipo === 'princ' ? ' entre los principales. Prueba con «Todos».' : '.') : 'No hay eventos pasados que mostrar.') : 'Todavía no hay eventos cargados. Se rellenará solo en cuanto se actualice.') + '</p>';
+    var mas = $('#ev-mas'); mas.hidden = l.length <= evMax;
+  }
+  function irAEvento(id) {
+    var e = eventos.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    evTiempo = evEstado(e) === 'pas' ? 'pas' : 'prox'; evMax = 999;
+    if (!e.principal) evTipo = 'todos';
+    pintarEventos(); pintarDias();
+    var c = document.getElementById('ev-' + id);
+    if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+  }
+
+  function pintar() { pintarFiltros(); pintarMeses(); pintarDias(); pintarDetalle(); pintarLista(); pintarNoti(); pintarEventos(); }
 
   /* ---------- acciones ---------- */
   function toast(t, ms) {
@@ -329,7 +417,7 @@
       cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, ' + p.nombre + ' se quita del calendario y se borra su portada.';
     } else {
       titulo = 'Añadir estreno: ' + p.nombre;
-      cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, se busca ' + (p.tipo === 'estreno-juego' ? 'el juego en IGDB (o en Steam / PlayStation Store)' : 'la película en Filmaffinity') +
+      cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, se busca ' + (p.tipo === 'estreno-juego' ? 'el juego en Releases.com (o en IGDB, Steam o PlayStation Store)' : 'la película en Filmaffinity') +
         ' y se añade solo al calendario, en español, en un par de minutos.';
     }
     return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(cuerpo);
@@ -354,8 +442,8 @@
     var peli = $$('input[name=t]', dform)[1].checked;
     dn.placeholder = peli ? 'Título de la película' : 'Nombre del videojuego';
     $('#dlg-h').textContent = peli
-      ? 'Busco la película en Filmaffinity: fecha de estreno en cines, póster, sinopsis, reparto y tráiler. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.'
-      : 'Busco el juego en IGDB (si no está, en Steam o PlayStation Store): fecha de lanzamiento, portada, sinopsis traducida al español y tráiler. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.';
+      ? 'Busco la película en Filmaffinity: fecha de estreno en cines, póster, sinopsis, reparto y tráiler. Para varias a la vez, sepáralas con punto y coma. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.'
+      : 'Busco el juego en Releases.com (si no está, en IGDB, Steam o PlayStation Store): fecha de lanzamiento, portada, sinopsis en español y tráiler. Para varios a la vez, sepáralos con punto y coma. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.';
   }
 
   /* ---------- eventos ---------- */
@@ -371,6 +459,10 @@
         var e2 = buscar(id); if (e2) { enviar({ tipo: 'estreno-eliminar', nombre: e2.titulo, id: e2.id }); sel = null; pintar(); toast('Se abrirá GitHub: pulsa el botón verde para confirmar. Mientras tanto lo oculto aquí.', 5200); }
         return;
       }
+      if ((b = t.closest('[data-ev-go]'))) { irAEvento(b.dataset.evGo); return; }
+      if ((b = t.closest('#ev-tiempo button'))) { evTiempo = b.dataset.t; evMax = 9; pintarEventos(); return; }
+      if ((b = t.closest('#ev-tipo button'))) { evTipo = b.dataset.k; evMax = 9; pintarEventos(); pintarDias(); return; }
+      if (t.closest('#ev-mas')) { evMax += 9; pintarEventos(); return; }
       if ((b = t.closest('[data-go],[data-add]'))) { if (b.dataset.go) seleccionar(b.dataset.go, true); else if (b.dataset.add) abrirAnadir(); return; }
       if ((b = t.closest('.it:not(.pend)'))) { seleccionar(b.dataset.id, true); return; }
       if ((b = t.closest('.dy'))) { elegirDia(b.dataset.f); return; }
@@ -384,6 +476,7 @@
       }
     });
     $('#b-hoy').addEventListener('click', irAHoy);
+    $('#b-ev').addEventListener('click', function () { var s = $('#eventos'); if (s && s.scrollIntoView) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('#b-add').addEventListener('click', abrirAnadir);
     $('#b-ord').addEventListener('click', function () { orden = orden === 'recientes' ? 'proximos' : 'recientes'; pintarLista(); });
     $('#y-prev').addEventListener('click', function () { vista.y--; diaSel = null; pintarMeses(); pintarDias(); });
@@ -401,9 +494,14 @@
       var nombre = $('#dn').value.replace(/\s+/g, ' ').trim();
       if (!nombre) { $('#dform').classList.remove('mal'); void $('#dform').offsetWidth; $('#dform').classList.add('mal'); $('#dn').focus(); return; }
       var tipo = $$('input[name=t]').filter(function (r) { return r.checked; })[0].value;
-      var ya = items.filter(function (e) { return e.tipo === (tipo === 'estreno-juego' ? 'juego' : 'pelicula') && (norm(e.titulo) === norm(nombre) || norm(e.pedido) === norm(nombre)); })[0];
+      var tt = tipo === 'estreno-juego' ? 'juego' : 'pelicula';
+      var ya = nombresDe({ nombre: nombre }).map(function (n) { return items.filter(function (e) { return e.tipo === tt && (norm(e.titulo) === norm(n) || norm(e.pedido) === norm(n)); })[0]; });
       $('#dlg').close();
-      if (ya) { filtro = 'todo'; seleccionar(ya.id, true); toast('«' + ya.titulo + '» ya está en el calendario.', 3500); return; }
+      if (ya.length && ya.every(Boolean)) {
+        filtro = 'todo'; seleccionar(ya[0].id, true);
+        toast(ya.length === 1 ? '«' + ya[0].titulo + '» ya está en el calendario.' : 'Todos esos ya están en el calendario.', 3500);
+        return;
+      }
       enviar({ tipo: tipo, nombre: nombre });
       pintarLista();
       toast('Se abrirá GitHub con la petición: pulsa el botón verde para enviarla.', 5200);
