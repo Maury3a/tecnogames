@@ -294,17 +294,13 @@
     var sh = $('#shell');
     sh.classList.toggle('v-sem', v === 'sem'); sh.classList.toggle('v-mes', v === 'mes');
     $$('.vb[data-v]').forEach(function (b) { var on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    try { localStorage.setItem(VISTA, v); } catch (e) {}
     cerrarHc();
   }
 
   function arrancar() {
     pooled = C.pool();
     iniciar(); pintar();
-    var v = 'sem';
-    try { v = localStorage.getItem(VISTA) || 'sem'; } catch (e) {}
-    if (location.hash && location.hash.length > 1) v = 'mes'; /* enlace directo a un estreno: se abre en el mes */
-    setVista(v === 'mes' ? 'mes' : 'sem');
+    setVista('mes'); /* el calendario de siempre es lo primero; los lanzamientos son un apartado */
     /* si esta semana no tiene nada importante, salta a la primera que sí */
     var l = lista();
     if (!l.some(function (g) { return g.fecha >= F.sem && g.fecha <= C.sumar(F.sem, 6); })) {
