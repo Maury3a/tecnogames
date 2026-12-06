@@ -725,6 +725,9 @@ def soup(h):
 
 def fa_buscar(nombre):
     """Id de Filmaffinity de la película que mejor encaja con el nombre. Devuelve (id, html_de_la_ficha_si_ya_la_tenemos)."""
+    m0 = re.search(r'filmaffinity\.com/[a-z]{2}/film(\d+)\.html', nombre or '', re.I)
+    if m0:
+        return m0.group(1), None
     ultimo_error = None
     for term in dict.fromkeys([nombre, nombre.replace(':', ' ')]):
         try:
@@ -940,9 +943,53 @@ def pedir_eliminar(lista, eid, nombre):
     return 'Quitar estreno: %s' % e['titulo'], 'Quitado del calendario: **%s**.' % e['titulo']
 
 
+def es_enlace(t):
+    return bool(re.match(r'\s*(https?://|www\.)\S+\s*$', t or '', re.I))
+
+
+_RUIDO_TITULO = [
+    r'^save \d+% on ', r'^comprar ', r'^buy ', r'\s+on steam$', r'\s+en steam$', r'\s+en la tienda de steam$',
+    r'\s*[-|–—·]\s*(imdb|filmaffinity|metacritic|wikipedia|steam|playstation store|xbox|nintendo|epic games store|gamefaqs|howlongtobeat|igdb|letterboxd|rotten tomatoes|themoviedb|the movie database).*$',
+    r'\s*\((video game|videojuego|película|film|movie|tv series)[^)]*\)', r'\s*\(\d{4}\)\s*$',
+    r'\s+(for|para) (playstation ?\d|ps\d|xbox.*|nintendo switch.*|pc)\b.*$', r'\s+(release date|fecha de lanzamiento|reviews?|trailer|tráiler).*$',
+]
+
+
+def nombre_de_enlace(url):
+    """Abre una dirección cualquiera y saca el nombre del juego o película del título de la página."""
+    u = url.strip()
+    if not u.lower().startswith('http'):
+        u = 'https://' + u
+    try:
+        h = P.http(u, headers={'User-Agent': UA_NAV, 'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8'}, tries=2).decode('utf-8', 'replace')
+    except RuntimeError as e:
+        log('  no pude abrir el enlace:', e)
+        return ''
+    m = (re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', h, re.I)
+         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:title', h, re.I)
+         or re.search(r'<title[^>]*>([^<]+)</title>', h, re.I | re.S))
+    t = html.unescape(m.group(1)).strip() if m else ''
+    for pat in _RUIDO_TITULO:
+        t = re.sub(pat, '', t, flags=re.I).strip()
+    t = re.sub(r'\s+', ' ', t).strip(' -|–—·')
+    log('  título sacado del enlace:', t)
+    return t
+
+
 def atender(tipo, lista, nombre, eid):
-    if tipo == 'estreno juego':
-        return pedir_juego(lista, nombre)
-    if tipo == 'estreno pelicula':
-        return pedir_pelicula(lista, nombre)
+    original = nombre
+    if tipo in ('estreno juego', 'estreno pelicula') and es_enlace(nombre):
+        propio = (tipo == 'estreno pelicula' and 'filmaffinity.com' in nombre.lower()) or \
+                 (tipo == 'estreno juego' and 'releases.com/p/' in nombre.lower())
+        if not propio:
+            t = nombre_de_enlace(nombre)
+            if not t:
+                return None, 'No he podido leer el enlace «%s». Prueba a escribir el nombre.' % nombre
+            nombre = t
+    if tipo in ('estreno juego', 'estreno pelicula'):
+        orig_n = len(lista)
+        r = pedir_juego(lista, nombre) if tipo == 'estreno juego' else pedir_pelicula(lista, nombre)
+        if len(lista) > orig_n and nombre != original and lista[0].get('pedido') == nombre:
+            lista[0]['pedido'] = original  # así la página reconoce su petición aunque fuera un enlace
+        return r
     return pedir_eliminar(lista, eid, nombre)
