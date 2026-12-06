@@ -126,6 +126,10 @@
     }
     $('#z-grid').innerHTML = l.map(tarjeta).join('');
   }
+  function copiarTexto(txt, ok) {
+    var viejo = function () { var a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); ok(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, viejo); else viejo();
+  }
   function pintarSync(e) {
     var h = '', b = '';
     var hay = T.hayClave();
@@ -133,7 +137,8 @@
     else if (e === 'subiendo') h = ico('cloud') + '<div><b>Subiendo a GitHub…</b><small>Ya está guardado en este aparato</small></div>';
     else if (e === 'pend') h = ico('cloud') + '<div><b>Guardado aquí</b><small>Pendiente de subir a GitHub</small></div>';
     else if (e === 'permiso') { h = ico('cloud') + '<div><b>Guardado aquí</b><small>La clave de GitHub no puede guardar archivos</small></div>'; b = '<button type="button" class="zbtn sm" data-con>Arreglarlo</button>'; }
-    else { h = ico('cloud') + '<div><b>Guardado para siempre en este aparato</b><small>Conecta GitHub para verlo en todos</small></div>'; b = '<button type="button" class="zbtn sm" data-con>Conectar GitHub</button>'; }
+    else { h = ico('cloud') + '<div><b>Guardado para siempre en este aparato</b><small>Para guardarlo en la web y verlo en todos los aparatos, conecta GitHub (solo el dueño)</small></div>'; b = '<button type="button" class="zbtn sm" data-con>Conectar GitHub</button>'; }
+    if (hay && e !== 'permiso') b += '<button type="button" class="zbtn sm" data-enlace>Copiar enlace para otro aparato</button>';
     $('#z-sync').className = 'zsync ' + (e === 'sync' ? 'ok' : e === 'permiso' ? 'aviso' : '');
     $('#z-sync').innerHTML = h + b;
   }
@@ -256,6 +261,11 @@
       if ((b = t.closest('#z-gen [data-g]'))) { Z.gen = b.dataset.g; pintarFiltros(); pintarGrid(); return; }
       if ((b = t.closest('[data-add]'))) { abrirAñadir(); return; }
       if ((b = t.closest('[data-con]'))) { conectar(); return; }
+      if ((b = t.closest('[data-enlace]'))) {
+        var url = T.enlaceConectar();
+        if (url) copiarTexto(url, function () { toast('Enlace copiado. Ábrelo en el otro aparato. Quien lo tenga puede editar tu web: no se lo des a nadie.', null, 7000); });
+        return;
+      }
       if ((b = t.closest('[data-s]'))) { var s = sug[+b.dataset.s]; if (s) añadirYa(s); return; }
       if ((b = t.closest('[data-rest]'))) { T.restaurar(b.dataset.rest); pintarPapelera(); toast('Recuperado', null, 2000); return; }
     });
@@ -298,6 +308,7 @@
     $('#z-imp-l').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#z-imp').click(); } });
     T.cambio(function () { pintar(); if ($('#z-pdl').open) pintarPapelera(); });
     T.enEstado(pintarSync);
+    try { if (sessionStorage.getItem('tg:conectado')) { sessionStorage.removeItem('tg:conectado'); toast('Aparato conectado. Tu lista se guarda en GitHub y sale en todos los aparatos.', null, 5000); } } catch (e) {}
   }
   iniciar(); pintar();
   T.listo.then(function () { pintar(); });

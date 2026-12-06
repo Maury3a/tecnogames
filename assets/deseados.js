@@ -181,6 +181,22 @@
     return Object.keys(S.items).length - antes;
   }
 
+  /* ---------- conectar un aparato con un enlace ---------- */
+  /* deseados.html#conectar=github_pat_… guarda la clave en este aparato y la quita de la barra de direcciones */
+  (function () {
+    try {
+      var m = /[#&]conectar=((?:github_pat_|ghp_)[A-Za-z0-9_]{20,})/.exec(location.hash || '');
+      if (!m) return;
+      localStorage.setItem(TOK, m[1]);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      try { sessionStorage.setItem('tg:conectado', '1'); } catch (e) {}
+    } catch (e) {}
+  })();
+  function enlaceConectar() {
+    var t = tok(); if (!t) return '';
+    return location.origin + location.pathname.replace(/[^\/]*$/, '') + 'deseados.html#conectar=' + t;
+  }
+
   /* ---------- arranque ---------- */
   var cargada = new Promise(function (ok) {
     var l = leerLS(); if (l) unir(S, l);
@@ -212,7 +228,7 @@
     activos: activos, quitados: quitados, tiene: tiene, poner: poner, quitar: quitar, restaurar: restaurar, editar: editar, alternar: alternar,
     exportar: exportar, importar: importar, empujar: function () { pendiente = true; return empujar(); },
     cambio: function (f) { oyentes.push(f); }, enEstado: function (f) { oyentesEstado.push(f); f(estado); },
-    estado: function () { return estado; }, hayClave: sincronizable, repo: REPO,
+    estado: function () { return estado; }, hayClave: sincronizable, repo: REPO, enlaceConectar: enlaceConectar,
     guardadoEn: function () { return { ls: true, idb: !!db && !dbMal }; }
   };
 })();
