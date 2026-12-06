@@ -11,6 +11,7 @@ Fuentes (si una falla se usa la otra y se conserva lo que ya había):
 Cada evento: {id, nombre, marca, principal, fecha, inicio, fin, todoDia, desc, enlace, url, fuente, h}
   - fecha: AAAA-MM-DD en hora de Madrid. inicio/fin: ISO en UTC (vacío si solo se conoce el día).
 """
+import time
 import datetime as dt
 import hashlib
 import html
@@ -257,18 +258,27 @@ def preparar(nuevo, previo, traducciones):
     h = hash_corto(en)
     if previo and previo.get('h') == h and previo.get('desc') is not None:
         nuevo['desc'], nuevo['h'] = previo['desc'], h
-    elif en and traducciones[0] > 0:
+    elif en and traducciones[0] > 0 and traducciones[1] < 2:
         traducciones[0] -= 1
-        nuevo['desc'], nuevo['h'] = E.recortar(E.traducir(en), 420), h
+        time.sleep(1.2)  # el traductor público corta con 429 si se le pide muy deprisa
+        es = E.traducir(en)
+        if es.strip() == en.strip():  # no tradujo: se deja en inglés y se reintenta en la próxima pasada
+            traducciones[1] += 1
+            nuevo['desc'], nuevo['h'] = E.recortar(en, 420), ''
+        else:
+            traducciones[1] = 0
+            nuevo['desc'], nuevo['h'] = E.recortar(es, 420), h
+    elif en:
+        nuevo['desc'], nuevo['h'] = (previo or {}).get('desc') or E.recortar(en, 420), ''
     else:
-        nuevo['desc'], nuevo['h'] = (previo or {}).get('desc', ''), (previo or {}).get('h', '') if not en else ''
+        nuevo['desc'], nuevo['h'] = (previo or {}).get('desc', ''), ''
     return nuevo
 
 
 def unir(previos, gem, rel):
     hoy_s = hoy().isoformat()
     mapa = {e['id']: e for e in previos}
-    trad = [20]
+    trad = [25, 0]  # [traducciones que quedan, fallos seguidos]
     vistos_g = set()
     if gem is not None:
         for x in gem:
