@@ -6,29 +6,6 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
-    "id": "dragon-quest-vii-reimagined",
-    "titulo": "DRAGON QUEST VII Reimagined",
-    "sub": "Square Enix y HEXADRIVE Inc. · Square Enix (2026)",
-    "fecha": "5 feb 2026",
-    "generos": "Aventura, Rol",
-    "desc": "¡Desentraña los misterios del pasado en DRAGON QUEST VII Reimagined! Reúne a tus compañeros y salid a explorar más allá de las costas de vuestro pequeño reino para descubrir por qué es la única isla que queda en este mundo.",
-    "ficha": [
-      ["Lanzamiento", "5 de febrero de 2026"],
-      ["Desarrolla", "Square Enix y HEXADRIVE Inc."],
-      ["Edita", "Square Enix"],
-      ["Género", "Aventura y Rol"],
-      ["Plataformas", "PC (Steam); puede que también esté en consolas"],
-      ["Ficha", "Creada automáticamente con los datos de Steam"]
-    ],
-    "img": "img/juegos/dragon-quest-vii-reimagined.jpg",
-    "foco": "79% 35%",
-    "color": "#102029",
-    "mini": "img/juegos/dragon-quest-vii-reimagined-mini.jpg",
-    "steam": 2499860,
-    "pedido": "dragon quest VII",
-    "mods": []
-  },
-  {
     "id": "the-witcher-3",
     "titulo": "The Witcher 3: Wild Hunt",
     "sub": "CD Projekt Red (2015) · Remastered en 2026",
@@ -49,6 +26,18 @@ window.TG_JUEGOS = [
     "color": "#122326",
     "steam": 292030,
     "nexus": "witcher3",
+    "hltb": {"horas": [51.5, 104, 175], "dlc": [{"n": "Hearts of Stone", "h": [10, 14, 17.5]}, {"n": "Blood and Wine", "h": [15, 28, 40.5]}]},
+    "trailer": {"id": "OlmuIckOX0c", "canal": "The Witcher", "titulo": "Tráiler de lanzamiento de la versión Remastered"},
+    "guias": [
+      {"fuente": "Gamer Guides", "titulo": "Guía y walkthrough completo", "url": "https://www.gamerguides.com/the-witcher-3-wild-hunt/guide", "idioma": "EN", "palabras": 525768, "paginas": 355, "nota": "Historia, misiones secundarias, contratos y decisiones, página por página."},
+      {"fuente": "IGN", "titulo": "Wiki y walkthrough", "url": "https://www.ign.com/wikis/the-witcher-3-wild-hunt/Walkthrough", "idioma": "EN", "palabras": 120000, "paginas": 597, "est": true, "nota": "Estimado: medí 210 de las 597 páginas del wiki."},
+      {"fuente": "Vandal", "titulo": "Guía definitiva con trucos y consejos", "url": "https://vandal.elespanol.com/guias/the-witcher-3-wild-hunt", "idioma": "ES", "palabras": 117206, "paginas": 102, "nota": "La más larga en español."},
+      {"fuente": "EliteGuías", "titulo": "Guía de The Witcher 3", "url": "https://eliteguias.com/guias/t/tw3wh/the-witcher-3-wild-hunt.php", "idioma": "ES", "palabras": 44153, "paginas": 84},
+      {"fuente": "3DJuegos", "titulo": "Guía con todos los consejos y actos", "url": "https://www.3djuegos.com/juegos/the-witcher-3-wild-hunt/guias-y-trucos/guia-the-witcher-3-wild-hunt-todos-consejos-actos-para-completar-juego-cd-projekt-red", "idioma": "ES", "palabras": 25127, "paginas": 1, "nota": "Un solo artículo muy largo."},
+      {"fuente": "HobbyConsolas", "titulo": "Guía y trucos", "url": "https://www.hobbyconsolas.com/guias-trucos/witcher-3-wild-hunt", "idioma": "ES", "palabras": 1875, "paginas": 5, "nota": "Sobre todo consejos para empezar."},
+      {"fuente": "Fextralife", "titulo": "Walkthrough del wiki", "url": "https://thewitcher3.wiki.fextralife.com/Walkthrough", "idioma": "EN", "palabras": 1320, "paginas": 1, "nota": "Página índice: cada misión tiene su propia página."}
+    ],
+    "guiasFecha": "6 dic 2026",
     "mods": []
   },
   {
@@ -70,10 +59,17 @@ window.TG_JUEGOS = [
     "foco": "42% 18%",
     "color": "#2a0d15",
     "steam": 3259780,
-    "mods": [
-      {"nombre": "Shared Progress - Shared Levels and Vision Synchro", "url": "https://www.nexusmods.com/finalfantasyresonance/mods/385", "version": "1.0.2", "autor": "sbstnmrwld aka tpnx", "resumen": "Characters who have joined share the level of the furthest one, and every vision's synchro mastery catches up with the best one. Values only go up and stay in your…", "img": "https://staticdelivery.nexusmods.com/mods/10112/images/thumbnails/385/385-1796506497-1372652270.png", "pedido": "Shared Progress - Shared Levels and Vision Synchro", "fecha": "2026-12-06"}
+    "hltb": {"horas": [39.5, 54, 65]},
+    "trailer": {"id": "xpxi0MEVsus", "canal": "FINAL FANTASY", "titulo": "Tráiler de lanzamiento"},
+    "guias": [
+      {"fuente": "IGN", "titulo": "Wiki y walkthrough", "url": "https://www.ign.com/wikis/final-fantasy-resonance/Final_Fantasy_Resonance_Walkthrough", "idioma": "EN", "palabras": 161000, "paginas": 103, "est": true, "nota": "Estimado a partir de una muestra de 18 de las 103 páginas."},
+      {"fuente": "EliteGuías", "titulo": "Guía de Final Fantasy Resonance", "url": "https://eliteguias.com/guias/f/ffres/final-fantasy-resonance.php", "idioma": "ES", "palabras": 24540, "paginas": 77},
+      {"fuente": "RPG Site", "titulo": "Walkthrough con el 100 % de objetos y logros", "url": "https://www.rpgsite.net/guide/21486-final-fantasy-resonance-walkthrough-100-items-all-achievements-tablet-shards-step-by-step-guide", "idioma": "EN", "palabras": 15645, "paginas": 1, "nota": "Un solo artículo largo."},
+      {"fuente": "Resonance Atlas", "titulo": "Walkthrough de los capítulos 1 a 8", "url": "https://ffresonanceguide.com/walkthrough/", "idioma": "EN", "palabras": 2209, "paginas": 1},
+      {"fuente": "HobbyConsolas", "titulo": "Trucos y consejos para el mejor comienzo", "url": "https://www.hobbyconsolas.com/videojuegos/trucos-consejos-final-fantasy-resonance-que-te-ayudaran-tener-mejor-comienzo-posible_7051291_0.html", "idioma": "ES", "palabras": 584, "paginas": 1}
     ],
-    "nexus": "finalfantasyresonance"
+    "guiasFecha": "6 dic 2026",
+    "mods": []
   },
   {
     "id": "dragon-quest-xi",
@@ -95,6 +91,16 @@ window.TG_JUEGOS = [
     "color": "#0b2240",
     "steam": 1295510,
     "guia": "pronto",
+    "hltb": {"horas": [57.5, 89.5, 129]},
+    "trailer": {"id": "unsnvQqCFrw", "canal": "DRAGON QUEST", "titulo": "Tráiler de la edición definitiva"},
+    "guias": [
+      {"fuente": "EliteGuías", "titulo": "Guía de Ecos de un pasado perdido", "url": "https://eliteguias.com/guias/d/dq11/dragon-quest-xi-ecos-de-un-pasado-perdido.php", "idioma": "ES", "palabras": 59378, "paginas": 94, "nota": "Es la más completa que he encontrado en español."},
+      {"fuente": "GameFAQs", "titulo": "Walkthrough de chris-williams", "url": "https://gamefaqs.gamespot.com/ps4/179347-dragon-quest-xi-echoes-of-an-elusive-age/faqs/76821", "idioma": "EN", "palabras": 10167, "paginas": 2, "est": true, "nota": "Solo medí las dos primeras partes; la guía tiene más."},
+      {"fuente": "IGN", "titulo": "Wiki y walkthrough", "url": "https://www.ign.com/wikis/dragon-quest-xi/Walkthrough", "idioma": "EN", "palabras": null, "paginas": null, "nota": "Sin medir: IGN me bloqueó las peticiones."},
+      {"fuente": "Guía Final Fantasy", "titulo": "Guía de Dragon Quest XI S", "url": "https://guiafinalfantasy.es/guia-dragon-quest-xi/", "idioma": "ES", "palabras": 1329, "paginas": 1, "nota": "Página índice."},
+      {"fuente": "HobbyConsolas", "titulo": "10 trucos y consejos antes de empezar", "url": "https://www.hobbyconsolas.com/guias-trucos/dragon-quest-xi-ecos-pasado-perdido/dragon-quest-xi-10-trucos-consejos-deberias-conocer-antes-empezar-jugar-297971", "idioma": "ES", "palabras": 1173, "paginas": 1}
+    ],
+    "guiasFecha": "6 dic 2026",
     "mods": []
   },
   {
@@ -117,6 +123,15 @@ window.TG_JUEGOS = [
     "foco": "62% 30%",
     "color": "#1b1631",
     "steam": 4225980,
+    "hltb": {"horas": [47.5, 77.5, 93.5]},
+    "trailer": {"id": "UwgpXudtJzg", "canal": "GungHo", "titulo": "Tráiler de lanzamiento"},
+    "guias": [
+      {"fuente": "GameFAQs", "titulo": "Walkthrough de shockinblue", "url": "https://gamefaqs.gamespot.com/ps5/605493-trails-in-the-sky-2nd-chapter/faqs/82698/introduction", "idioma": "EN", "palabras": 82345, "paginas": 59, "nota": "Capítulo a capítulo, con cofres y misiones."},
+      {"fuente": "Apollo Trail", "titulo": "Walkthrough completo por capítulos", "url": "https://apollotrail.com/blog/trails-in-the-sky-2nd-chapter-complete-walkthrough", "idioma": "EN", "palabras": 3300, "paginas": 1},
+      {"fuente": "Neoseeker", "titulo": "Walkthrough", "url": "https://www.neoseeker.com/trails-in-the-sky-2nd-chapter/walkthrough", "idioma": "EN", "palabras": 369, "paginas": 1, "nota": "Página índice."},
+      {"fuente": "Quest Compendium", "titulo": "Guía y walkthrough", "url": "https://questcompendium.com/guides/trails-in-the-sky-2nd-chapter/", "idioma": "EN", "palabras": 322, "paginas": 1, "nota": "Página índice."}
+    ],
+    "guiasFecha": "6 dic 2026",
     "mods": []
   },
   {
@@ -137,8 +152,18 @@ window.TG_JUEGOS = [
     "foco": "44% 24%",
     "color": "#230f0b",
     "steam": 3321460,
-    "mods": [],
-    "nexus": "crimsondesert"
+    "nexus": "crimsondesert",
+    "hltb": {"horas": [71.5, 139, 254]},
+    "trailer": {"id": "VWIw_f8e9Pg", "canal": "Crimson Desert", "titulo": "Tráiler oficial de lanzamiento"},
+    "guias": [
+      {"fuente": "Vandal", "titulo": "Guía con trucos, consejos y secretos", "url": "https://vandal.elespanol.com/guias/guia-crimson-desert-trucos-consejos-y-secretos", "idioma": "ES", "palabras": 188000, "paginas": 83, "est": true, "nota": "Estimado: la web limita las peticiones y solo pude leer parte de las 83 páginas."},
+      {"fuente": "IGN", "titulo": "Wiki y walkthrough", "url": "https://www.ign.com/wikis/crimson-desert/Walkthrough", "idioma": "EN", "palabras": null, "paginas": null, "nota": "Sin medir: IGN me bloqueó las peticiones."},
+      {"fuente": "HobbyConsolas", "titulo": "26 cosas que me habría gustado saber antes de jugar", "url": "https://www.hobbyconsolas.com/videojuegos/26-cosas-que-me-habria-gustado-saber-antes-jugar-crimson-desert_6948051_0.html", "idioma": "ES", "palabras": 1824, "paginas": 1, "nota": "Solo consejos iniciales."},
+      {"fuente": "Fextralife", "titulo": "Walkthrough del wiki", "url": "https://crimsondesertgame.wiki.fextralife.com/Walkthrough", "idioma": "EN", "palabras": 1475, "paginas": 1, "nota": "Página índice."},
+      {"fuente": "EliteGuías", "titulo": "Guía de Crimson Desert", "url": "https://eliteguias.com/guias/c/cd/crimson-desert.php", "idioma": "ES", "palabras": 245, "paginas": 2, "nota": "Todavía casi vacía."}
+    ],
+    "guiasFecha": "6 dic 2026",
+    "mods": []
   },
   {
     "id": "kingdom-come-2",
@@ -159,8 +184,21 @@ window.TG_JUEGOS = [
     "foco": "50% 22%",
     "color": "#0f1c33",
     "steam": 1771300,
-    "mods": [],
-    "nexus": "kingdomcomedeliverance2"
+    "nexus": "kingdomcomedeliverance2",
+    "hltb": {"horas": [56, 101, 148], "dlc": [{"n": "Mysteria Ecclesiae", "h": [5, 6.5, 7.5]}, {"n": "Legacy of the Forge", "h": [8.5, 14, 19]}, {"n": "Brushes with Death", "h": [6, 7, 9]}]},
+    "trailer": {"id": "7ynJN-HejlY", "canal": "Warhorse Studios", "titulo": "Tráiler oficial de lanzamiento"},
+    "guias": [
+      {"fuente": "Gamer Guides", "titulo": "Guía y walkthrough", "url": "https://www.gamerguides.com/kingdom-come-deliverance-ii/guide", "idioma": "EN", "palabras": 261474, "paginas": 206},
+      {"fuente": "Vandal", "titulo": "Guía con trucos, consejos y secretos", "url": "https://vandal.elespanol.com/guias/guia-kingdom-come-deliverance-2-trucos-consejos-y-secretos", "idioma": "ES", "palabras": 200000, "paginas": 108, "est": true, "nota": "Estimado: la web limita las peticiones y solo pude leer parte de las 108 páginas."},
+      {"fuente": "IGN", "titulo": "Wiki y walkthrough", "url": "https://www.ign.com/wikis/kingdom-come-deliverance-2/Walkthrough", "idioma": "EN", "palabras": 195000, "paginas": 331, "est": true, "nota": "Estimado: medí 248 de las 331 páginas del wiki."},
+      {"fuente": "PowerPyx", "titulo": "Wiki y guía de estrategia", "url": "https://www.powerpyx.com/kingdom-come-deliverance-2-wiki-strategy-guide/", "idioma": "EN", "palabras": 169639, "paginas": 207, "nota": "Una página por misión, con todos los logros que se pueden perder."},
+      {"fuente": "EliteGuías", "titulo": "Guía de Kingdom Come: Deliverance II", "url": "https://eliteguias.com/guias/k/kcd2/kingdom-come-deliverance-2.php", "idioma": "ES", "palabras": 32032, "paginas": 58},
+      {"fuente": "HobbyConsolas", "titulo": "11 cosas que me habría gustado saber antes de empezar", "url": "https://www.hobbyconsolas.com/reportajes/11-cosas-me-habria-gustado-saber-antes-empezar-jugar-kingdom-come-deliverance-2-1440155", "idioma": "ES", "palabras": 1591, "paginas": 1, "nota": "Solo consejos iniciales."},
+      {"fuente": "Fextralife", "titulo": "Walkthrough del wiki", "url": "https://kingdomcomedeliverance2.wiki.fextralife.com/Walkthrough", "idioma": "EN", "palabras": 1376, "paginas": 1, "nota": "Página índice."},
+      {"fuente": "3DJuegos", "titulo": "Guía completa para llegar al 100 %", "url": "https://www.3djuegos.com/juegos/kingdom-come-deliverance-2/guias-y-trucos/guia-completa-kingdom-come-deliverance-2-consejos-herramientas-trucos-para-completar-juego-al-100", "idioma": "ES", "palabras": 1017, "paginas": 1, "nota": "Página índice que enlaza con las guías sueltas."}
+    ],
+    "guiasFecha": "6 dic 2026",
+    "mods": []
   },
   {
     "id": "star-ocean",
@@ -182,6 +220,14 @@ window.TG_JUEGOS = [
     "foco": "88% 40%",
     "color": "#0a1033",
     "guia": "guias/star-ocean/",
+    "hltb": {"horas": [21, 29.5, 39.5]},
+    "trailer": {"id": "93tPtY8wK0k", "canal": "KYLXBN", "titulo": "Intro del juego (no existe tráiler oficial de 1996)"},
+    "guias": [
+      {"fuente": "GameFAQs", "titulo": "Guía y walkthrough de 3vrB257A5gq3fg", "url": "https://gamefaqs.gamespot.com/snes/588691-star-ocean/faqs/77501", "idioma": "EN", "palabras": 31536, "paginas": 1},
+      {"fuente": "GameFAQs", "titulo": "Guía y walkthrough de Damage_Dealer", "url": "https://gamefaqs.gamespot.com/snes/588691-star-ocean/faqs/54593", "idioma": "EN", "palabras": 29196, "paginas": 1},
+      {"fuente": "RPGClassics", "titulo": "Walkthrough del santuario de Star Ocean", "url": "https://shrines.rpgclassics.com/snes/so1/walkthrough.shtml", "idioma": "EN", "palabras": 71, "paginas": 1, "nota": "Página índice."}
+    ],
+    "guiasFecha": "6 dic 2026",
     "mods": []
   },
   {
@@ -203,8 +249,17 @@ window.TG_JUEGOS = [
     "color": "#0e1b33",
     "steam": 1984270,
     "guia": "pronto",
-    "mods": [],
     "img": "img/juegos/digimon-story-time-stranger.jpg",
-    "mini": "img/juegos/digimon-story-time-stranger-mini.jpg"
+    "mini": "img/juegos/digimon-story-time-stranger-mini.jpg",
+    "hltb": {"horas": [41.5, 60, 77]},
+    "trailer": {"id": "6WpQEyhEIUk", "canal": "Bandai Namco", "titulo": "Tráiler de lanzamiento"},
+    "guias": [
+      {"fuente": "GameFAQs", "titulo": "Walkthrough de vreaper", "url": "https://gamefaqs.gamespot.com/ps5/513530-digimon-story-time-stranger/faqs/82355", "idioma": "EN", "palabras": 4935, "paginas": 2, "est": true, "nota": "Solo medí la introducción; la guía tiene más partes."},
+      {"fuente": "HobbyConsolas", "titulo": "9 consejos que el juego no te cuenta", "url": "https://www.hobbyconsolas.com/guias-trucos/digimon-story-time-stranger/9-consejos-digimon-story-time-stranger-juego-no-te-cuenta-pero-considero-imprescindibles-antes-empezar-jugar-1486099", "idioma": "ES", "palabras": 1075, "paginas": 1},
+      {"fuente": "EliteGuías", "titulo": "Guía de Digimon Story Time Stranger", "url": "https://eliteguias.com/guias/d/dsts/digimon-story-time-stranger.php", "idioma": "ES", "palabras": 161, "paginas": 2, "nota": "Todavía casi vacía."},
+      {"fuente": "Game8", "titulo": "Misiones principales y walkthrough", "url": "https://game8.co/games/Digimon-Story-Time-Stranger/archives/553556", "idioma": "EN", "palabras": null, "paginas": null, "nota": "Sin medir: la web no me deja leerla."}
+    ],
+    "guiasFecha": "6 dic 2026",
+    "mods": []
   }
 ];
