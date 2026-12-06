@@ -25,6 +25,17 @@ window.TG_JUEGOS = [
     "mini": "img/juegos/grand-theft-auto-vi-mini.jpg",
     "playstation": "EP1004-PPSA01547_00-GTAVISTANDARD001",
     "pedido": "gta 6",
+    "guias": [
+      {"fuente": "Vandal", "titulo": "Guía con trucos, consejos y secretos", "url": "https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos", "idioma": "ES", "palabras": 138467, "paginas": 105, "nota": "Historia por capítulos, secundarias, coleccionables y easter eggs. La más completa en español."},
+      {"fuente": "PowerPyx", "titulo": "Full walkthrough: todas las misiones", "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/", "idioma": "EN", "palabras": 119498, "paginas": 205, "nota": "Una página por misión, más secundarias y extraños y bichos raros."},
+      {"fuente": "VGC", "titulo": "Complete walkthrough hub", "url": "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/", "idioma": "EN", "palabras": 75690, "paginas": 126, "nota": "Misión a misión sin spoilers, coleccionables y consejos."},
+      {"fuente": "GTABase", "titulo": "Guías y fichas de GTA 6", "url": "https://www.gtabase.com/es/gta-6/guias/", "idioma": "ES", "palabras": 70112, "paginas": 48, "nota": "Incluye fichas de datos (vehículos, armas, mapa), así que el recuento es más alto que el de texto corrido."},
+      {"fuente": "Vidaextra", "titulo": "Guía completa: misiones, coleccionables, armas y trucos", "url": "https://www.vidaextra.com/guias-y-trucos/guia-completa-gta-6-todas-misiones-coleccionables-armas-vehiculos-trucos-secretos-consejos-para-100", "idioma": "ES", "palabras": 18134, "paginas": 28, "nota": "Índice con 27 guías cortas: decisiones, garajes, coches y secretos."},
+      {"fuente": "Red Bull", "titulo": "Guía para principiantes: consejos y mecánicas ocultas", "url": "https://www.redbull.com/es-es/gta-6-guia-para-principiantes", "idioma": "ES", "palabras": 3431, "paginas": 1},
+      {"fuente": "Red Bull", "titulo": "Lista de misiones y guía de capítulos", "url": "https://www.redbull.com/es-es/gta-6-lista-completa-de-misiones-y-guia-de-capitulos", "idioma": "ES", "palabras": 1512, "paginas": 1},
+      {"fuente": "KeenGamer", "titulo": "Walkthrough: todos los capítulos y misiones", "url": "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/", "idioma": "EN", "palabras": null, "paginas": null, "nota": "Sin medir: la web bloquea las peticiones automáticas."}
+    ],
+    "guiasFecha": "6 dic 2026",
     "mods": []
   },
   {
