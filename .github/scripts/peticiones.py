@@ -451,6 +451,7 @@ def foco_x(im):
     mejor, xm = -1, w // 2
     for x0 in range(0, w - ventana + 1, 2):
         v = sum(col[x0:x0 + ventana])
+        v *= 1 - 0.3 * abs((x0 + ventana / 2) / w - 0.5) * 2  # algo de preferencia por el centro
         if v > mejor:
             mejor, xm = v, x0 + ventana / 2
     if w == ventana:
@@ -462,7 +463,8 @@ def tinte(im):
     p = im.resize((80, max(20, round(im.height * 80 / im.width)))).convert('RGB')
     sx = sy = peso = 0.0
     import math
-    for r, g, b in p.getdata():
+    px = p.load()
+    for r, g, b in (px[x, y] for y in range(p.height) for x in range(p.width)):
         h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
         if s > 0.25 and v > 0.2:
             wgt = s * v
@@ -543,8 +545,8 @@ def pedir_juego(juegos, nombre):
         hero = bajar_imagen([ficha['background_raw']])
     capsula = bajar_imagen(a['capsula'])
     if hero is not None:
-        if hero.width > 1920:
-            hero = hero.resize((1920, round(hero.height * 1920 / hero.width)))
+        if hero.height > 1000:
+            hero = hero.resize((round(hero.width * 1000 / hero.height), 1000))
         if not PRUEBA:
             IMG.mkdir(parents=True, exist_ok=True)
             hero.save(IMG / ('%s.jpg' % gid), quality=82, optimize=True, progressive=True)
