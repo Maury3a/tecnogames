@@ -41,7 +41,7 @@ Los juegos que se añadan desde la web aparecen al principio del carrusel.
 Al confirmar se abre GitHub con la petición ya escrita (un issue). Al pulsar el botón verde para crearla, la Action `Peticiones de Tecnogames`:
 
 - para un mod, lo busca en Nexus Mods dentro de ese juego y lo apunta al final de la lista con su enlace, versión, autor y resumen;
-- para un juego, lo busca en Steam y crea su ficha (fecha, estudio, editora, género y descripción) con la ilustración grande y la miniatura de su página de Steam.
+- para un juego, lo busca en Steam (y, si no está, en PlayStation Store, p. ej. GTA VI) y crea su ficha (fecha, estudio, editora, género y descripción) con la ilustración grande y la miniatura de su página de Steam.
 
 Después guarda los cambios, contesta en el issue con lo que ha hecho y lo cierra. La web se actualiza sola en un par de minutos; mientras tanto la petición aparece como «Preparando…» o «Buscando…». Solo se atienden los issues del dueño del repositorio.
 
