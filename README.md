@@ -1,41 +1,71 @@
 # Tecnogames
 
-Guías y walkthroughs de videojuegos en español, pensadas para leer con la consola en la mano (también en móvil y ordenador).
+Guías de videojuegos en español y listados de mods de cada juego, pensados para leer con la consola en la mano (también en móvil y ordenador).
 
-## Guías
+## Juegos
 
-| Guía | Estado | Ruta |
+| Juego | Guía | Ficha |
 |---|---|---|
-| Star Ocean (Super Famicom) | Disponible | `guias/star-ocean/` |
-| Digimon Story Time Stranger | Próximamente | — |
-| Dragon Quest XI | Próximamente | — |
+| Final Fantasy Resonance | — | `juego.html?j=final-fantasy-resonance` |
+| Dragon Quest XI S | En preparación | `juego.html?j=dragon-quest-xi` |
+| Trails in the Sky 2nd Chapter | — | `juego.html?j=trails-in-the-sky-2nd` |
+| Crimson Desert | — | `juego.html?j=crimson-desert` |
+| Kingdom Come: Deliverance II | — | `juego.html?j=kingdom-come-2` |
+| Star Ocean (Super Famicom) | `guias/star-ocean/` | `juego.html?j=star-ocean` |
+| Digimon Story Time Stranger | En preparación | `juego.html?j=digimon-story-time-stranger` |
 
 ## Estructura
 
-- `index.html`: portada de Tecnogames.
-- `assets/tg.css`: estilos compartidos (amarillo y blanco, maqueta de wiki de guías).
-- `assets/guide.js`: índice lateral, un capítulo por vista, progreso, buscador, tamaño de texto, teclado y mando.
-- `assets/scenes.js`: ilustraciones originales en SVG de cada capítulo.
+- `index.html`: portada con el juego destacado y el carrusel de juegos.
+- `juego.html?j=<id>`: ficha de cada juego con sus apartados «Ficha» y «Listado de mods» (`#mods` abre directamente el listado).
+- `data/juegos.js`: datos de todos los juegos (textos, imágenes, color, enlace de Steam y mods).
+- `img/juegos/`: ilustración grande (`<id>.jpg`) y miniatura del carrusel (`<id>-mini.jpg`) de cada juego.
+- `assets/home.css`, `assets/home.js`, `assets/juego.js`: portada y fichas.
+- `assets/tg.css`, `assets/guide.js`: maqueta de las guías (amarillo y blanco), índice lateral, progreso, buscador, teclado y mando.
+- `assets/scenes.js`: ilustraciones originales en SVG.
 - `guias/<juego>/index.html`: cada guía. Cada capítulo es una `<section class="ch">` y cada paso un `<h3 id="…">`.
 - La web se publica con GitHub Pages desde la rama `main` (carpeta raíz).
 
-## Añadir capturas propias
+## Añadir un juego
+
+1. Añade un objeto a `data/juegos.js` con un `id` nuevo.
+2. Sube su ilustración a `img/juegos/<id>.jpg` y la miniatura vertical (3:4) a `img/juegos/<id>-mini.jpg`.
+
+## Apuntar mods
+
+En `data/juegos.js`, dentro del juego, añade cada mod al array `mods` en el orden en que se instala:
+
+```js
+mods: [
+  { nombre: "Nombre del mod", url: "https://www.nexusmods.com/...", version: "1.2", nota: "Para qué lo uso", requiere: ["Otro mod"] }
+]
+```
+
+Solo `nombre` y `url` son obligatorios. La ficha muestra el número de mods, la web de origen (Nexus Mods, Steam Workshop, GitHub…) y un botón para copiar la lista entera con sus enlaces.
+
+## Controles
+
+- Portada: `←` `→` o la cruceta cambian de juego, `Enter` o `A` abre el botón principal, `M`, `X` o `Y` abren el listado de mods y `/` el buscador.
+- Ficha: `←` `→` cambian entre «Ficha» y «Listado de mods», `Esc` o `B` vuelven a la portada.
+- Guía: `←` `→` cambian de capítulo, `/` abre el buscador y `M` el índice. Con mando, `L1` `R1` cambian de capítulo, `Start` abre el índice, `Select` el buscador y la cruceta desplaza el texto.
+
+## Añadir capturas propias a la guía de Star Ocean
 
 1. Haz la captura en la consola (o el emulador).
 2. Guárdala en `guias/star-ocean/capturas/` con el nombre del paso en el que debe aparecer, en `.jpg`, `.png` o `.webp`.
-3. Añade el nombre del archivo a `guias/star-ocean/capturas/lista.json`, por ejemplo `["velcant-ben.jpg", "parj-rojas.png"]`.
+3. Añade el nombre del archivo a `guias/star-ocean/capturas/lista.json`, por ejemplo `["velcant-ben.jpg"]`.
 4. Sube los cambios: la captura aparece debajo del título de ese paso.
 
-Nombres disponibles para Star Ocean:
+Nombres disponibles:
 
-### Inicio de la guía
+### Todo lo que necesitas para terminar Star Ocean
 
 - `inicio-uso.jpg` · Cómo usar esta guía
 - `inicio-imperdibles.jpg` · Lo que no puedes perderte
 - `inicio-nombres.jpg` · Nombres en la versión original y en el remake
 - `inicio-glosario.jpg` · Términos rápidos
 
-### Prólogo
+### Prólogo: Clatos y Cool
 
 - `intro-escena.jpg` · La escena de apertura
 - `intro-ladrones.jpg` · Ladrones en Clatos
@@ -43,25 +73,25 @@ Nombres disponibles para Star Ocean:
 - `intro-cool.jpg` · Camino de Cool
 - `intro-sur.jpg` · Desvío opcional: el sur de Clatos
 - `intro-metox.jpg` · Mount Metox
-- `intro-calnus.jpg` · A bordo de la Calnus
+- `intro-calnus.jpg` · En la cumbre
 
 ### El pasado
 
 - `pasado-ropa.jpg` · Ropa para Iria
 - `pasado-hot.jpg` · Hot
-- `pasado-cius.jpg` · Cius y el pase
+- `pasado-cius.jpg` · El encargo y el pase
 - `pasado-metox.jpg` · Otra vez por Mount Metox
 - `pasado-portmis.jpg` · Portmis
 - `pasado-decision.jpg` · El pago de Badam y la gran decisión
 
-### Guarida de Velcant
+### La Guarida de Velcant
 
 - `velcant-ben.jpg` · El marinero Ben
 - `velcant-consejos.jpg` · Cómo afrontar la guarida
 - `velcant-p1.jpg` · Primera y segunda planta
-- `velcant-flint.jpg` · El primer jefe y la Flint Stone
+- `velcant-flint.jpg` · La tercera planta
 - `velcant-p2.jpg` · Hacia el fondo de la guarida
-- `velcant-ocarina.jpg` · La chica gata y la Ocarina
+- `velcant-ocarina.jpg` · Al fondo del pasillo
 - `velcant-ruta.jpg` · ¿Por dónde sigo?
 
 ### Astral con Cius
@@ -72,54 +102,54 @@ Nombres disponibles para Star Ocean:
 - `cius-cueva.jpg` · La cueva de Astral
 - `cius-interruptor.jpg` · La sala del interruptor
 - `cius-castillo.jpg` · El pueblo de Astral
-- `cius-noche.jpg` · La misión nocturna con Fear
-- `cius-regalo.jpg` · El regalo de Fear
+- `cius-noche.jpg` · La noche en Astral
+- `cius-regalo.jpg` · A la mañana siguiente
 
 ### Astral con Ashlay
 
 - `ashlay-ida.jpg` · Otanim y el camino a Tatoroy
 - `ashlay-reclutar.jpg` · Reclutar a Ashlay
-- `ashlay-cueva.jpg` · La cueva, a la vuelta
+- `ashlay-cueva.jpg` · La cueva de Astral
 - `ashlay-warren.jpg` · En casa de Warren
-- `ashlay-noche.jpg` · La noche del asalto
-- `ashlay-regalo.jpg` · El regalo de Fear
+- `ashlay-noche.jpg` · La noche en Astral
+- `ashlay-regalo.jpg` · De vuelta en el castillo
 
-### Astral con Fear
+### Astral sin Cius ni Ashlay
 
 - `fear-ida.jpg` · Otanim, Tatoroy y el barco
-- `fear-carcel.jpg` · La fuga de Fear
+- `fear-carcel.jpg` · La noche en Astral
 - `fear-cueva.jpg` · La salida por la cueva
 
-### Templo de Parj
+### El Templo de Parj
 
 - `parj-camino.jpg` · El camino al templo
 - `parj-falso.jpg` · El templo de la entrada
-- `parj-joshua.jpg` · Joshua y el templo verdadero
+- `parj-joshua.jpg` · La escalera del claro
 - `parj-gotas.jpg` · Las salas de las gotas
 - `parj-interruptores.jpg` · Los dos interruptores
 - `parj-rojas.jpg` · El puzle de las gotas rojas
-- `parj-decision.jpg` · ¿Se queda Joshua?
+- `parj-decision.jpg` · A la salida del templo
 
-### Hacia Van
+### Hacia el continente de Van
 
 - `van-tropp.jpg` · Rumbo a Tropp
 - `van-troppciudad.jpg` · Tropp
 - `van-rodeo.jpg` · El rodeo por Portmis y la arena
 - `van-ecdart.jpg` · Ecdart
-- `van-foster.jpg` · Misión secundaria: el bosque de Foster
-- `van-ionis.jpg` · Ionis: Marvel y Ronixis
+- `van-foster.jpg` · Misión secundaria: el bosque
+- `van-ionis.jpg` · Ionis
 - `van-camino.jpg` · Camino de Van
 
-### Laberinto de la Prueba
+### Van I Il
 
 - `lab-van.jpg` · Van I Il
 - `lab-entrada.jpg` · Primer combate y retirada
 - `lab-castillo.jpg` · Los tesoros del castillo
 - `lab-ruta.jpg` · La ruta por el laberinto
 - `lab-puzle.jpg` · El puzle de los interruptores
-- `lab-emblema.jpg` · El Emblema de Van
+- `lab-emblema.jpg` · La audiencia con el rey
 
-### Sylvalant
+### El Emblema de Sylvalant
 
 - `syl-camino.jpg` · Camino de Dulce
 - `syl-capital.jpg` · La capital
@@ -127,38 +157,38 @@ Nombres disponibles para Star Ocean:
 - `syl-puertos.jpg` · Los puertos se abren
 - `syl-reclutas.jpg` · Huecos libres en el grupo
 
-### Moore
+### El Emblema de Moore
 
 - `moore-entrada.jpg` · La sala del tesoro
 - `moore-p1.jpg` · Primera planta
-- `moore-p2.jpg` · Segunda planta y jefe
+- `moore-p2.jpg` · Segunda planta
 - `moore-emblema.jpg` · La recompensa del rey
 
-### Astral y Santuario de Parj
+### El Emblema de Astral
 
 - `santuario-astral.jpg` · El Emblema de Astral
 - `santuario-acceso.jpg` · De vuelta al templo
 - `santuario-verde.jpg` · Las pasarelas verdes
 - `santuario-roja.jpg` · La tarjeta roja
 - `santuario-azul.jpg` · La tarjeta azul
-- `santuario-final.jpg` · Hacia el Ojo de la Verdad
+- `santuario-final.jpg` · La puerta del fondo
 
-### Mundo Demoníaco
+### El Mundo Demoníaco
 
-- `demonio-argasi.jpg` · Del Argasi
+- `demonio-argasi.jpg` · La entrada
 - `demonio-preparacion.jpg` · Preparativos
-- `demonio-ruta.jpg` · La ruta hasta el laboratorio
+- `demonio-ruta.jpg` · La ruta por el Mundo Demoníaco
 
-### Laboratorio
+### El Laboratorio del Tiempo y el Espacio
 
 - `lab-enemigos.jpg` · Los enemigos del laboratorio
 - `lab-primera.jpg` · Primera zona
 - `lab-estasis.jpg` · La sala de la estasis
 - `lab-final.jpg` · El último tramo
 
-### Torre Revorse
+### La última etapa
 
-- `revorse-llegada.jpg` · Llegada a Fargett
+- `revorse-llegada.jpg` · Llegada
 - `revorse-salas.jpg` · El primer salón y sus puertas
 - `revorse-interruptor.jpg` · El interruptor y la subida
 - `revorse-cinco.jpg` · Las cinco salas
@@ -178,8 +208,3 @@ Nombres disponibles para Star Ocean:
 
 - `fuentes-lista.jpg` · Fuentes
 - `fuentes-capturas.jpg` · Capturas de pantalla
-
-## Controles
-
-- Teclado: `←` `→` cambian de capítulo, `/` abre el buscador, `M` el índice.
-- Mando: `L1` `R1` cambian de capítulo, `Start` abre el índice, `Select` el buscador y la cruceta desplaza el texto.
