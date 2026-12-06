@@ -1,0 +1,69 @@
+# Tecnogames: atiende los botones «Añadir mod» y «Añadir juego» de la web.
+# La web abre un issue con la petición; esta Action la procesa, guarda los datos y cierra el issue.
+# Solo hace caso a los issues del dueño del repositorio.
+name: Peticiones de Tecnogames
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: 'Qué añadir'
+        type: choice
+        options: [mod, juego]
+        default: mod
+      nombre:
+        description: 'Nombre del mod o del juego'
+        required: true
+      juego:
+        description: 'Id del juego en Tecnogames (solo para mods, p. ej. kingdom-come-2)'
+        required: false
+      prueba:
+        description: 'Solo probar, sin guardar nada'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: tecnogames-datos
+  cancel-in-progress: false
+
+jobs:
+  procesar:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.author_association == 'OWNER' && contains(github.event.issue.body, '<!-- tecnogames -->'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Preparar
+        run: pip install --quiet pillow
+
+      - name: Procesar la petición
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          IN_TIPO: ${{ inputs.tipo }}
+          IN_NOMBRE: ${{ inputs.nombre }}
+          IN_JUEGO: ${{ inputs.juego }}
+          IN_PRUEBA: ${{ inputs.prueba }}
+        run: python .github/scripts/peticiones.py
+
+      - name: Publicar la web
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
