@@ -822,19 +822,27 @@ def sh(*cmd, check=True):
     return subprocess.run(cmd, cwd=RAIZ, check=check)
 
 
-def guardar(mensaje):
+def guardar(mensaje, rehacer=None):
+    """Commit + push. Si otra petición se ha colado antes (conflicto), vuelve a partir de
+    lo último que hay en el repo y repite el cambio con `rehacer()` (que reescribe los ficheros)."""
     sh('git', 'config', 'user.name', 'github-actions[bot]')
     sh('git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
-    sh('git', 'add', 'data', 'img')
-    if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=RAIZ).returncode == 0:
-        log('Sin cambios que guardar.')
-        return
-    sh('git', 'commit', '-m', mensaje)
-    for i in range(4):
+    for i in range(6):
+        sh('git', 'add', 'data', 'img')
+        if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=RAIZ).returncode == 0:
+            log('Sin cambios que guardar.')
+            return
+        sh('git', 'commit', '-m', mensaje)
         if subprocess.run(['git', 'push'], cwd=RAIZ).returncode == 0:
             return
-        sh('git', 'pull', '--rebase', check=False)
-        time.sleep(3)
+        time.sleep(2 + i * 2)
+        if rehacer:
+            sh('git', 'rebase', '--abort', check=False)
+            sh('git', 'fetch', 'origin')
+            sh('git', 'reset', '--hard', 'origin/main')
+            rehacer()
+        else:
+            sh('git', 'pull', '--rebase', check=False)
     raise RuntimeError('No se pudo subir el cambio.')
 
 
@@ -863,7 +871,13 @@ def main_estrenos(tipo, nombre, eid):
         return 0
     if commit:
         estrenos.escribir(lista)
-        guardar(commit)
+
+        def rehacer():
+            nueva = estrenos.leer()
+            estrenos.atender(tipo, nueva, nombre, eid)
+            estrenos.escribir(nueva)
+
+        guardar(commit, rehacer)
         msg += '\n\nSe verá en el calendario en un par de minutos.'
     responder(msg)
     return 0
