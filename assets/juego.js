@@ -1,0 +1,121 @@
+/* Tecnogames, ficha de un juego con su listado de mods. */
+(function () {
+  var J = window.TG_JUEGOS || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var id = new URLSearchParams(location.search).get('j');
+  var j = J.filter(function (x) { return x.id === id; })[0];
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem('tg:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('tg:' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function tint(hex) {
+    var n = parseInt((hex || '#12142a').slice(1), 16);
+    root.style.setProperty('--r', n >> 16 & 255); root.style.setProperty('--g', n >> 8 & 255); root.style.setProperty('--b', n & 255);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = hex;
+  }
+
+  if (!j) {
+    $('contenido').innerHTML = '<section class="hero miss"><h1 class="title" style="--k:.6">No encuentro ese juego</h1><p class="sub">Vuelve a la portada y elígelo en el carrusel.</p><div class="cta"><a class="btn pri" href="./">Ir a la portada</a></div></section>';
+    return;
+  }
+
+  LS.set('sel', j.id);
+  document.title = j.titulo + ' · Tecnogames';
+  tint(j.color);
+  var art = $('art');
+  if (j.img) { var im = new Image(); im.alt = ''; im.src = j.img; im.style.objectPosition = j.foco || '50% 50%'; im.onload = function () { im.classList.add('on'); }; art.appendChild(im); $('amb').style.backgroundImage = 'url("' + j.img + '")'; }
+  else { var sc = document.createElement('div'); sc.className = 'scn on'; sc.innerHTML = window.TGScene ? window.TGScene(j.escena || 'hub') : ''; art.appendChild(sc); }
+
+  $('h-fecha').textContent = j.fecha || '';
+  $('h-gen').textContent = j.generos || '';
+  var t = $('h-tit'); t.textContent = j.titulo;
+  var L = j.titulo.length; t.style.setProperty('--k', L <= 14 ? .9 : L <= 20 ? .76 : L <= 26 ? .64 : .58);
+  $('h-sub').textContent = j.sub || '';
+
+  /* botones */
+  var favs = LS.get('favs', {});
+  var cta = '';
+  if (j.guia && j.guia !== 'pronto') cta += '<a class="btn pri" href="' + esc(j.guia) + '"><span class="tri" aria-hidden="true"></span>Ver guía</a>';
+  if (j.steam) cta += '<a class="btn gh" href="https://store.steampowered.com/app/' + j.steam + '/" target="_blank" rel="noopener">Ver en Steam <svg class="i" style="width:16px;height:16px"><use href="#i-out"/></svg></a>';
+  cta += '<button class="cb" id="b-fav" type="button" aria-pressed="' + (favs[j.id] ? 'true' : 'false') + '" title="Favorito"><svg class="i"><use href="#i-heart"/></svg><span class="sr">Marcar como favorito</span></button>';
+  $('cta').innerHTML = cta;
+  $('b-fav').addEventListener('click', function () {
+    if (favs[j.id]) delete favs[j.id]; else favs[j.id] = 1;
+    LS.set('favs', favs); this.setAttribute('aria-pressed', favs[j.id] ? 'true' : 'false');
+  });
+
+  /* ficha */
+  $('f-desc').textContent = j.desc || '';
+  $('f-dl').innerHTML = (j.ficha || []).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') +
+    (j.guia && j.guia !== 'pronto' ? '<dt>Guía en Tecnogames</dt><dd><a href="' + esc(j.guia) + '">Abrir la guía completa</a></dd>' : '') +
+    (j.steam ? '<dt>Tienda</dt><dd><a href="https://store.steampowered.com/app/' + j.steam + '/" target="_blank" rel="noopener">Página en Steam</a></dd>' : '');
+
+  /* mods */
+  var FUENTES = { 'nexusmods.com': 'Nexus Mods', 'steamcommunity.com': 'Steam Workshop', 'github.com': 'GitHub', 'moddb.com': 'ModDB', 'thunderstore.io': 'Thunderstore', 'gamebanana.com': 'GameBanana', 'curseforge.com': 'CurseForge' };
+  function fuente(u) {
+    try { var h = new URL(u).hostname.replace(/^www\./, ''); for (var k in FUENTES) if (h === k || h.slice(-k.length - 1) === '.' + k) return FUENTES[k]; return h; } catch (e) { return ''; }
+  }
+  var mods = j.mods || [];
+  $('n-mods').textContent = mods.length;
+  if (!mods.length) $('m-empty').hidden = false;
+  else {
+    $('copy').hidden = false;
+    $('m-list').innerHTML = mods.map(function (m) {
+      var tags = [fuente(m.url)];
+      if (m.version) tags.push('Versión ' + m.version);
+      var h = '<li class="mod"><a class="mn" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.nombre) + ' <svg class="i"><use href="#i-out"/></svg></a>';
+      h += '<div class="tags">' + tags.filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+      if (m.nota) h += '<p>' + esc(m.nota) + '</p>';
+      if (m.requiere && m.requiere.length) h += '<p>Necesita: ' + esc(m.requiere.join(', ')) + '</p>';
+      return h + '</li>';
+    }).join('');
+  }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+  $('copy').addEventListener('click', function () {
+    var txt = j.titulo + ': mods\n' + mods.map(function (m, i) { return (i + 1) + '. ' + m.nombre + (m.version ? ' (' + m.version + ')' : '') + ' — ' + m.url; }).join('\n');
+    var ok = function () { toast('Lista copiada'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+    function fallback() { var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+  });
+
+  /* pestañas: #mods abre el listado */
+  function abrir(cual, push) {
+    var m = cual === 'mods';
+    $('t-ficha').setAttribute('aria-selected', m ? 'false' : 'true');
+    $('t-mods').setAttribute('aria-selected', m ? 'true' : 'false');
+    $('ficha').hidden = m; $('mods').hidden = !m;
+    if (push) history.replaceState(null, '', m ? '#mods' : '#ficha');
+  }
+  $('t-ficha').addEventListener('click', function () { abrir('ficha', true); });
+  $('t-mods').addEventListener('click', function () { abrir('mods', true); });
+  window.addEventListener('hashchange', function () { abrir(location.hash === '#mods' ? 'mods' : 'ficha'); });
+  abrir(location.hash === '#mods' ? 'mods' : 'ficha');
+  if (location.hash === '#mods') setTimeout(function () { var y = $('t-mods').getBoundingClientRect().top + window.pageYOffset - 12; if (y > window.innerHeight * .45) window.scrollTo(0, y); }, 60);
+
+  /* teclado y mando: B o Escape vuelve a la portada, izquierda/derecha cambian de pestaña */
+  document.addEventListener('keydown', function (e) {
+    var a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+    if (e.key === 'Escape') { e.preventDefault(); location.href = './'; }
+    else if (e.key === 'ArrowRight') abrir('mods', true);
+    else if (e.key === 'ArrowLeft') abrir('ficha', true);
+  });
+  var prev = [];
+  function pad() {
+    var gps = navigator.getGamepads ? navigator.getGamepads() : [], gp = null;
+    for (var i = 0; i < gps.length; i++) if (gps[i]) { gp = gps[i]; break; }
+    if (gp) {
+      var b = gp.buttons.map(function (x) { return x.pressed; });
+      var press = function (k) { return b[k] && !prev[k]; };
+      if (press(1)) location.href = './';
+      if (press(15) || press(5)) abrir('mods', true);
+      if (press(14) || press(4)) abrir('ficha', true);
+      if (press(13)) window.scrollBy({ top: 160, behavior: 'smooth' });
+      if (press(12)) window.scrollBy({ top: -160, behavior: 'smooth' });
+      prev = b;
+    }
+    requestAnimationFrame(pad);
+  }
+  window.addEventListener('gamepadconnected', function () { requestAnimationFrame(pad); }, { once: true });
+})();

@@ -1,0 +1,196 @@
+/* Tecnogames, portada: carrusel de juegos con juego destacado. */
+(function () {
+  var J = window.TG_JUEGOS || [];
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem('tg:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('tg:' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var favs = LS.get('favs', {});
+  var params = new URLSearchParams(location.search);
+  var filtro = params.get('f') || 'todos';
+  var q = '';
+  var cur = null, vis = [];
+
+  function norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function hasGuide(j) { return j.guia && j.guia !== 'pronto'; }
+  function nMods(j) { return (j.mods || []).length; }
+  function ficha(j) { return 'juego.html?j=' + encodeURIComponent(j.id); }
+
+  function tint(hex) {
+    var n = parseInt((hex || '#12142a').slice(1), 16);
+    root.style.setProperty('--r', n >> 16 & 255);
+    root.style.setProperty('--g', n >> 8 & 255);
+    root.style.setProperty('--b', n & 255);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = hex;
+  }
+
+  /* ilustración grande: una capa por juego, se funden entre sí */
+  var art = $('art'), amb = $('amb'), layers = {};
+  function showArt(j) {
+    var el = layers[j.id];
+    if (!el) {
+      if (j.img) { el = new Image(); el.alt = ''; el.decoding = 'async'; el.src = j.img; }
+      else { el = document.createElement('div'); el.className = 'scn'; el.innerHTML = window.TGScene ? window.TGScene(j.escena || 'hub') : ''; }
+      el.style.objectPosition = j.foco || '50% 50%';
+      layers[j.id] = el; art.appendChild(el);
+    }
+    var on = art.querySelectorAll('.on');
+    for (var i = 0; i < on.length; i++) if (on[i] !== el) on[i].classList.remove('on');
+    var reveal = function () { if (cur === j) el.classList.add('on'); };
+    if (el.tagName === 'IMG' && !el.complete) el.onload = reveal; else requestAnimationFrame(reveal);
+    amb.style.backgroundImage = j.img ? 'url("' + j.img + '")' : 'none';
+  }
+
+  function select(j, quiet) {
+    if (!j) return;
+    var same = cur === j; cur = j;
+    tint(j.color);
+    showArt(j);
+    $('h-fecha').textContent = j.fecha || '';
+    $('h-gen').textContent = j.generos || '';
+    var t = $('h-tit'); t.textContent = j.titulo;
+    var L = j.titulo.length; t.style.setProperty('--k', L <= 14 ? 1 : L <= 20 ? .84 : L <= 26 ? .72 : .64);
+    $('h-sub').textContent = j.sub || '';
+    $('h-desc').textContent = j.desc || '';
+    var pri = $('b-pri');
+    if (hasGuide(j)) { pri.href = j.guia; $('b-pri-t').textContent = 'Ver guía'; }
+    else { pri.href = ficha(j); $('b-pri-t').textContent = 'Abrir ficha'; }
+    var bm = $('b-mods'), n = nMods(j);
+    bm.href = ficha(j) + '#mods';
+    bm.innerHTML = 'Listado de mods' + (n ? ' <span class="n">' + n + '</span>' : '');
+    var st = $('b-steam');
+    if (j.steam) { st.hidden = false; st.href = 'https://store.steampowered.com/app/' + j.steam + '/'; }
+    else st.hidden = true;
+    var fv = $('b-fav'); fv.setAttribute('aria-pressed', favs[j.id] ? 'true' : 'false');
+    fv.title = favs[j.id] ? 'Quitar de favoritos' : 'Marcar como favorito';
+    document.title = j.titulo + ' · Tecnogames';
+    if (!same && !quiet) { var hx = $('hx'); hx.classList.remove('in'); void hx.offsetWidth; hx.classList.add('in'); }
+    LS.set('sel', j.id);
+    marcar();
+  }
+
+  function marcar() {
+    var ths = $('row').querySelectorAll('.th'), idx = -1;
+    for (var i = 0; i < ths.length; i++) {
+      var on = vis[i] === cur; ths[i].classList.toggle('on', on); ths[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) { idx = i; ths[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
+    }
+    $('prog').style.width = vis.length ? ((idx + 1) / vis.length * 100) + '%' : '0';
+  }
+
+  var VACIO = {
+    guia: 'Todavía no hay más juegos con guía.',
+    mods: 'Todavía no hay ningún juego con mods apuntados.',
+    fav: 'Marca un juego con el corazón para tenerlo aquí.',
+    q: 'Ningún juego coincide con la búsqueda.'
+  };
+
+  function lista() {
+    var nq = norm(q);
+    return J.filter(function (j) {
+      if (filtro === 'guia' && !hasGuide(j)) return false;
+      if (filtro === 'mods' && !nMods(j)) return false;
+      if (filtro === 'fav' && !favs[j.id]) return false;
+      if (nq && norm(j.titulo + ' ' + j.sub).indexOf(nq) < 0) return false;
+      return true;
+    });
+  }
+
+  function pintar() {
+    vis = lista();
+    var row = $('row'); row.innerHTML = '';
+    vis.forEach(function (j) {
+      var b = document.createElement('button');
+      b.className = 'th'; b.type = 'button'; b.title = j.titulo;
+      b.setAttribute('aria-label', j.titulo);
+      if (j.mini) { var im = new Image(); im.src = j.mini; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); }
+      else { var d = document.createElement('div'); d.className = 'scn'; d.innerHTML = window.TGScene ? window.TGScene(j.escena || 'hub') : ''; b.appendChild(d); }
+      if (hasGuide(j)) b.insertAdjacentHTML('beforeend', '<span class="bd">GUÍA</span>');
+      else if (nMods(j)) b.insertAdjacentHTML('beforeend', '<span class="bd m">' + nMods(j) + ' MODS</span>');
+      b.addEventListener('click', function () { if (cur === j) location.href = ficha(j); else select(j); });
+      row.appendChild(b);
+    });
+    var none = document.querySelector('.none');
+    if (!vis.length) {
+      if (!none) { none = document.createElement('p'); none.className = 'none'; row.parentNode.insertBefore(none, row); }
+      none.textContent = q ? VACIO.q : (VACIO[filtro] || '');
+    } else if (none) none.remove();
+    if (vis.length && vis.indexOf(cur) < 0) select(vis[0]); else marcar();
+    var rbs = document.querySelectorAll('.rb[data-f]');
+    for (var i = 0; i < rbs.length; i++) { var on = rbs[i].dataset.f === filtro; rbs[i].classList.toggle('on', on); rbs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+
+  function mover(d) {
+    if (!vis.length) return;
+    var i = vis.indexOf(cur); i = i < 0 ? 0 : (i + d + vis.length) % vis.length;
+    select(vis[i]);
+  }
+
+  /* barra lateral */
+  Array.prototype.forEach.call(document.querySelectorAll('.rb[data-f]'), function (b) {
+    b.addEventListener('click', function () {
+      filtro = b.dataset.f;
+      var u = new URL(location.href); if (filtro === 'todos') u.searchParams.delete('f'); else u.searchParams.set('f', filtro);
+      history.replaceState(null, '', u);
+      pintar();
+    });
+  });
+
+  /* buscador */
+  var qi = $('q');
+  qi.addEventListener('input', function () { q = qi.value.trim(); pintar(); });
+  qi.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); qi.blur(); var th = document.querySelector('.th.on'); if (th) th.focus(); }
+    if (e.key === 'Escape') { qi.value = ''; q = ''; pintar(); qi.blur(); }
+  });
+
+  /* favorito */
+  $('b-fav').addEventListener('click', function () {
+    if (!cur) return;
+    if (favs[cur.id]) delete favs[cur.id]; else favs[cur.id] = 1;
+    LS.set('favs', favs);
+    if (filtro === 'fav') pintar(); else select(cur, true);
+  });
+
+  /* teclado y mando: izquierda/derecha cambian de juego, Enter o A abre, X o Y abre los mods */
+  function escribiendo() { var a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); }
+  document.addEventListener('keydown', function (e) {
+    if (escribiendo() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); mover(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); mover(-1); }
+    else if (e.key === 'Enter') { var a = document.activeElement; if (!a || a === document.body || a.classList.contains('th')) { e.preventDefault(); $('b-pri').click(); } }
+    else if (e.key === 'm' || e.key === 'M') $('b-mods').click();
+    else if (e.key === '/') { e.preventDefault(); qi.focus(); }
+  });
+
+  var prev = [], hold = 0;
+  function pad() {
+    var gps = navigator.getGamepads ? navigator.getGamepads() : [];
+    var gp = null; for (var i = 0; i < gps.length; i++) if (gps[i]) { gp = gps[i]; break; }
+    if (gp) {
+      var b = gp.buttons.map(function (x) { return x.pressed; });
+      var ax = gp.axes[0] || 0, now = performance.now();
+      var press = function (k) { return b[k] && !prev[k]; };
+      if (press(15) || press(5)) mover(1);
+      if (press(14) || press(4)) mover(-1);
+      if (Math.abs(ax) > .6) { if (now > hold) { mover(ax > 0 ? 1 : -1); hold = now + 280; } } else hold = 0;
+      if (press(0)) $('b-pri').click();
+      if (press(2) || press(3)) $('b-mods').click();
+      if (press(9)) qi.focus();
+      prev = b;
+    }
+    requestAnimationFrame(pad);
+  }
+  window.addEventListener('gamepadconnected', function () { requestAnimationFrame(pad); }, { once: true });
+
+  /* arranque: el último juego que se vio */
+  if (['todos', 'guia', 'mods', 'fav'].indexOf(filtro) < 0) filtro = 'todos';
+  var last = LS.get('sel', null);
+  cur = null;
+  vis = lista();
+  var first = vis.filter(function (j) { return j.id === last; })[0] || vis[0] || J[0];
+  if (first) select(first, true);
+  pintar();
+})();
