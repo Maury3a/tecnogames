@@ -70,7 +70,10 @@ window.TG_JUEGOS = [
     "foco": "42% 18%",
     "color": "#2a0d15",
     "steam": 3259780,
-    "mods": []
+    "mods": [
+      {"nombre": "Shared Progress - Shared Levels and Vision Synchro", "url": "https://www.nexusmods.com/finalfantasyresonance/mods/385", "version": "1.0.2", "autor": "sbstnmrwld aka tpnx", "resumen": "Characters who have joined share the level of the furthest one, and every vision's synchro mastery catches up with the best one. Values only go up and stay in your…", "img": "https://staticdelivery.nexusmods.com/mods/10112/images/thumbnails/385/385-1796506497-1372652270.png", "pedido": "Shared Progress - Shared Levels and Vision Synchro", "fecha": "2026-12-06"}
+    ],
+    "nexus": "finalfantasyresonance"
   },
   {
     "id": "dragon-quest-xi",
