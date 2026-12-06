@@ -17,6 +17,7 @@ Los datos se guardan en data/estrenos.js y las portadas en img/estrenos/.
 import datetime as dt
 import io
 import json
+import html
 import os
 import re
 import time
@@ -165,8 +166,32 @@ def fecha_de_cabecera(txt, ref=None, futura=True):
 
 # ---------------------------------------------------------------- texto y traducción
 
+_GOOGLE_MAL = [False]
+
+
+def _traducir_mymemory(texto):
+    """Respaldo: MyMemory (gratuito, frases de hasta ~450 caracteres). Devuelve None si no pudo."""
+    out = []
+    try:
+        for frase in re.split(r'(?<=[.!?])\s+', texto[:1200]):
+            if not frase.strip():
+                continue
+            u = 'https://api.mymemory.translated.net/get?' + urllib.parse.urlencode({'q': frase[:450], 'langpair': 'en|es'})
+            r = json.loads(P.http(u, tries=2).decode('utf-8'))
+            t = (r.get('responseData') or {}).get('translatedText') or ''
+            if not t or 'MYMEMORY' in t.upper() or 'QUERY LENGTH' in t.upper():
+                return None
+            out.append(html.unescape(t))
+            time.sleep(0.4)
+    except Exception as e:  # noqa: BLE001
+        log('  MyMemory tampoco:', e)
+        return None
+    return ' '.join(out) or None
+
+
 def traducir(texto, origen='auto'):
-    """Traduce al español con el traductor público de Google. Si falla, devuelve el texto como estaba."""
+    """Traduce al español: primero con el traductor público de Google y, si corta (429) o falla, con MyMemory.
+    Si ninguno responde devuelve el texto como estaba."""
     texto = (texto or '').strip()
     if not texto:
         return ''
@@ -178,17 +203,20 @@ def traducir(texto, origen='auto'):
         actual = (actual + ' ' + frase).strip()
     if actual:
         partes.append(actual)
-    out = []
-    for p in partes[:5]:
+    if not _GOOGLE_MAL[0]:
+        out = []
         try:
-            u = 'https://translate.googleapis.com/translate_a/single?' + urllib.parse.urlencode(
-                {'client': 'gtx', 'sl': origen, 'tl': 'es', 'dt': 't', 'q': p})
-            r = json.loads(P.http(u, tries=2).decode('utf-8'))
-            out.append(''.join(x[0] for x in r[0] if x and x[0]))
+            for p in partes[:5]:
+                u = 'https://translate.googleapis.com/translate_a/single?' + urllib.parse.urlencode(
+                    {'client': 'gtx', 'sl': origen, 'tl': 'es', 'dt': 't', 'q': p})
+                r = json.loads(P.http(u, tries=1).decode('utf-8'))
+                out.append(''.join(x[0] for x in r[0] if x and x[0]))
+            return ' '.join(out)
         except Exception as e:  # noqa: BLE001
-            log('  no pude traducir:', e)
-            return texto
-    return ' '.join(out)
+            log('  Google no traduce (se usa el respaldo):', str(e)[:120])
+            _GOOGLE_MAL[0] = True
+    es = _traducir_mymemory(texto)
+    return es if es else texto
 
 
 def recortar(s, n):
@@ -575,7 +603,9 @@ def montar_juego(lista, nombre, d):
     eid = id_libre(lista, P.slug(d['titulo']))
     sinopsis = d['sinopsis']
     if sinopsis and d.get('sinopsis_en_ingles'):
-        sinopsis = traducir(recortar(sinopsis, 900))
+        en = recortar(sinopsis, 900)
+        sinopsis = traducir(en)
+        d['sin_traducir'] = sinopsis.strip() == en.strip()
     sinopsis = recortar(sinopsis, 700)
     ficha = [_fila('Lanzamiento', texto_fecha(d['fecha'], d['precision'])),
              _fila('Plataformas', ', '.join(d['plataformas'])),
@@ -610,8 +640,33 @@ def duplicado(lista, tipo, titulo, ref=None):
     return None
 
 
+_EN = set('the and of to is in a for with on as by that it its from his her their who an are be this at or has have will'.split())
+_ES = set('el la los las de del que y en un una con por para su sus es se al lo como más pero'.split())
+
+
+def parece_ingles(texto):
+    pal = re.findall(r"[a-zA-Z\u00c0-\u00ff']+", (texto or '').lower())
+    if len(pal) < 8:
+        return False
+    return sum(p in _EN for p in pal) > 1.5 * sum(p in _ES for p in pal) + 1
+
+
+def retraducir(e):
+    """Si la sinopsis de un estreno se quedó en inglés (el traductor no respondió), lo intenta de nuevo."""
+    if not parece_ingles(e.get('sinopsis')):
+        return False
+    es = traducir(recortar(e['sinopsis'], 900))
+    if es.strip() == e['sinopsis'].strip() or parece_ingles(es):
+        return False
+    e['sinopsis'] = recortar(es, 700)
+    return True
+
+
 def pedir_juego(lista, nombre):
-    if duplicado(lista, 'juego', nombre):
+    dup0 = duplicado(lista, 'juego', nombre)
+    if dup0:
+        if retraducir(dup0):
+            return 'Traducir sinopsis: %s' % dup0['titulo'], 'Sinopsis de **%s** traducida al español.' % dup0['titulo']
         return None, '«%s» ya estaba en el calendario.' % nombre
     d = rl_estreno(nombre)
     if not d:
@@ -632,7 +687,8 @@ def pedir_juego(lista, nombre):
     e = montar_juego(lista, nombre, d)
     lista.insert(0, e)
     log('  estreno:', json.dumps(e, ensure_ascii=False)[:900])
-    msg = 'Añadido al calendario: **%s** (%s). Datos de %s, en español.' % (e['titulo'], e['fechaTxt'], d['fuente'])
+    msg = 'Añadido al calendario: **%s** (%s). Datos de %s%s.' % (
+        e['titulo'], e['fechaTxt'], d['fuente'], ', sinopsis en inglés (el traductor no respondió)' if d.get('sin_traducir') else ', en español')
     if d['fuente'] in ('Steam', 'PlayStation Store') and not igdb_claves()[0]:
         msg += '\n\nNota: no estaba en Releases.com ni hay claves de IGDB configuradas en el repositorio, así que he usado %s.' % d['fuente']
     return 'Añadir estreno: %s' % e['titulo'], msg
