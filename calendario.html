@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fff6cf">
 <title>Calendario de estrenos · Tecnogames</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/calendario.css?v=20261219">
+<link rel="stylesheet" href="assets/calendario.css?v=20261220">
 </head>
 <body class="cal">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -73,7 +73,7 @@
     <section class="tl" aria-labelledby="t-lis">
       <div class="hd">
         <h2 id="t-lis">Lista de estrenos</h2>
-        <button type="button" class="ord" id="b-ord" title="Cambiar el orden de la lista"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg><span id="ord-t">Recientes</span></button>
+        <button type="button" class="ord" id="b-ord" title="Cambiar el orden de la lista"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg><span id="ord-t">Próximos</span></button>
       </div>
       <div class="box lista" id="lista"></div>
     </section>
@@ -109,9 +109,20 @@
       <label><input type="radio" name="t" value="estreno-juego" checked><span><svg class="i" aria-hidden="true"><use href="#i-pad"/></svg>Videojuego</span></label>
       <label><input type="radio" name="t" value="estreno-pelicula"><span><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>Película</span></label>
     </div>
-    <label class="fld"><span class="sr">Nombre</span><input id="dn" name="n" type="text" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="send" placeholder="Escribe aquí el nombre (varios: sepáralos con ;)"></label>
+    <label class="fld"><span class="sr">Nombre</span><input id="dn" name="n" type="text" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="send" placeholder="Escribe el nombre o pega un enlace"></label>
     <p class="hint" id="dlg-h"></p>
-    <details class="how"><summary>¿Cómo hacerlo?</summary><p>Una vez escrito el nombre, se abrirá GitHub con la petición ya escrita. Inicia sesión con el usuario maury3a o con el correo mauri3a@gmail.com y pulsa el botón verde para enviarla.</p></details>
+    <div class="conn" id="conn" hidden>
+      <h3>Conéctalo una sola vez</h3>
+      <p>Para añadir sin abrir GitHub, esta web necesita una clave solo para crear peticiones. Se guarda solo en este aparato.</p>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Tecnogames%20calendario&amp;description=Crear%20peticiones%20del%20calendario%20de%20Tecnogames&amp;target_name=Maury3a&amp;expires_in=365&amp;issues=write" target="_blank" rel="noopener">Abre GitHub</a> (con el usuario Maury3a). Ya sale casi todo rellenado.</li>
+        <li>En «Repository access» elige <b>Only select repositories</b> → <b>tecnogames</b>. Comprueba que «Issues» está en <b>Read and write</b> y pulsa <b>Generate token</b>.</li>
+        <li>Copia la clave (empieza por <code>github_pat_</code>) y pégala aquí:</li>
+      </ol>
+      <label class="fld"><span class="sr">Clave</span><input id="tk" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <p class="err" id="tk-e" role="alert"></p>
+      <button type="button" class="b gh sm" id="d-gh">Prefiero abrir GitHub como antes</button>
+    </div>
     <div class="dbtn"><button type="button" class="b gh" id="d-no">Cancelar</button><button type="submit" class="b pri" id="d-ok">Añadir</button></div>
   </form>
 </dialog>
@@ -125,6 +136,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>document.write('<script src="data/estrenos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/eventos.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
-<script src="assets/calendario.js?v=20261219"></script>
+<script src="assets/calendario.js?v=20261220"></script>
 </body>
 </html>
