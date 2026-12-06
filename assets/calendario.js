@@ -202,6 +202,44 @@
     return '<span class="cd">Faltan ' + d + ' días</span>';
   }
 
+  /* ---------- reseñas de Steam (sin spoilers) y nota de Metacritic: data/resenas.js, lo mantiene resenas.yml ---------- */
+  var RES = window.TG_RESENAS || {};
+  function notaClase(n) { return n >= 75 ? 'alta' : n >= 50 ? 'media' : 'baja'; }
+  function resumenClase(r) {
+    if (r.p == null) return /negativ/i.test(r.d) ? 'mal' : /positiv/i.test(r.d) ? 'ok' : 'mix';
+    return r.p >= 70 ? 'ok' : r.p >= 40 ? 'mix' : 'mal';
+  }
+  function num(n) { try { return Number(n).toLocaleString('es-ES'); } catch (x) { return String(n); } }
+  function rcard(r, i) {
+    var pri = i === 0;
+    var meta = [r.h ? r.h + ' jugadas' : '', r.f || '', r.en ? 'traducida' : ''].filter(Boolean).join(' · ');
+    var h = '<article class="rc' + (pri ? ' pri' : '') + (r.ok ? '' : ' neg') + '">';
+    if (pri) h += '<span class="rp">' + ico('up', r.ok ? '' : 'flip') + (r.ok ? 'Recomendado' : 'No recomendado') + '</span>';
+    h += '<p class="rq">' + esc(r.t) + '</p><footer class="rf"><img class="av" src="' + esc(r.a) + '" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' +
+      '<div class="rn"><b>' + esc(r.u) + '</b><small>' + (pri ? '' : '<span class="th ' + (r.ok ? 'si' : 'no') + '" title="' + (r.ok ? 'Recomendado' : 'No recomendado') + '">' + ico('up', r.ok ? '' : 'flip') + '</span>') + esc(meta) + '</small></div></footer></article>';
+    return h;
+  }
+  function resenasHTML(e) {
+    if (e.tipo !== 'juego') return '';
+    var d = RES[e.id] || null, h = '<aside class="rv" aria-label="Reseñas de Steam y nota de Metacritic">';
+    var s = d && d.s, m = d && d.m;
+    h += '<div class="rvh"><div class="rvt">' + (s ? '<span class="rvs ' + resumenClase(s) + '" title="' + esc(s.t ? num(s.t) + ' reseñas en Steam' : 'Reseñas en Steam') + '"><i></i><span><b>' + esc(s.d) + '</b><small>Steam' + (s.p != null ? ' · ' + s.p + ' %' : '') + '</small></span></span>' : '<span class="rvs"><span><b>Reseñas de Steam</b><small>Las más recientes, sin spoilers</small></span></span>') + '</div>';
+    if (m) h += '<a class="mc ' + notaClase(m.n) + '"' + (m.u ? ' href="' + esc(m.u) + '" target="_blank" rel="noopener"' : '') + ' title="Nota en Metacritic"><b>' + m.n + '</b><small>Metacritic</small></a>';
+    h += '</div>';
+    if (d && d.r && d.r.length) {
+      h += '<div class="rvl" tabindex="0" aria-label="Reseñas recientes">' + d.r.map(rcard).join('') + '</div>';
+      h += '<p class="rvf">' + (s ? 'Reseñas más recientes de Steam, sin spoilers. ' : '') + (d.appid ? '<a href="https://steamcommunity.com/app/' + esc(d.appid) + '/reviews/?browsefilter=mostrecent" target="_blank" rel="noopener">Ver más en Steam</a>' : '') + '</p>';
+    } else {
+      var t, x;
+      if (d && d.sinSteam) { t = 'Este juego no está en Steam'; x = 'Las reseñas de Steam solo existen para juegos de PC que se venden allí.'; }
+      else if (d && d.pendiente) { t = 'Todavía no ha salido'; x = 'Cuando se lance, aquí aparecerán las reseñas más recientes de Steam y su nota de Metacritic.'; }
+      else if (d && d.appid) { t = 'Aún no hay reseñas que mostrar'; x = 'Solo se enseñan reseñas con contenido y sin spoilers. Se vuelve a mirar solo cada pocas horas.'; }
+      else { t = 'Buscando reseñas…'; x = 'Se actualizan solas cada pocas horas. Si acabas de añadir el juego, tardan un poco en aparecer.'; }
+      h += '<div class="rvn"><b>' + t + '</b><span>' + x + '</span></div>';
+    }
+    return h + '</aside>';
+  }
+
   function pintarDetalle() {
     var cont = $('#det'), e = sel && buscar(sel);
     if (e && !visibles().some(function (x) { return x.id === e.id; })) e = null;
@@ -217,9 +255,10 @@
     var ac = e.tipo === 'juego' ? '#ffcc00' : '#ff8a3d';
     var pic = e.img || e.mini;
     var h = '<article class="det" style="--ac:' + ac + '">';
-    h += '<div class="stage">' + (pic ? '<div class="bl" style="background-image:url(\'' + esc(pic) + '\')"></div><img class="cv" src="' + esc(pic) + '" alt="Portada de ' + esc(e.titulo) + '">' :
+    var rv = resenasHTML(e);
+    h += '<div class="stage' + (rv ? ' con' : '') + '">' + (pic ? '<div class="bl" style="background-image:url(\'' + esc(pic) + '\')"></div><img class="cv" src="' + esc(pic) + '" alt="Portada de ' + esc(e.titulo) + '">' :
       '<div class="ph">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + '</div>') +
-      '<span class="tg">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + (e.tipo === 'juego' ? 'Videojuego' : 'Película') + '</span>' + cuentaAtras(e) + '</div>';
+      '<span class="tg">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + (e.tipo === 'juego' ? 'Videojuego' : 'Película') + '</span>' + cuentaAtras(e) + rv + '</div>';
     h += '<div class="dbody">';
     var mismos = e.fecha && e.precision === 'dia' ? (porDia()[e.fecha] || []) : [];
     if (mismos.length > 1) {

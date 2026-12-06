@@ -1,7 +1,7 @@
 /* Tecnogames, calendario de estrenos.
    Tarjeta clara con el amarillo corporativo (#ffcc00): cabecera, meses, días con portada en círculo,
    detalles a la izquierda y lista de estrenos (tarjetas oscuras) a la derecha. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap");
 :root{--y:#ffcc00;--y2:#ffe066;--y3:#fff3b8;--ink:#12142a;--mut:#6c7090;--line:rgba(18,20,42,.08);--box:#faf6e6;--dk:#181a36;--ok:#27c46b;--peli:#ff8a3d;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -294,3 +294,58 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .b.sm{padding:7px 12px;font-size:13px}
 .din.con>.tipo2,.din.con>.fld,.din.con>.hint{display:none}
 .conn .fld{display:block}
+
+/* ---------- reseñas de Steam + Metacritic en la ficha del juego ---------- */
+.det{container-type:inline-size;container-name:det}
+.stage.con{flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;height:auto;padding:58px 0 14px}
+.stage.con .cv,.stage.con .ph{height:clamp(190px,50cqw,250px)}
+.rv{position:relative;display:flex;flex-direction:column;gap:10px;width:100%;min-width:0}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px}
+.rvt{min-width:0}
+.rvs{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;line-height:1.15}
+.rvs i{flex:none;width:10px;height:10px;border-radius:50%;background:#aab0cf;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.rvs.ok i{background:#3ddc84}.rvs.mix i{background:#ffcc00}.rvs.mal i{background:#ff5a64}
+.rvs b{display:block;font-size:13.5px;font-weight:800}
+.rvs small{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.72)}
+.mc{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.mc b{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;font-size:19px;font-weight:800;color:#fff;background:#66cc33;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.mc.media b{background:#ffbd3f;color:#2a2200;text-shadow:none}
+.mc.baja b{background:#ff4b4b}
+.mc small{font-size:11px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.85)}
+a.mc:hover{background:rgba(255,255,255,.24)}
+.rvl{display:flex;flex-direction:row;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 14px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent;outline-offset:-3px}
+.rc{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:min(78%,290px);padding:14px 15px 13px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rc .rq{margin:0;font-size:13px;line-height:1.5;color:#2b2e4c;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rf{display:flex;align-items:center;gap:10px}
+.rf .av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:#e8e3cf}
+.rn{min-width:0}
+.rn b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%}
+.th.si{background:#dff7e8;color:#15a455}.th.no{background:#fde4e6;color:#d6283b}
+.th .i{width:11px;height:11px;stroke-width:2.4}
+.i.flip{transform:rotate(180deg)}
+.rc.pri{background:var(--y);box-shadow:0 12px 26px rgba(255,204,0,.35)}
+.rc.pri .rq{font-family:Fraunces,Georgia,'Times New Roman',serif;font-size:16px;line-height:1.35;font-weight:800;color:#12142a;-webkit-line-clamp:6;letter-spacing:-.005em}
+.rc.pri .rn small{color:rgba(18,20,42,.7)}
+.rc.pri.neg{background:#fff;box-shadow:0 12px 26px rgba(0,0,0,.28),inset 0 0 0 3px #ff5a64}
+.rp{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;background:#12142a;color:var(--y);font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.rp .i{width:13px;height:13px;stroke-width:2.4}
+.rc.pri.neg .rp{color:#ff8f96}
+.rvf{margin:0;padding:0 16px;font-size:11px;font-weight:600;color:rgba(255,255,255,.68)}
+.rvf a{color:var(--y2);font-weight:700}
+.rvn{margin:0 14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;gap:3px}
+.rvn b{font-size:15px;font-weight:800}
+.rvn span{color:rgba(255,255,255,.78)}
+
+/* con sitio de sobra (ficha ancha), las reseñas van a la derecha de la portada */
+@container det (min-width:560px){
+  .stage.con{flex-direction:row;align-items:stretch;justify-content:flex-start;gap:clamp(16px,3.4cqw,28px);height:clamp(330px,58cqw,420px);padding:58px clamp(14px,3cqw,24px) 18px clamp(18px,3.4cqw,30px)}
+  .stage.con .cv,.stage.con .ph{height:100%;align-self:center}
+  .rv{flex:1 1 0;width:auto;height:100%}
+  .rvh{padding:0}
+  .rvl{flex:1 1 0;min-height:0;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:2px 6px 2px 0;scroll-snap-type:y proximity}
+  .rc{width:auto;scroll-snap-align:start}
+  .rvf{padding:0}
+  .rvn{margin:0;flex:1 1 0;justify-content:center}
+}
