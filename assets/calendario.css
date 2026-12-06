@@ -189,6 +189,8 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .tvb iframe,.tvb video{width:100%;height:100%;border:0;display:block}
 .tvf{margin:0;padding:10px 20px 14px;font-size:13px;color:#aab0d0}
 .tvf a{color:#ffdc5c;font-weight:600}
+.tvf .tvb{display:inline-block;margin-left:8px;padding:7px 14px;border-radius:999px;background:var(--y);color:#12142a;font-weight:800;text-decoration:none}
+.tvf .tvb:hover{filter:brightness(1.06)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:600;font-size:14px;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:opacity .25s,transform .25s;z-index:50;max-width:calc(100vw - 24px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 

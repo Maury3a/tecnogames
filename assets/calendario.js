@@ -312,7 +312,7 @@
       f.innerHTML = 'Tráiler de la ficha de Steam.';
     } else if (t.tipo === 'dailymotion') {
       b.innerHTML = '<iframe src="https://www.dailymotion.com/embed/video/' + encodeURIComponent(t.id) + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
-      f.innerHTML = 'Vídeo de Filmaffinity. Si no carga, <a href="https://www.dailymotion.com/video/' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">ábrelo en Dailymotion</a>.';
+      f.innerHTML = 'Vídeo de Filmaffinity. ¿Se ve en negro o no carga? <a class="tvb" href="https://www.dailymotion.com/video/' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">▶ Abrir en Dailymotion</a>';
     } else {
       b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
       f.innerHTML = 'Si no carga, <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">ábrelo en YouTube</a>.';
