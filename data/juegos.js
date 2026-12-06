@@ -6,6 +6,29 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
+    "id": "dragon-quest-vii-reimagined",
+    "titulo": "DRAGON QUEST VII Reimagined",
+    "sub": "Square Enix y HEXADRIVE Inc. · Square Enix (2026)",
+    "fecha": "5 feb 2026",
+    "generos": "Aventura, Rol",
+    "desc": "¡Desentraña los misterios del pasado en DRAGON QUEST VII Reimagined! Reúne a tus compañeros y salid a explorar más allá de las costas de vuestro pequeño reino para descubrir por qué es la única isla que queda en este mundo.",
+    "ficha": [
+      ["Lanzamiento", "5 de febrero de 2026"],
+      ["Desarrolla", "Square Enix y HEXADRIVE Inc."],
+      ["Edita", "Square Enix"],
+      ["Género", "Aventura y Rol"],
+      ["Plataformas", "PC (Steam); puede que también esté en consolas"],
+      ["Ficha", "Creada automáticamente con los datos de Steam"]
+    ],
+    "img": "img/juegos/dragon-quest-vii-reimagined.jpg",
+    "foco": "79% 35%",
+    "color": "#102029",
+    "mini": "img/juegos/dragon-quest-vii-reimagined-mini.jpg",
+    "steam": 2499860,
+    "pedido": "dragon quest VII",
+    "mods": []
+  },
+  {
     "id": "the-witcher-3",
     "titulo": "The Witcher 3: Wild Hunt",
     "sub": "CD Projekt Red (2015) · Remastered en 2026",
