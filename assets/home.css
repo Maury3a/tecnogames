@@ -118,6 +118,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .mhead>div{flex:1 1 260px}
 .copy{height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .copy:hover{background:rgba(255,255,255,.12)}
+.copy[hidden],.empty[hidden]{display:none}
 .mods{list-style:none;margin:6px 0 0;padding:0;counter-reset:m}
 .mod{display:grid;grid-template-columns:34px 1fr;gap:2px 14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);counter-increment:m}
 .mod::before{content:counter(m);grid-row:span 3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:800;font-size:13px}
