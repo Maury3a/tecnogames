@@ -351,3 +351,20 @@ a.mc:hover{background:rgba(255,255,255,.24)}
   .rvf{padding:0}
   .rvn{margin:0;flex:1 1 0;justify-content:center}
 }
+
+/* ---------- iPhone y móviles ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select{font-size:16px!important}
+  .mt{padding:13px 3px 14px}
+  .mt.on::before{bottom:6px}
+  .dy{flex-basis:38px;min-height:66px}
+}
+@media (max-width:640px){
+  body.cal{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .toast{bottom:calc(22px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);text-align:center}
+}
+@media (hover:none) and (pointer:coarse){
+  .seg button{min-height:42px}
+}

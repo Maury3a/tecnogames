@@ -183,6 +183,7 @@ dialog.nt .nt-tx:focus-visible,dialog.nt .nt-title:focus-visible{outline:none}
 /* columna derecha */
 .nt-panel{grid-area:panel;display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-height:0;scrollbar-width:none;padding-bottom:2px}
 .nt-panel::-webkit-scrollbar{display:none}
+.nt-dx{display:none}
 .nt-card{padding:20px 18px 18px;border-radius:28px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.03),0 14px 36px rgba(24,24,50,.06);flex:none}
 .nt-card h2{margin:0 0 14px 4px;display:flex;align-items:center;gap:9px;font:800 18px/1.2 Inter,sans-serif;letter-spacing:-.01em}
 .nt-cn{margin-left:auto;font-size:12.5px;font-weight:700;color:#7a7a85;background:var(--soft);border-radius:999px;padding:1px 9px}
@@ -328,3 +329,31 @@ dialog.nt.drop::after{content:'Suelta las fotos para añadirlas a la nota';posit
   .nt-search{height:40px}
 }
 @media (prefers-reduced-motion:reduce){dialog.nt[open]{animation:none}.nt-side,.nt-panel{transition:none}}
+
+/* ---------- iPhone y móviles: zonas seguras, teclado y toques cómodos ---------- */
+@media (max-width:900px),(max-height:560px) and (min-width:560px){
+  dialog.nt{margin:0;inset:var(--nt-t,0px) 0 auto 0;width:100%;max-width:none;height:var(--nt-h,100dvh);max-height:none;overscroll-behavior:contain}
+  .nt-shell{padding:calc(8px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
+  .nt-side{top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));left:calc(8px + env(safe-area-inset-left,0px))}
+  .nt-panel{top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));right:calc(8px + env(safe-area-inset-right,0px))}
+  .nt-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:70px;scroll-padding-bottom:120px}
+  .nt-tools{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-wrap:nowrap;mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .nt-tools::-webkit-scrollbar{display:none}
+  .nt-bl[data-t="code"] .nt-tx{font-size:16px}
+}
+@media (pointer:coarse){
+  .nt-ib.sm{width:42px;height:42px}
+  .nt-ib.xs{position:relative}
+  .nt-ib.xs::after{content:"";position:absolute;inset:-9px}
+  .nt-cf{min-height:40px}
+  .nt-g{width:36px;height:36px}
+  .nt-gut{gap:2px}
+  .nt-tb{min-width:44px;height:44px}
+  .nt-sw{min-height:34px}
+  .nt-lf input,.nt-pop input,.nt-search input{font-size:16px}
+}
+
+@media (max-width:900px),(max-height:560px) and (min-width:560px){
+  .nt-dx{display:block;position:sticky;bottom:0;flex:none;margin-top:auto;width:100%;min-height:48px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .nt-panel>.nt-dx{margin-top:4px}
+}

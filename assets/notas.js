@@ -570,6 +570,10 @@
         '<div class="nt-pop" id="nt-pop" hidden></div>' +
         '<div class="nt-lb" id="nt-lb" hidden><button class="nt-ib dark" type="button" id="nt-lbx" aria-label="Cerrar la foto">' + ic('x') + '</button><button class="nt-lbn p" type="button" id="nt-lbp" aria-label="Foto anterior">' + ic('right') + '</button><img alt="" id="nt-lbi"><button class="nt-lbn" type="button" id="nt-lbs" aria-label="Foto siguiente">' + ic('right') + '</button></div>' +
         '<input type="file" id="nt-file" accept="image/*" multiple hidden><input type="file" id="nt-imp" accept="application/json,.json" hidden>';
+      ['nt-side', 'nt-panel'].forEach(function (id) {
+        var cont = dlg.querySelector('#' + id); if (!cont) return;
+        var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'nt-dx'; cb.textContent = 'Cerrar'; cont.appendChild(cb);
+      });
       document.body.appendChild(dlg);
       var logo = $('nt-logo'); var src = j.mini || j.img; if (src) { logo.style.backgroundImage = 'url("' + src + '")'; } else logo.textContent = j.titulo.charAt(0);
       enlazar();
@@ -1211,7 +1215,7 @@
         if ((b = t.closest('#nt-pop [data-ba]'))) { var id = popCtx.id, a = b.dataset.ba; cerrarPop(); if (a === 'subir') moverBloque(id, -1); else if (a === 'bajar') moverBloque(id, 1); else if (a === 'dup') duplicar(id); else if (a === 'der') sangrar(id, 1); else if (a === 'izq') sangrar(id, -1); else if (a === 'del') quitar(id); return; }
         if ((b = t.closest('#nt-pop [data-conv]'))) { var id2 = popCtx.id; cerrarPop(); cambiarTipo(id2, b.dataset.conv); return; }
         if (t.closest('#nt-x')) { cerrar(); return; }
-        if (t.closest('#nt-scrim')) { cerrarCajones(); return; }
+        if (t.closest('#nt-scrim') || t.closest('.nt-dx')) { cerrarCajones(); return; }
         if (t.closest('#nt-menu')) { dlg.classList.toggle('side-open'); dlg.classList.remove('panel-open'); return; }
         if (t.closest('#nt-pb')) { dlg.classList.toggle('panel-open'); dlg.classList.remove('side-open'); return; }
         if (t.closest('#nt-sb')) { $('nt-q').focus(); return; }
@@ -1353,6 +1357,21 @@
         else if (!$('nt-lb').hidden) { e.preventDefault(); $('nt-lb').hidden = true; }
         else if (dlg.classList.contains('side-open') || dlg.classList.contains('panel-open')) { e.preventDefault(); cerrarCajones(); }
       });
+      /* iPhone: cuando sale el teclado, la ventana se ajusta a la parte visible para que el editor no quede tapado */
+      var vv = window.visualViewport;
+      function ajustarVV() {
+        if (!vv || !dlg.open) return;
+        var corto = window.innerWidth <= 900 || (window.innerHeight <= 560 && window.innerWidth >= 560);
+        if (!corto) { dlg.style.removeProperty('--nt-h'); dlg.style.removeProperty('--nt-t'); return; }
+        dlg.style.setProperty('--nt-h', Math.round(vv.height) + 'px');
+        dlg.style.setProperty('--nt-t', Math.round(vv.offsetTop) + 'px');
+        var a = document.activeElement;
+        if (a && a.closest && a.closest('.nt-tx,.nt-title') && vv.height < window.innerHeight - 120) {
+          try { a.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        }
+      }
+      if (vv) { vv.addEventListener('resize', ajustarVV); vv.addEventListener('scroll', ajustarVV); }
+      dlg.addEventListener('close', function () { dlg.style.removeProperty('--nt-h'); dlg.style.removeProperty('--nt-t'); });
       dlg.addEventListener('close', function () { abierta = false; document.documentElement.classList.remove('nt-lock'); guardarAhora(); var n = nota(); if (n && n.g) versionAhora(n); Sync.empujar(); });
       document.addEventListener('visibilitychange', function () { if (abierta && document.visibilityState === 'hidden') { guardarAhora(); } });
       window.addEventListener('pagehide', function () { if (abierta) { guardarAhora(); } });

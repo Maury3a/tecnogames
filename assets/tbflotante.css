@@ -75,3 +75,11 @@
 .tbw .tbk .tbe{color:#ff9a9a}
 .tbw .tbp>span:first-child{flex:1;min-width:0}
 .tbw .tbq{display:flex;gap:14px;flex:none}
+
+/* ---------- iPhone ---------- */
+@media (max-width:640px),(max-height:560px){
+  .tbv{top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px))}
+}
+@media (hover:none) and (pointer:coarse){
+  .tbf textarea,.tbk input{font-size:16px!important}
+}

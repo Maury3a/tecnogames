@@ -83,7 +83,7 @@
       return '<article class="rc' + (pri ? ' pri' : '') + (r.ok ? '' : ' neg') + '">' +
         (pri ? '<span class="rp">' + ico('up', r.ok ? '' : 'flip') + (r.ok ? 'Recomendado' : 'No recomendado') + '</span>' : '') +
         '<p class="rq">' + esc(r.t) + '</p><footer class="rf"><img class="av" src="' + esc(r.a) + '" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' +
-        '<div class="rn"><b>' + esc(r.u) + '</b><small>' + (pri ? '' : '<span class="th ' + (r.ok ? 'si' : 'no') + '" title="' + (r.ok ? 'Recomendado' : 'No recomendado') + '">' + ico('up', r.ok ? '' : 'flip') + '</span>') + esc(meta) + '</small></div></footer></article>';
+        '<div class="rn"><b>' + esc(r.u) + '</b><small>' + (pri ? '' : '<span class="rth ' + (r.ok ? 'si' : 'no') + '" title="' + (r.ok ? 'Recomendado' : 'No recomendado') + '">' + ico('up', r.ok ? '' : 'flip') + '</span>') + esc(meta) + '</small></div></footer></article>';
     }
     var s = d && d.s, m = d && d.m, h = '';
     h += '<div class="rvh"><div class="rvt">' + (s ? '<span class="rvs ' + clase(s) + '" title="' + esc(s.t ? num(s.t) + ' reseñas en Steam' : 'Reseñas en Steam') + '"><i></i><span><b>' + esc(s.d) + '</b><small>Steam' + (s.p != null ? ' · ' + s.p + ' %' : '') + '</small></span></span>' :
