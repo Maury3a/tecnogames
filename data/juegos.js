@@ -6,28 +6,6 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
-    "id": "grand-theft-auto-vice-city-the-definitive-edition",
-    "titulo": "Grand Theft Auto: Vice City – The Definitive Edition",
-    "sub": "Rockstar Games (2023)",
-    "fecha": "19 ene 2023",
-    "generos": "Acción, Aventura",
-    "desc": "Grand Theft Auto: Vice City: Te damos la bienvenida a los 80. Sigue la historia de traición y venganza de Tommy Vercetti en Vice City, una ciudad tropical rebosante de neones y excesos que está esperando a que te apoderes de ella... a tu manera.",
-    "ficha": [
-      ["Lanzamiento", "19 de enero de 2023"],
-      ["Desarrolla y edita", "Rockstar Games"],
-      ["Género", "Acción y Aventura"],
-      ["Plataformas", "PC (Steam); puede que también esté en consolas"],
-      ["Ficha", "Creada automáticamente con los datos de Steam"]
-    ],
-    "img": "img/juegos/grand-theft-auto-vice-city-the-definitive-edition.jpg",
-    "foco": "50% 35%",
-    "color": "#102529",
-    "mini": "img/juegos/grand-theft-auto-vice-city-the-definitive-edition-mini.jpg",
-    "steam": 1546990,
-    "pedido": "grand theft Auto VI",
-    "mods": []
-  },
-  {
     "id": "dragon-quest-vii-reimagined",
     "titulo": "DRAGON QUEST VII Reimagined",
     "sub": "Square Enix y HEXADRIVE Inc. · Square Enix (2026)",
