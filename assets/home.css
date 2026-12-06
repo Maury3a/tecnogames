@@ -477,3 +477,6 @@ body.ord .th.g.over{outline:3px solid var(--y);outline-offset:-3px}
   .tbp{margin-top:5px}
   .gha .btn.sm{height:36px;padding:0 12px}
 }
+
+.tbp>span:first-child{flex:1;min-width:0}
+.tbq{display:flex;gap:14px;flex:none}

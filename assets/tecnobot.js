@@ -6,6 +6,18 @@
   var KEY = 'tg:gkey', SIN_BUSQUEDA = 'tg:gsin';
   var MODELOS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
   var historial = {};
+  var MAX_MSG = 40;
+  function cargar(id) {
+    if (historial[id]) return historial[id];
+    var h = [];
+    try { h = JSON.parse(get('tg:bot:' + id) || '[]'); if (!Array.isArray(h)) h = []; } catch (e) { h = []; }
+    return (historial[id] = h);
+  }
+  function guardar(id) {
+    var h = historial[id] || [];
+    if (h.length > MAX_MSG) h.splice(0, h.length - MAX_MSG);
+    set('tg:bot:' + id, h.length ? JSON.stringify(h) : null);
+  }
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
@@ -117,7 +129,7 @@
 
   function montar(body, j, volver) {
     body.classList.add('tbmode');
-    var h = historial[j.id] = historial[j.id] || [];
+    var h = cargar(j.id);
     var ocupado = false;
     var guias = urlsDe(j);
 
@@ -155,7 +167,7 @@
       if (!get(KEY)) { panelClave(); return; }
       body.innerHTML = '<div class="tb"><div class="tbm" id="tb-m" aria-live="polite"></div>' +
         '<form class="tbf" id="tb-f"><textarea id="tb-q" rows="1" maxlength="600" placeholder="Pregunta algo de ' + esc(j.titulo) + '" aria-label="Tu pregunta"></textarea><button class="btn pri sm" type="submit" id="tb-s">Preguntar</button></form>' +
-        '<p class="tbp"><span>' + (guias.length ? 'Leo las guías de este juego para responder.' : 'Este juego no tiene guías cargadas.') + '</span><button type="button" id="tb-k">Cambiar clave</button></p></div>';
+        '<p class="tbp"><span>' + (guias.length ? 'Leo las guías de este juego para responder.' : 'Este juego no tiene guías cargadas.') + ' Tus preguntas se guardan en este aparato.</span><span class="tbq">' + (h.length ? '<button type="button" id="tb-b">Borrar conversación</button>' : '') + '<button type="button" id="tb-k">Cambiar clave</button></span></p></div>';
       var m = body.querySelector('#tb-m'), f = body.querySelector('#tb-f'), q = body.querySelector('#tb-q');
       function bajar() { m.scrollTop = m.scrollHeight; }
       if (!h.length) {
@@ -166,6 +178,8 @@
       } else h.forEach(function (x) { m.appendChild(burbuja(x)); });
       bajar();
       body.querySelector('#tb-k').addEventListener('click', function () { panelClave(); });
+      var bb = body.querySelector('#tb-b');
+      if (bb) bb.addEventListener('click', function () { if (ocupado) return; h.length = 0; guardar(j.id); chat(); });
       q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true })); } e.stopPropagation(); });
       q.addEventListener('input', function () { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 110) + 'px'; });
       f.addEventListener('submit', function (e) {
@@ -180,7 +194,7 @@
         var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 150000);
         var previo = h.slice();
         preguntar(j, t, previo, get(KEY), ctl.signal).then(function (r) {
-          h.push(u); var b = { r: 'b', t: r.texto, f: r.fuentes, mem: r.memoria }; h.push(b);
+          h.push(u); var b = { r: 'b', t: r.texto, f: r.fuentes, mem: r.memoria }; h.push(b); guardar(j.id);
           p.replaceWith(burbuja(b));
         }).catch(function (er) {
           var txt = 'No he podido responder. Prueba otra vez en un momento.';
