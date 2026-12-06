@@ -68,7 +68,7 @@
       cuerpo += 'Petición enviada desde Tecnogames. Al crearla, ' + p.nombre + ' se quita de la portada y se borran sus imágenes.';
     } else {
       titulo = 'Añadir juego: ' + p.nombre;
-      cuerpo += 'Petición enviada desde Tecnogames. Al crearla, se busca la ficha del juego en Steam y se añade sola al carrusel en un par de minutos.';
+      cuerpo += 'Petición enviada desde Tecnogames. Al crearla, se busca la ficha del juego en Steam (y, si no está, en PlayStation Store) y se añade sola al carrusel en un par de minutos.';
     }
     return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(cuerpo);
   }
@@ -133,7 +133,7 @@
       ? 'Se quitará de la portada y se borrarán sus imágenes. Se abrirá GitHub con la petición escrita: inicia sesión con el usuario maury3a y pulsa el botón verde para confirmarla. Hasta entonces lo ocultaré en este aparato durante unas horas.'
       : mod
         ? 'Busco el enlace en Nexus Mods y lo apunto al final de la lista. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.'
-        : 'Busco su ficha, fecha, estudio e ilustración en Steam y lo añado al carrusel. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.';
+        : 'Busco su ficha, fecha, estudio e ilustración en Steam (si no está, en PlayStation Store) y lo añado al carrusel. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.';
     inp.value = cfg.inicial || '';
     form.classList.remove('mal');
     dlg.showModal();

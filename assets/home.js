@@ -72,7 +72,8 @@
     bm.href = ficha(j) + '#mods';
     bm.innerHTML = 'Listado de mods' + (n ? ' <span class="n">' + n + '</span>' : '');
     var st = $('b-steam');
-    if (j.steam) { st.hidden = false; st.href = 'https://store.steampowered.com/app/' + j.steam + '/'; }
+    if (j.steam) { st.hidden = false; st.href = 'https://store.steampowered.com/app/' + j.steam + '/'; st.title = 'Ver en Steam'; }
+    else if (j.playstation) { st.hidden = false; st.href = 'https://store.playstation.com/es-es/product/' + encodeURIComponent(j.playstation); st.title = 'Ver en PlayStation Store'; }
     else st.hidden = true;
     var fv = $('b-fav'); fv.setAttribute('aria-pressed', favs[j.id] ? 'true' : 'false');
     fv.title = favs[j.id] ? 'Quitar de favoritos' : 'Marcar como favorito';
