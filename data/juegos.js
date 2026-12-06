@@ -7,6 +7,7 @@
 window.TG_JUEGOS = [
   {
     "id": "clair-obscur-expedition-33",
+    "trailer": {"id": "ejgW-upPMgk", "canal": "Sandfall Interactive", "titulo": "Tráiler de lanzamiento"},
     "titulo": "Clair Obscur: Expedition 33",
     "sub": "Sandfall Interactive · Kepler Interactive (2025)",
     "fecha": "24 abr 2025",
@@ -30,6 +31,7 @@ window.TG_JUEGOS = [
   },
   {
     "id": "grand-theft-auto-vi",
+    "trailer": {"id": "QdBZY2fkU-0", "canal": "Rockstar Games", "titulo": "Tráiler 1"},
     "titulo": "Grand Theft Auto VI",
     "sub": "Rockstar Games (2026)",
     "fecha": "18 nov 2026",
@@ -63,6 +65,7 @@ window.TG_JUEGOS = [
   },
   {
     "id": "dragon-quest-vii-reimagined",
+    "trailer": {"id": "FJBuWsCh_yo", "canal": "DRAGON QUEST", "titulo": "Tráiler de lanzamiento"},
     "titulo": "DRAGON QUEST VII Reimagined",
     "sub": "Square Enix y HEXADRIVE Inc. · Square Enix (2026)",
     "fecha": "5 feb 2026",
