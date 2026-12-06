@@ -306,13 +306,13 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .src{margin:10px 0 0;color:rgba(255,255,255,.55);font-size:12px}
 .src a{text-decoration-color:var(--y);text-underline-offset:3px}
 
-.art>.vid{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none;background:#000}
+.art>.vid{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none;background:transparent}
 .art>.vid.on{opacity:1}
 .art>.vid iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
 .art:not(.has-vid)>.vid.on{opacity:0}
 
-.tab.alt{border-color:rgba(255,204,0,.55);color:#ffe27a}
-.tab.alt:hover{background:rgba(255,204,0,.14)}
+.tab.alt{background:var(--y);border-color:var(--y);color:#111}
+.tab.alt:hover{background:#ffd83a}
 .tab.alt svg.i{width:18px;height:18px}
 
 .gdlg{width:min(1000px,calc(100vw - 28px));height:min(88dvh,780px);max-height:none;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:22px;background:rgba(var(--r),var(--g),var(--b),.94);color:#fff;-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
@@ -391,3 +391,18 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
   .gdet p{font-size:12.5px}
 }
 .tl{display:contents}
+
+/* botón amarillo de guías (portada) e icono de libro en las miniaturas */
+.btn.gy{background:var(--y);border-color:var(--y);color:#111}
+.btn.gy:hover{background:#ffd83a}
+.btn.gy[hidden]{display:none}
+.btn.gy svg.i{width:20px;height:20px;stroke:#111}
+.tab.alt svg.i{stroke:#111}
+.th .gi{position:absolute;left:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.th .gi svg.i{width:14px;height:14px;stroke:#111;stroke-width:2.2}
+@media (max-height:560px) and (min-width:560px){
+  .btn.gy{font-size:12.5px;padding:0 13px;gap:6px}
+  .btn.gy svg.i{width:16px;height:16px}
+  .th .gi{width:19px;height:19px;left:3px;bottom:3px}
+  .th .gi svg.i{width:11px;height:11px}
+}

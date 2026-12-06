@@ -62,7 +62,7 @@
     if (!P) return;
     P.abrir({ tipo: 'eliminar', juego: j, alEnviar: function () { toast('Confirma la petición en GitHub con el botón verde. ' + j.titulo + ' se quitará de la portada.', 4500); setTimeout(function () { location.href = './'; }, 2200); } });
   }
-  if (window.TGExtras) TGExtras.trailer(j, art, ctaEl);
+  if (window.TGExtras) TGExtras.fondo(j, art);
 
   /* ficha */
   $('f-desc').textContent = j.desc || '';

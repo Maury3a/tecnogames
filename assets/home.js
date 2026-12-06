@@ -71,7 +71,10 @@
     if (!same && !quiet) { var hx = $('hx'); hx.classList.remove('in'); void hx.offsetWidth; hx.classList.add('in'); }
     LS.set('sel', j.id);
     marcar();
+    if (fondoCtl) { fondoCtl.destroy(); fondoCtl = null; }
+    if (window.TGExtras && !same) fondoCtl = TGExtras.fondo(j, art);
   }
+  var fondoCtl = null;
 
   function marcar() {
     var ths = $('row').querySelectorAll('.th.g'), idx = -1;
@@ -129,7 +132,7 @@
       b.setAttribute('aria-label', j.titulo);
       if (j.mini) { var im = new Image(); im.src = j.mini; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); }
       else { var d = document.createElement('div'); d.className = 'scn'; d.innerHTML = window.TGScene ? window.TGScene(j.escena || 'hub') : ''; b.appendChild(d); }
-      if (hasGuide(j)) b.insertAdjacentHTML('beforeend', '<span class="bd">GUÍA</span>');
+      if (hasGuide(j)) b.insertAdjacentHTML('beforeend', '<span class="gi" title="Tiene guía"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>');
       else if (nMods(j)) b.insertAdjacentHTML('beforeend', '<span class="bd m">' + nMods(j) + ' MODS</span>');
       b.addEventListener('click', function () { if (cur === j) location.href = ficha(j); else select(j); });
       row.appendChild(b);
@@ -173,6 +176,9 @@
 
   /* buscador */
   qi.addEventListener('input', function () { q = qi.value.trim(); pintar(); });
+  var gui = window.TGExtras ? TGExtras.guias(function () { return cur; }, $('b-guias'), toast) : null;
+  if (!gui) $('b-guias').hidden = true;
+
   qi.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); qi.blur(); var th = document.querySelector('.th.on'); if (th) th.focus(); }
     if (e.key === 'Escape') { qi.value = ''; q = ''; pintar(); qi.blur(); }
@@ -189,11 +195,12 @@
   /* teclado y mando: izquierda/derecha cambian de juego, Enter o A abre, X o Y abre los mods */
   function escribiendo() { var a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); }
   document.addEventListener('keydown', function (e) {
-    if ((P && P.abierta()) || escribiendo() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((P && P.abierta()) || (gui && gui.abierta()) || escribiendo() || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); mover(1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); mover(-1); }
     else if (e.key === 'Enter') { var a = document.activeElement; if (!a || a === document.body || a.classList.contains('th')) { e.preventDefault(); $('b-pri').click(); } }
     else if (e.key === 'm' || e.key === 'M') $('b-mods').click();
+    else if (e.key === 'g' || e.key === 'G') $('b-guias').click();
     else if (e.key === '/') { e.preventDefault(); qi.focus(); }
   });
 
@@ -206,12 +213,14 @@
       var ax = gp.axes[0] || 0, now = performance.now();
       var press = function (k) { return b[k] && !prev[k]; };
       if (P && P.abierta()) { if (press(1)) P.cerrar(); prev = b; requestAnimationFrame(pad); return; }
+      if (gui && gui.abierta()) { if (press(1)) gui.cerrar(); prev = b; requestAnimationFrame(pad); return; }
       if (press(8)) anadir('');
       if (press(15) || press(5)) mover(1);
       if (press(14) || press(4)) mover(-1);
       if (Math.abs(ax) > .6) { if (now > hold) { mover(ax > 0 ? 1 : -1); hold = now + 280; } } else hold = 0;
       if (press(0)) $('b-pri').click();
-      if (press(2) || press(3)) $('b-mods').click();
+      if (press(3)) $('b-mods').click();
+      if (press(2)) $('b-guias').click();
       if (press(9)) qi.focus();
       prev = b;
     }

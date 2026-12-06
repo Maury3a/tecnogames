@@ -45,65 +45,76 @@
     return ytCargando;
   }
 
-  function trailer(j, art, cta) {
-    var t = j.trailer;
-    if (!t || !t.id) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = navigator.connection; if (c && c.saveData) return;
-    var box = null, player = null, sonido = false, activo = false, btnS = null, btnV = null;
+  /* Tráiler de fondo: empieza a los 2 s, siempre sin sonido y sin controles de YouTube.
+     Se amplía para recortar los bordes (título, logo) y el bucle lo hace la propia página,
+     así YouTube no enseña flechas de anterior/siguiente ni la pantalla final.
+     Devuelve { destroy() } para quitarlo al cambiar de juego. */
+  function fondo(j, art) {
+    var ctl = { destroy: function () {} };
+    var t = j && j.trailer;
+    if (!t || !t.id || !art) return ctl;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return ctl;
+    var c = navigator.connection; if (c && c.saveData) return ctl;
+    var box = null, player = null, vivo = true, ini = null, espera = null, bucle = null, empezado = false;
 
     function ajustar() {
       if (!box || !player || !player.getIframe) return;
       var f = player.getIframe(); if (!f) return;
-      var cw = art.clientWidth, ch = art.clientHeight, w = Math.max(cw, ch * 16 / 9) * 1.04;
+      var cw = art.clientWidth, ch = art.clientHeight, w = Math.max(cw, ch * 16 / 9) * 1.4;
       f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
     }
-    function mostrar(si) {
-      activo = si; art.classList.toggle('has-vid', si);
-      if (btnV) { btnV.setAttribute('aria-pressed', si ? 'true' : 'false'); btnV.title = si ? 'Volver a la imagen' : 'Ver el tráiler'; btnV.querySelector('.sr').textContent = btnV.title; }
-      if (player && player.pauseVideo) { if (si) player.playVideo(); else player.pauseVideo(); }
+    function visibilidad() {
+      if (!player || !player.pauseVideo || !empezado) return;
+      if (document.hidden) player.pauseVideo(); else player.playVideo();
     }
-    function botones() {
-      if (btnS || !cta) return;
-      btnS = document.createElement('button'); btnS.type = 'button'; btnS.className = 'cb soft'; btnS.title = 'Activar el sonido del tráiler';
-      btnS.innerHTML = '<svg class="i"><use href="#i-mute"/></svg><span class="sr">Activar el sonido del tráiler</span>';
-      btnS.addEventListener('click', function () {
-        sonido = !sonido; if (sonido) player.unMute(); else player.mute();
-        btnS.querySelector('use').setAttribute('href', sonido ? '#i-sound' : '#i-mute');
-        btnS.title = sonido ? 'Silenciar el tráiler' : 'Activar el sonido del tráiler'; btnS.querySelector('.sr').textContent = btnS.title;
-      });
-      btnV = document.createElement('button'); btnV.type = 'button'; btnV.className = 'cb soft'; btnV.setAttribute('aria-pressed', 'true'); btnV.title = 'Volver a la imagen';
-      btnV.innerHTML = '<svg class="i"><use href="#i-film"/></svg><span class="sr">Volver a la imagen</span>';
-      btnV.addEventListener('click', function () { mostrar(!activo); btnS.hidden = !activo; });
-      cta.appendChild(btnV); cta.appendChild(btnS);
+    function quitar() {
+      if (!vivo) return;
+      vivo = false; clearTimeout(ini); clearTimeout(espera); clearInterval(bucle);
+      window.removeEventListener('resize', ajustar);
+      document.removeEventListener('visibilitychange', visibilidad);
+      var b = box, p = player; box = null; player = null;
+      if (b) { b.classList.remove('on'); }
+      setTimeout(function () { try { if (p && p.destroy) p.destroy(); } catch (e) {} if (b && b.parentNode) b.parentNode.removeChild(b); }, 700);
     }
-    function quitar() { if (box) { box.remove(); box = null; } art.classList.remove('has-vid'); if (btnS) { btnS.remove(); btnV.remove(); btnS = btnV = null; } }
+    ctl.destroy = quitar;
 
     function arrancar() {
+      if (!vivo) return;
       cargarYT().then(function () {
+        if (!vivo) return;
         box = document.createElement('div'); box.className = 'vid'; box.setAttribute('aria-hidden', 'true');
         var d = document.createElement('div'); box.appendChild(d); art.appendChild(box);
-        var espera = setTimeout(quitar, 10000);
+        espera = setTimeout(quitar, 12000);
         player = new YT.Player(d, {
           videoId: t.id, host: 'https://www.youtube-nocookie.com',
-          playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, playsinline: 1, loop: 1, playlist: t.id, origin: location.origin },
+          playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, playsinline: 1, cc_load_policy: 0, origin: location.origin },
           events: {
             onReady: function (e) { e.target.mute(); e.target.playVideo(); ajustar(); },
-            onStateChange: function (e) { if (e.data === 1 && !activo && box) { clearTimeout(espera); ajustar(); box.classList.add('on'); botones(); mostrar(true); } },
-            onError: function () { clearTimeout(espera); quitar(); }
+            onStateChange: function (e) {
+              if (!vivo || !box) return;
+              if (e.data === 1) {
+                if (!empezado) { empezado = true; clearTimeout(espera); ajustar(); box.classList.add('on'); }
+                if (!bucle) bucle = setInterval(function () {
+                  try { var d2 = player.getDuration(); if (d2 > 5 && player.getCurrentTime() >= d2 - 0.7) player.seekTo(0, true); } catch (er) {}
+                }, 400);
+              } else if (e.data === 0) { player.seekTo(0, true); player.playVideo(); }
+              else if (e.data === 2 && empezado && !document.hidden) { player.playVideo(); }
+            },
+            onError: function () { quitar(); }
           }
         });
         window.addEventListener('resize', ajustar);
-        document.addEventListener('visibilitychange', function () { if (!player || !player.pauseVideo || !activo) return; if (document.hidden) player.pauseVideo(); else player.playVideo(); });
+        document.addEventListener('visibilitychange', visibilidad);
       }).catch(function () { quitar(); });
     }
-    setTimeout(arrancar, 2000);
+    ini = setTimeout(arrancar, 2000);
+    return ctl;
   }
 
   /* ---------- guías oficiales de internet ---------- */
   var dlg = null, estado = { filtro: 'todas', sel: null };
   function frase(j, g) {
-    return 'Convierte la guía de ' + g.fuente + ' de ' + j.titulo + ' (' + g.url + ') en guía oficial de Tecnogames, con el mismo formato que la de Star Ocean y con todo su contenido reescrito con mis palabras.';
+    return 'Convierte la guía de ' + g.fuente + ' de ' + j.titulo + ' (' + g.url + ') en guía oficial de Tecnogames, con el mismo formato que la de Star Ocean y con todo su contenido reescrito con mis palabras' + (g.idioma === 'EN' ? ' y traducido entero al español.' : '.');
   }
   function copiar(txt, ok) {
     var fin = function () { if (ok) ok(); };
@@ -111,12 +122,16 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fin, viejo); else viejo();
   }
 
-  function guias(j, abrirBtn, toast) {
-    var lista = (j.guias || []).slice();
-    var medidas = lista.filter(function (g) { return g.palabras != null; });
-    var max = medidas.reduce(function (m, g) { return Math.max(m, g.palabras); }, 1);
-    var mejor = medidas.slice().sort(function (a, b) { return b.palabras - a.palabras; })[0];
+  function guias(origen, abrirBtn, toast) {
     var pedidas = ls('conv', {});
+    var lista, max, mejor, j;
+    function datos() {
+      j = typeof origen === 'function' ? origen() : origen;
+      lista = ((j && j.guias) || []).slice();
+      var medidas = lista.filter(function (g) { return g.palabras != null; });
+      max = medidas.reduce(function (m, g) { return Math.max(m, g.palabras); }, 1);
+      mejor = medidas.slice().sort(function (a, b) { return b.palabras - a.palabras; })[0];
+    }
 
     function crear() {
       dlg = document.createElement('dialog'); dlg.className = 'gdlg'; dlg.setAttribute('aria-labelledby', 'g-t');
@@ -128,6 +143,7 @@
     }
 
     function pintar() {
+      datos();
       var b = dlg.querySelector('#g-b'), h = '';
       dlg.querySelector('#g-k').textContent = j.titulo;
       if (j.guia && j.guia !== 'pronto') h += '<div class="gbn"><b>Este juego ya tiene guía oficial de Tecnogames.</b> <a href="' + esc(j.guia) + '">Abrirla</a></div>';
@@ -160,7 +176,7 @@
         }
         return s + '</li>';
       }).join('') + '</ol>';
-      h += '<p class="gmsg gsm">«Convertir» rehace la guía con mis palabras, sin copiar su texto ni sus capturas, con el formato de la guía de Star Ocean.</p>';
+      h += '<p class="gmsg gsm">«Convertir» rehace la guía con mis palabras, sin copiar su texto ni sus capturas, con el formato de la guía de Star Ocean. Si está en inglés, se traduce entera al español.</p>';
       b.innerHTML = h;
       Array.prototype.forEach.call(b.querySelectorAll('.gchip'), function (c) { c.addEventListener('click', function () { estado.filtro = c.getAttribute('data-f'); estado.sel = null; pintar(); }); });
       Array.prototype.forEach.call(b.querySelectorAll('.grb'), function (c) {
@@ -178,9 +194,9 @@
       });
     }
 
-    abrirBtn.addEventListener('click', function () { if (!dlg) crear(); pintar(); dlg.showModal(); });
+    abrirBtn.addEventListener('click', function () { if (!dlg) crear(); estado.sel = null; estado.filtro = 'todas'; pintar(); dlg.showModal(); });
     return { abierta: function () { return !!(dlg && dlg.open); }, cerrar: function () { if (dlg && dlg.open) dlg.close(); }, abrir: function () { abrirBtn.click(); } };
   }
 
-  window.TGExtras = { duracion: duracion, trailer: trailer, guias: guias };
+  window.TGExtras = { duracion: duracion, fondo: fondo, guias: guias };
 })();
