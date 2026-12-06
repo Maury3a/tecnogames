@@ -24,7 +24,8 @@ Los juegos que se añadan desde la web aparecen al principio del carrusel.
 - `data/juegos.js`: datos de todos los juegos (textos, imágenes, color, enlaces de Steam y Nexus Mods, y mods). Es JSON dentro de `window.TG_JUEGOS = [...]`.
 - `img/juegos/`: ilustración grande (`<id>.jpg`) y miniatura del carrusel (`<id>-mini.jpg`) de cada juego.
 - `assets/home.css`, `assets/home.js`, `assets/juego.js`: portada y fichas.
-- `assets/peticiones.js`: ventanas «Añadir juego» y «Añadir mod».
+- `assets/peticiones.js`: ventanas «Añadir juego», «Añadir mod» y «Eliminar juego» (con el botón «¿Cómo hacerlo?»).
+- `assets/extras.js`: duración (HowLongToBeat), tráiler de fondo a los 2 s y ventana «Guías oficiales de internet».
 - `.github/workflows/peticiones.yml` y `.github/scripts/peticiones.py`: la automatización que atiende esas peticiones.
 - `assets/tg.css`, `assets/guide.js`: maqueta de las guías (amarillo y blanco), índice lateral, progreso, buscador, teclado y mando.
 - `assets/scenes.js`: ilustraciones originales en SVG.
@@ -35,6 +36,7 @@ Los juegos que se añadan desde la web aparecen al principio del carrusel.
 
 - **Añadir juego**: el botón `+` de la barra lateral o la última casilla del carrusel. Se escribe el nombre del juego.
 - **Añadir mod**: en la ficha de cada juego, apartado «Listado de mods», botón «Añadir mod». Se pega el nombre del mod.
+- **Eliminar juego**: botón de la papelera en la ficha de cada juego. Se confirma igual que las demás peticiones; la Action quita el juego de `data/juegos.js` y borra sus imágenes de `img/juegos/`. La carpeta `guias/` no se toca.
 
 Al confirmar se abre GitHub con la petición ya escrita (un issue). Al pulsar el botón verde para crearla, la Action `Peticiones de Tecnogames`:
 
@@ -44,6 +46,15 @@ Al confirmar se abre GitHub con la petición ya escrita (un issue). Al pulsar el
 Después guarda los cambios, contesta en el issue con lo que ha hecho y lo cierra. La web se actualiza sola en un par de minutos; mientras tanto la petición aparece como «Preparando…» o «Buscando…». Solo se atienden los issues del dueño del repositorio.
 
 Para probarla sin guardar nada: pestaña Actions → «Peticiones de Tecnogames» → «Run workflow», con «Solo probar» marcado.
+
+## Datos extra de cada juego (duración, tráiler y guías)
+
+Estos datos están en `data/juegos.js`, dentro de cada juego:
+
+- `hltb`: horas de HowLongToBeat (`horas`: principal, extras, completista; `dlc`: lista con sus horas). HowLongToBeat no tiene API pública, así que **para un juego nuevo hay que pedírselo a Claude en el chat**.
+- `trailer`: `id` del vídeo oficial de YouTube. Sale de fondo a los 2 segundos, sin sonido (botones para activar el sonido o volver a la imagen). No se reproduce con «reducir movimiento» ni con ahorro de datos.
+- `guias`: guías de internet con `fuente`, `titulo`, `url`, `idioma`, `palabras`, `paginas` y `est` (estimación). Se mide recorriendo todas las páginas de cada guía; para un juego nuevo hay que pedirlo en el chat.
+- «Convertir guía en oficial de Tecnogames» copia una frase lista para pegar en el chat: la conversión (reescribir la guía con palabras propias en el formato de la de Star Ocean) la hace Claude, no la web.
 
 ## Editar los datos a mano
 
