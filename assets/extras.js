@@ -55,7 +55,7 @@
     if (!t || !t.id || !art) return ctl;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return ctl;
     var c = navigator.connection; if (c && c.saveData) return ctl;
-    var box = null, player = null, vivo = true, ini = null, espera = null, bucle = null, empezado = false;
+    var box = null, player = null, vivo = true, ini = null, espera = null, bucle = null, empezado = false, muestra = null;
 
     function ajustar() {
       if (!box || !player || !player.getIframe) return;
@@ -63,13 +63,17 @@
       var cw = art.clientWidth, ch = art.clientHeight, w = Math.max(cw, ch * 16 / 9) * 1.4;
       f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
     }
+    /* El icono de YouTube sale cuando se llama a play/pause por API: se oculta el vídeo antes y se muestra pasado un rato */
+    function ocultar() { clearTimeout(muestra); if (box) box.classList.remove('on'); }
+    function revelar() { clearTimeout(muestra); muestra = setTimeout(function () { if (vivo && box && !document.hidden) box.classList.add('on'); }, 1300); }
     function visibilidad() {
       if (!player || !player.pauseVideo || !empezado) return;
+      ocultar();
       if (document.hidden) player.pauseVideo(); else player.playVideo();
     }
     function quitar() {
       if (!vivo) return;
-      vivo = false; clearTimeout(ini); clearTimeout(espera); clearInterval(bucle);
+      vivo = false; clearTimeout(ini); clearTimeout(espera); clearTimeout(muestra); clearInterval(bucle);
       window.removeEventListener('resize', ajustar);
       document.removeEventListener('visibilitychange', visibilidad);
       var b = box, p = player; box = null; player = null;
@@ -93,12 +97,13 @@
             onStateChange: function (e) {
               if (!vivo || !box) return;
               if (e.data === 1) {
-                if (!empezado) { empezado = true; clearTimeout(espera); ajustar(); setTimeout(function () { if (vivo && box) box.classList.add('on'); }, 1100); }
+                if (!empezado) { empezado = true; clearTimeout(espera); ajustar(); }
+                if (!box.classList.contains('on')) revelar();
                 if (!bucle) bucle = setInterval(function () {
                   try { var d2 = player.getDuration(); if (d2 > 5 && player.getCurrentTime() >= d2 - 0.7) player.seekTo(0, true); } catch (er) {}
                 }, 400);
-              } else if (e.data === 0) { player.seekTo(0, true); player.playVideo(); }
-              else if (e.data === 2 && empezado && !document.hidden) { player.playVideo(); }
+              } else if (e.data === 0) { ocultar(); player.seekTo(0, true); player.playVideo(); }
+              else if (e.data === 2 && empezado) { ocultar(); if (!document.hidden) player.playVideo(); }
             },
             onError: function () { quitar(); }
           }
