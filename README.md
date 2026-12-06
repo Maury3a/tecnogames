@@ -231,3 +231,15 @@ Nombres disponibles:
 
 - `fuentes-lista.jpg` · Fuentes
 - `fuentes-capturas.jpg` · Capturas de pantalla
+
+
+## Calendario de estrenos
+
+`calendario.html` es un calendario de lanzamientos de videojuegos y de estrenos de películas en cines (botón del calendario en la barra lateral de la portada).
+
+- **Qué se ve:** tira de meses y días (los días con estreno llevan la portada en un círculo), detalles del estreno elegido a la izquierda (portada grande, ficha, sinopsis y botón de tráiler) y la lista de estrenos a la derecha, de más reciente a menos reciente (se puede cambiar el orden).
+- **Añadir:** botón amarillo «Añadir estreno». Abre GitHub con la petición escrita (como «Añadir juego»); la Action `.github/workflows/peticiones.yml` la procesa con `.github/scripts/estrenos.py`.
+  - Videojuegos: IGDB (si el repositorio tiene los secretos `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET`, que son gratuitos en dev.twitch.tv) y, si no hay claves o no lo encuentra, Steam y PlayStation Store. Lo que venga en inglés se traduce al español.
+  - Películas: Filmaffinity (ficha, fecha de estreno en España, póster y tráiler).
+- **Datos:** `data/estrenos.js` y portadas en `img/estrenos/`. El formato de cada estreno está explicado en la cabecera del archivo.
+- **Quitar:** botón «Quitar» en los detalles (pide confirmación y abre la petición `estreno-eliminar`).
