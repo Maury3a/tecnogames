@@ -1,6 +1,7 @@
 /* Tecnogames, ficha de un juego con su listado de mods. */
 (function () {
   var J = window.TG_JUEGOS || [];
+  var P = window.TGPet;
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var id = new URLSearchParams(location.search).get('j');
@@ -15,6 +16,12 @@
     root.style.setProperty('--r', n >> 16 & 255); root.style.setProperty('--g', n >> 8 & 255); root.style.setProperty('--b', n & 255);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = hex;
   }
+
+  function toast(msg, ms) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove('on'); }, ms || 1800); }
+  var raddBtn = $('r-add');
+  if (raddBtn) raddBtn.addEventListener('click', function () {
+    if (P) P.abrir({ tipo: 'juego', alEnviar: function () { toast('Confirma la petición en GitHub con el botón verde. El juego aparecerá en la portada.', 4500); } });
+  });
 
   if (!j) {
     $('contenido').innerHTML = '<section class="hero miss"><h1 class="title" style="--k:.6">No encuentro ese juego</h1><p class="sub">Vuelve a la portada y elígelo en el carrusel.</p><div class="cta"><a class="btn pri" href="./">Ir a la portada</a></div></section>';
@@ -58,21 +65,39 @@
     try { var h = new URL(u).hostname.replace(/^www\./, ''); for (var k in FUENTES) if (h === k || h.slice(-k.length - 1) === '.' + k) return FUENTES[k]; return h; } catch (e) { return ''; }
   }
   var mods = j.mods || [];
-  $('n-mods').textContent = mods.length;
-  if (!mods.length) $('m-empty').hidden = false;
-  else {
-    $('copy').hidden = false;
+  if (P) { P.limpiar(J); P.vigilar(); }
+  function pintarMods() {
+    var pend = P ? P.pendientes('mod', j.id) : [];
+    $('n-mods').textContent = mods.length;
+    $('m-empty').hidden = !!(mods.length || pend.length);
+    $('copy').hidden = !mods.length;
     $('m-list').innerHTML = mods.map(function (m) {
-      var tags = [fuente(m.url)];
+      var tags = m.sinEnlace ? [] : [fuente(m.url)];
       if (m.version) tags.push('Versión ' + m.version);
-      var h = '<li class="mod"><a class="mn" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.nombre) + ' <svg class="i"><use href="#i-out"/></svg></a>';
-      h += '<div class="tags">' + tags.filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+      if (m.autor) tags.push('De ' + m.autor);
+      var h = '<li class="mod"><div class="mc"><a class="mn" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.nombre) + ' <svg class="i"><use href="#i-out"/></svg></a>';
+      h += '<div class="tags">' + tags.filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') +
+        (m.sinEnlace ? '<span class="w">Enlace sin confirmar: abre una búsqueda</span>' : '') +
+        (m.aprox ? '<span class="w">Coincidencia aproximada</span>' : '') + '</div>';
       if (m.nota) h += '<p>' + esc(m.nota) + '</p>';
+      if (m.resumen) h += '<p>' + esc(m.resumen) + '</p>';
       if (m.requiere && m.requiere.length) h += '<p>Necesita: ' + esc(m.requiere.join(', ')) + '</p>';
+      h += '</div>';
+      if (m.img && /^https:\/\//.test(m.img)) h += '<img class="mt" src="' + esc(m.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';
       return h + '</li>';
+    }).join('') + pend.map(function (p) {
+      return '<li class="mod pend"><div class="mc"><span class="mn">' + esc(p.nombre) + '</span><div class="tags"><span><i class="spin s" aria-hidden="true"></i> ' +
+        (Date.now() - p.t > 15 * 60 * 1000 ? 'Sin respuesta todavía: revisa la petición en GitHub' : 'Buscando el enlace en Nexus Mods…') + '</span></div></div></li>';
     }).join('');
   }
-  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+  $('m-empty').textContent = 'Todavía no hay mods en esta lista. Pulsa «Añadir mod» para apuntar el primero.';
+  pintarMods();
+  function anadirMod() {
+    if (!P) return;
+    abrir('mods', true);
+    P.abrir({ tipo: 'mod', juego: j, alEnviar: function () { pintarMods(); toast('Confirma la petición en GitHub con el botón verde', 4500); } });
+  }
+  $('add-mod').addEventListener('click', anadirMod);
   $('copy').addEventListener('click', function () {
     var txt = j.titulo + ': mods\n' + mods.map(function (m, i) { return (i + 1) + '. ' + m.nombre + (m.version ? ' (' + m.version + ')' : '') + ' — ' + m.url; }).join('\n');
     var ok = function () { toast('Lista copiada'); };
@@ -96,6 +121,7 @@
 
   /* teclado y mando: B o Escape vuelve a la portada, izquierda/derecha cambian de pestaña */
   document.addEventListener('keydown', function (e) {
+    if (P && P.abierta()) return;
     var a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
     if (e.key === 'Escape') { e.preventDefault(); location.href = './'; }
     else if (e.key === 'ArrowRight') abrir('mods', true);
@@ -108,7 +134,9 @@
     if (gp) {
       var b = gp.buttons.map(function (x) { return x.pressed; });
       var press = function (k) { return b[k] && !prev[k]; };
+      if (P && P.abierta()) { if (press(1)) P.cerrar(); prev = b; requestAnimationFrame(pad); return; }
       if (press(1)) location.href = './';
+      if (press(3)) anadirMod();
       if (press(15) || press(5)) abrir('mods', true);
       if (press(14) || press(4)) abrir('ficha', true);
       if (press(13)) window.scrollBy({ top: 160, behavior: 'smooth' });
