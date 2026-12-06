@@ -6,6 +6,28 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
+    "id": "grand-theft-auto-vi",
+    "titulo": "Grand Theft Auto VI",
+    "sub": "Rockstar Games (2026)",
+    "fecha": "18 nov 2026",
+    "generos": "Acción",
+    "desc": "Grand Theft Auto VI es una experiencia para un jugador. Vice City, EE. UU. Jason y Lucía siempre han sabido que las cartas estaban en su contra, pero cuando un golpe que parecía fácil sale mal, se ven atrapados en el lado más oscuro del lugar más soleado de América, en medio de una conspiración criminal que se extiende por todo el estado de Leónida, y obligados a depender más que nunca el uno del otro si quieren salir con vida.",
+    "ficha": [
+      ["Lanzamiento", "18 de noviembre de 2026"],
+      ["Edita", "Rockstar Games"],
+      ["Género", "Acción"],
+      ["Plataformas", "PS5; puede que también esté en otras plataformas"],
+      ["Ficha", "Creada automáticamente con los datos de PlayStation Store"]
+    ],
+    "img": "img/juegos/grand-theft-auto-vi.jpg",
+    "foco": "50% 35%",
+    "color": "#291017",
+    "mini": "img/juegos/grand-theft-auto-vi-mini.jpg",
+    "playstation": "EP1004-PPSA01547_00-GTAVISTANDARD001",
+    "pedido": "gta 6",
+    "mods": []
+  },
+  {
     "id": "dragon-quest-vii-reimagined",
     "titulo": "DRAGON QUEST VII Reimagined",
     "sub": "Square Enix y HEXADRIVE Inc. · Square Enix (2026)",
