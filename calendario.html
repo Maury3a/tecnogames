@@ -8,7 +8,8 @@
 <title>Calendario de estrenos · Tecnogames</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/calendario.css?v=20261226">
-<link rel="stylesheet" href="assets/semana.css?v=20261228">
+<link rel="stylesheet" href="assets/semana.css?v=20261230">
+<link rel="stylesheet" href="assets/tgvideo.css?v=20261229">
 </head>
 <body class="cal">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -57,7 +58,7 @@
 
   <div class="vistas" role="group" aria-label="Vista del calendario">
     <button type="button" class="vb on" data-v="mes" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</button>
-    <button type="button" class="vb" data-v="sem" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span>Lanzamientos<span class="lg"> de la semana</span></span></button>
+    <button type="button" class="vb" data-v="sem" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span>Próximos<span class="lg"> lanzamientos</span></span></button>
     <a class="vb des" href="deseados.html" aria-label="Mis deseados"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="lg">Mis deseados</span><b id="v-nd">0</b></a>
   </div>
 
@@ -77,8 +78,12 @@
     <div class="s-tira" id="s-tira" aria-label="Semanas"></div>
     <div class="s-fil">
       <div class="seg" id="s-imp" role="group" aria-label="Qué juegos mostrar">
-        <button type="button" class="on" data-i="imp" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Importantes</button>
-        <button type="button" data-i="todos" aria-pressed="false">Todos</button>
+        <button type="button" class="on" data-i="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-i="imp" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Importantes</button>
+      </div>
+      <div class="seg" id="s-ord" role="group" aria-label="Orden de los juegos">
+        <button type="button" class="on" data-o="pot" aria-pressed="true">Más potentes<span class="lg"> primero</span></button>
+        <button type="button" data-o="dia" aria-pressed="false">Por día</button>
       </div>
       <div class="s-plat" id="s-plat" role="group" aria-label="Plataforma"></div>
       <label class="s-sel"><span class="sr">Género</span><select id="s-gen"></select></label>
@@ -173,10 +178,11 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script>document.write('<script src="data/estrenos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/eventos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/resenas.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/semanas.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
-<script src="assets/calendario.js?v=20261222"></script>
+<script>document.write('<script src="data/estrenos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/eventos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/resenas.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/semanas.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/semanas_rl.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
+<script src="assets/tgvideo.js?v=20261229"></script>
+<script src="assets/calendario.js?v=20261230"></script>
 <script src="assets/deseados.js?v=20261227"></script>
-<script src="assets/tgcomun.js?v=20261227"></script>
-<script src="assets/semana.js?v=20261228"></script>
+<script src="assets/tgcomun.js?v=20261230"></script>
+<script src="assets/semana.js?v=20261230"></script>
 </body>
 </html>
