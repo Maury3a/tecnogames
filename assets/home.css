@@ -309,7 +309,6 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .art>.vid{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none;background:transparent}
 .art>.vid.on{opacity:1}
 .art>.vid iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
-.art:not(.has-vid)>.vid.on{opacity:0}
 
 .tab.alt{background:var(--y);border-color:var(--y);color:#111}
 .tab.alt:hover{background:#ffd83a}
