@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mi lista de deseados de videojuegos: lo que quiero jugar, con fecha de salida, tráiler y notas. Se guarda para siempre.">
+<meta name="theme-color" content="#0f1124">
+<title>Mis deseados · Tecnogames</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/deseados.css?v=20261227">
+</head>
+<body class="dz">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="12" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4S3.6 15.1 3.6 8.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.4 2.3c0 6.2-8.4 11.5-8.4 11.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 10l6-.9z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7"/><path d="M6.5 7l.8 12.2a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.5 4.5 0 0 1-.5 9z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+</svg>
+
+<header class="zb">
+  <a class="zlogo" href="./" aria-label="Tecnogames, inicio"><img src="assets/logo.svg" alt="" width="34" height="34"></a>
+  <nav class="znav" aria-label="Secciones">
+    <a href="./"><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></a>
+    <a href="calendario.html"><svg class="i"><use href="#i-cal"/></svg><span>Calendario</span></a>
+    <a href="deseados.html" class="on" aria-current="page"><svg class="i"><use href="#i-heart"/></svg><span>Deseados</span></a>
+  </nav>
+  <label class="zq"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Buscar en mis deseados</span><input id="z-q" type="search" placeholder="Buscar en mis deseados" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+  <button class="zadd" id="z-add-b" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Añadir juego</span></button>
+</header>
+
+<main class="zm">
+  <section class="zhero" id="z-hero" aria-label="Lo próximo que quiero jugar"></section>
+
+  <div class="zl">
+    <button type="button" class="zfb" id="z-fb" aria-expanded="false" aria-controls="z-side"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>Filtros y ordenar<svg class="i chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <aside class="zs" id="z-side" aria-label="Filtros">
+      <h2>Mi biblioteca de deseos</h2>
+      <nav class="zc" id="z-cat" aria-label="Estado"></nav>
+      <h3>Plataforma</h3>
+      <div class="zc" id="z-plat"></div>
+      <h3>Género</h3>
+      <div class="zc" id="z-gen"></div>
+      <h3>Ordenar por</h3>
+      <label class="zsel"><span class="sr">Ordenar por</span><select id="z-ord">
+        <option value="prox">Fecha de salida</option>
+        <option value="rec">Añadidos hace poco</option>
+        <option value="prio">Prioridad</option>
+        <option value="pop">Más esperados</option>
+        <option value="az">Nombre (A–Z)</option>
+      </select></label>
+      <div class="zsync" id="z-sync" aria-live="polite"></div>
+      <div class="zback">
+        <button type="button" class="zbtn" id="z-exp">Guardar copia</button>
+        <label class="zbtn" tabindex="0" id="z-imp-l">Cargar copia<input type="file" id="z-imp" accept="application/json,.json" hidden></label>
+        <button type="button" class="zbtn" id="z-pap">Papelera <b id="z-pn">0</b></button>
+      </div>
+    </aside>
+    <section class="zg-w" aria-labelledby="z-gt">
+      <div class="zgh"><h2 id="z-gt">Todos mis deseados</h2><span id="z-cnt"></span></div>
+      <div class="zg" id="z-grid"></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="zd" id="z-det" aria-labelledby="z-dt"></dialog>
+
+<dialog class="zd zdadd" id="z-add" aria-labelledby="z-at">
+  <form method="dialog" class="zf" id="z-af">
+    <button type="button" class="zx" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <p class="zk">Mis deseados</p>
+    <h2 id="z-at">Añadir un juego</h2>
+    <label class="zfld"><span class="sr">Nombre del juego</span><input id="z-an" type="text" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="done" placeholder="Escribe el nombre del juego"></label>
+    <div class="zsug" id="z-sug" role="listbox" aria-label="Sugerencias"></div>
+    <details class="zman" id="z-man">
+      <summary>Añadirlo a mano (fecha y portada opcionales)</summary>
+      <label class="zfld"><span>Fecha de salida</span><input id="z-af-f" type="date"></label>
+      <label class="zfld"><span>Portada (enlace a una imagen)</span><input id="z-af-i" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"></label>
+    </details>
+    <p class="zhint" id="z-ah"></p>
+    <div class="zdb"><button type="button" class="zbtn" data-close>Cancelar</button><button type="submit" class="zbtn pri" id="z-ok">Añadir</button></div>
+  </form>
+</dialog>
+
+<dialog class="zd zdadd" id="z-con" aria-labelledby="z-ct">
+  <div class="zf">
+    <button type="button" class="zx" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <p class="zk">Mis deseados</p>
+    <h2 id="z-ct">Tenerlos en todos tus aparatos</h2>
+    <p class="zp">Tu lista ya se guarda para siempre en este aparato. Si además la conectas con GitHub, será la misma en el móvil, el ordenador y la Retroid, y quedará guardada en el repositorio. Necesita una clave que solo vive en este aparato.</p>
+    <ol class="zol">
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=Tecnogames%20notas%20y%20deseados&amp;description=Notas%2C%20deseados%20y%20peticiones%20de%20Tecnogames&amp;target_name=Maury3a&amp;expires_in=365&amp;contents=write&amp;issues=write" target="_blank" rel="noopener">Abre GitHub</a> (usuario Maury3a): ya sale casi todo rellenado.</li>
+      <li>En «Repository access» elige <b>Only select repositories</b> → <b>tecnogames</b>. Comprueba que «Contents» e «Issues» están en <b>Read and write</b> y pulsa <b>Generate token</b>.</li>
+      <li>Copia la clave (empieza por <code>github_pat_</code>) y pégala aquí:</li>
+    </ol>
+    <label class="zfld"><span class="sr">Clave</span><input id="z-tk" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <p class="zerr" id="z-te" role="alert"></p>
+    <div class="zdb"><button type="button" class="zbtn" data-close>Ahora no</button><button type="button" class="zbtn pri" id="z-tok">Conectar</button></div>
+  </div>
+</dialog>
+
+<dialog class="zd zdadd" id="z-pdl" aria-labelledby="z-pt">
+  <div class="zf">
+    <button type="button" class="zx" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <p class="zk">Mis deseados</p>
+    <h2 id="z-pt">Papelera</h2>
+    <p class="zp">Los juegos que quitas no se borran: se quedan aquí y puedes recuperarlos cuando quieras.</p>
+    <div class="zpl" id="z-pl"></div>
+  </div>
+</dialog>
+
+<dialog class="zd tv" id="tv" aria-labelledby="tv-t">
+  <div class="tvh"><h2 id="tv-t">Tráiler</h2><button type="button" class="zx" id="tv-x" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="tvb" id="tv-b"></div>
+  <p class="tvf" id="tv-f"></p>
+</dialog>
+
+<div class="ztoast" id="toast" role="status"></div>
+
+<script>document.write('<script src="data/estrenos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/semanas.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/juegos.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
+<script src="assets/deseados.js?v=20261227"></script>
+<script src="assets/tgcomun.js?v=20261227"></script>
+<script src="assets/deseados-page.js?v=20261227"></script>
+</body>
+</html>
