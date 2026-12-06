@@ -10,7 +10,7 @@ La web abre un issue de GitHub con un bloque como este:
 
 La GitHub Action .github/workflows/peticiones.yml ejecuta este script, que:
   - mod:   busca el mod en Nexus Mods dentro del juego y lo añade al final de su lista;
-  - juego: busca el juego en Steam, saca ficha, fecha, estudio e ilustraciones y lo añade al carrusel;
+  - juego: busca el juego en Steam y, si no está, en PlayStation Store; saca ficha, fecha, estudio e ilustraciones y lo añade al carrusel;
   - eliminar: quita el juego del carrusel y borra sus imágenes (img/juegos). No toca la carpeta guias/.
 Después guarda data/juegos.js (y las imágenes), responde en el issue y lo cierra.
 
@@ -40,6 +40,9 @@ IMG = RAIZ / 'img' / 'juegos'
 UA = 'Tecnogames/1.0 (+https://maury3a.github.io/tecnogames/)'
 NEXUS_GQL = 'https://api.nexusmods.com/v2/graphql'
 STEAM_CDN = 'https://shared.akamai.steamstatic.com/store_item_assets/'
+PS_API = 'https://web.np.playstation.com/api/graphql/v1/op'
+PS_HASH = '4df6284f982e57bec70f23c77e2c219dc792eb19af7fb3d3a81767aa3f1958aa'
+PS_WEB = 'https://store.playstation.com/es-es/product/'
 
 PRUEBA = os.environ.get('IN_PRUEBA', '').lower() in ('true', '1', 'si', 'sí')
 LOG = []
@@ -379,17 +382,71 @@ def pedir_mod(juegos, juego_id, nombre):
     return 'Añadir mod: %s (%s)' % (entrada['nombre'], juego['titulo']), msg
 
 
+# ---------------------------------------------------------------- nombres
+
+ROMANOS = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10,
+           'xi': 11, 'xii': 12, 'xiii': 13, 'xiv': 14, 'xv': 15, 'xvi': 16}
+INV_ROMANOS = {v: k for k, v in ROMANOS.items()}
+
+
+def numeros(s):
+    """Números de una secuencia (2, II, 6, VI...) como enteros, para no confundir GTA V con GTA VI."""
+    out = set()
+    for t in norm(s).split():
+        if t.isdigit() and int(t) < 30:
+            out.add(int(t))
+        elif t in ROMANOS and t not in ('i', 'x', 'v'):
+            out.add(ROMANOS[t])
+        elif t in ('v', 'x') and len(norm(s).split()) > 1:
+            out.add(ROMANOS[t])
+    return out
+
+
+def variantes(nombre):
+    """El nombre tal cual y formas parecidas: siglas desplegadas y números en romano o en cifras."""
+    base = ' '.join(nombre.split())
+    v = [base]
+
+    def add(x):
+        if x and norm(x) not in [norm(y) for y in v]:
+            v.append(x)
+    exp = re.sub(r'\bgta\b', 'Grand Theft Auto', base, flags=re.I)
+    add(exp)
+    for t in list(v):
+        add(re.sub(r'\b(\d{1,2})\b', lambda m: INV_ROMANOS.get(int(m.group(1)), m.group(1)).upper(), t))
+        add(re.sub(r'\b(i{1,3}|iv|v|vi{1,3}|ix|x|xi{1,3}|xiv|xv|xvi)\b', lambda m: str(ROMANOS[m.group(1).lower()]), t, flags=re.I))
+    return v[:5]
+
+
+def puntuacion(candidato, nombre):
+    """Parecido entre el nombre buscado (o sus variantes) y el de un resultado; 0 si el número de la saga no coincide."""
+    nq, nc = numeros(nombre), numeros(candidato)
+    if nq and nq != nc:
+        return 0.0
+    p = max(parecido(candidato, v) for v in variantes(nombre))
+    if not nq and nc:
+        p -= 0.12  # 'Hades' antes que 'Hades II'
+    return p
+
+
 # ---------------------------------------------------------------- Steam
 
 def steam_buscar(nombre):
-    r = get_json('https://store.steampowered.com/api/storesearch/?' + urllib.parse.urlencode({'term': nombre, 'l': 'spanish', 'cc': 'ES'}))
-    items = [i for i in r.get('items') or [] if i.get('type', 'app') == 'app']
-    for i in items[:6]:
-        log('  steam candidato %.2f · %s (%s)' % (parecido(i['name'], nombre), i['name'], i['id']))
-    if not items:
-        return None
-    mejor = max(items[:8], key=lambda i: (parecido(i['name'], nombre), -items.index(i)))
-    return mejor if parecido(mejor['name'], nombre) >= 0.5 else None
+    for term in variantes(nombre):
+        try:
+            r = get_json('https://store.steampowered.com/api/storesearch/?' + urllib.parse.urlencode({'term': term, 'l': 'spanish', 'cc': 'ES'}))
+        except RuntimeError as e:
+            log('  steam no responde:', e)
+            return None
+        items = [i for i in r.get('items') or [] if i.get('type', 'app') == 'app']
+        for i in items[:6]:
+            log('  steam candidato %.2f · %s (%s) [%s]' % (puntuacion(i['name'], nombre), i['name'], i['id'], term))
+        if not items:
+            continue
+        mejor = max(items[:8], key=lambda i: (puntuacion(i['name'], nombre), -items.index(i)))
+        if puntuacion(mejor['name'], nombre) >= 0.5:
+            return mejor
+    return None
 
 
 def steam_ficha(appid):
@@ -418,6 +475,110 @@ def steam_assets(appid):
     return {
         'hero': [u for u in (url('library_hero_2x', 'library_hero'), vieja + 'library_hero.jpg') if u],
         'capsula': [u for u in (url('library_capsule_2x', 'library_capsule'), vieja + 'library_600x900_2x.jpg', vieja + 'library_600x900.jpg') if u],
+    }
+
+
+# ---------------------------------------------------------------- PlayStation Store
+
+EDICIONES = ('edition', 'edicion', 'bundle', 'pack', 'upgrade', 'deluxe', 'ultimate', 'premium', 'collection', 'coleccion', 'dlc', 'season', 'pase')
+TIPOS_JUEGO = ('FULL_GAME', 'PREMIUM_EDITION', 'GAME_BUNDLE', 'GAME', 'PSN_GAME', 'UNKNOWN')
+
+
+def ps_busqueda(termino, n=14):
+    v = {'countryCode': 'ES', 'languageCode': 'es', 'nextCursor': '', 'pageOffset': 0, 'pageSize': n, 'searchTerm': termino}
+    e = {'persistedQuery': {'version': 1, 'sha256Hash': PS_HASH}}
+    u = PS_API + '?' + urllib.parse.urlencode({'operationName': 'getSearchResults', 'variables': json.dumps(v), 'extensions': json.dumps(e)})
+    r = json.loads(http(u, headers={'Content-Type': 'application/json', 'x-apollo-operation-name': 'getSearchResults',
+                                    'x-psn-store-locale-override': 'es-ES', 'Accept': 'application/json'}, tries=2).decode('utf-8'))
+    return ((r.get('data') or {}).get('universalSearch') or {}).get('results') or []
+
+
+def ps_buscar(nombre):
+    """Mejor juego (no DLC ni suscripciones) de PlayStation Store para ese nombre, o None."""
+    for term in variantes(nombre):
+        try:
+            res = ps_busqueda(term)
+        except (RuntimeError, ValueError) as e:
+            log('  playstation no responde:', e)
+            return None
+        juegos = [x for x in res if x.get('storeDisplayClassification') in TIPOS_JUEGO and x.get('id') and x.get('name')]
+
+        def nota(x):
+            n = puntuacion(x['name'], nombre)
+            if any(w in norm(x['name']).split() for w in EDICIONES):
+                n -= 0.08  # 'Hades' antes que 'Hades: Deluxe Edition'
+            if x.get('storeDisplayClassification') != 'FULL_GAME':
+                n -= 0.02
+            return n
+        for x in juegos[:6]:
+            log('  playstation candidato %.2f · %s (%s) [%s]' % (nota(x), x['name'], x['id'], term))
+        if not juegos:
+            continue
+        mejor = max(juegos, key=lambda x: (nota(x), -juegos.index(x)))
+        if puntuacion(mejor['name'], nombre) >= 0.5:
+            return mejor
+    return None
+
+
+def ps_pagina(pid):
+    """Fecha, editora, géneros y descripción de la página del juego (si no se puede leer, devuelve lo que haya)."""
+    d = {}
+    try:
+        h = http(PS_WEB + urllib.parse.quote(pid), headers={'Accept': 'text/html', 'Accept-Language': 'es-ES,es;q=0.9'}, tries=2).decode('utf-8', 'replace')
+    except RuntimeError as e:
+        log('  no pude abrir la página de PlayStation:', e)
+        return d
+
+    def dq(clave):
+        m = re.search(r'data-qa="%s"[^>]*>(.*?)</(?:span|div|dd|p|a)>' % re.escape(clave), h, re.S)
+        return limpio(m.group(1)) if m else ''
+    d['fecha'] = dq('gameInfo#releaseInformation#releaseDate-value')
+    d['editor'] = dq('gameInfo#releaseInformation#publisher-value')
+    d['genero'] = dq('gameInfo#releaseInformation#genre-value')
+    d['plataforma'] = dq('gameInfo#releaseInformation#platform-value')
+    m = re.search(r'data-qa="mfe-game-overview#description"[^>]*>(.*?)</p>', h, re.S) or re.search(r'data-qa="mfe-game-overview#description"[^>]*>(.*?)</(?:div|span)>', h, re.S)
+    d['desc'] = limpio(m.group(1)) if m else ''
+    if not d['desc']:
+        m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]+)"', h) or re.search(r'<meta[^>]+property="og:description"[^>]+content="([^"]+)"', h)
+        d['desc'] = limpio(m.group(1)) if m else ''
+    return d
+
+
+def ps_imagenes(media):
+    """URLs de la ilustración grande y de la portada vertical, según el papel de cada imagen."""
+    def de(*roles, ancho):
+        out = []
+        for r in roles:
+            for m in media or []:
+                if m.get('role') == r and m.get('type') == 'IMAGE' and m.get('url'):
+                    out.append(m['url'] + ('&' if '?' in m['url'] else '?') + 'w=%d' % ancho)
+        return out
+    hero = de('BACKGROUND', 'SIXTEEN_BY_NINE_BANNER', 'EDITION_KEY_ART', 'SCREENSHOT', 'FOUR_BY_THREE_BANNER', ancho=1920)
+    capsula = de('PORTRAIT_BANNER', 'GAMEHUB_COVER_ART', 'FOUR_BY_THREE_BANNER', ancho=700)
+    return {'hero': hero, 'capsula': capsula}
+
+
+def ps_futuro(txt):
+    m = re.match(r'^(\d{1,2})/(\d{1,2})/(\d{4})$', (txt or '').strip())
+    if not m:
+        return False
+    return (int(m.group(3)), int(m.group(2)), int(m.group(1))) > (time.gmtime().tm_year, time.gmtime().tm_mon, time.gmtime().tm_mday)
+
+
+def ps_datos(x):
+    """Datos comunes (los mismos que saco de Steam) a partir de un resultado de PlayStation Store."""
+    pg = ps_pagina(x['id'])
+    titulo = limpio(x['name']).replace('™', '').replace('®', '').strip()
+    corto, largo, anio = fecha(re.sub(r'^(\d{1,2})/(\d{1,2})/(\d{4})$', lambda m: '%d %s %s' % (int(m.group(1)), NOMBRES[int(m.group(2)) - 1] if 1 <= int(m.group(2)) <= 12 else '', m.group(3)), pg.get('fecha', '')))
+    pubs = [pg['editor']] if pg.get('editor') else []
+    generos = [limpio(t) for t in re.split(r'[,/]', pg.get('genero', '')) if limpio(t)][:3]
+    plat = [t for t in (x.get('platforms') or []) if t] or [t for t in re.split(r'[,/]', pg.get('plataforma', '')) if t.strip()]
+    return {
+        'titulo': titulo, 'corto': corto, 'largo': largo, 'anio': anio, 'devs': [], 'pubs': pubs, 'generos': generos,
+        'plataformas': [y.strip() for y in plat] or ['PlayStation'], 'desc': pg.get('desc') or '',
+        'proximo': ps_futuro(pg.get('fecha', '')),
+        'imagenes': ps_imagenes(x.get('media')), 'fuente': 'PlayStation Store', 'clave': 'playstation', 'valor': x['id'],
+        'nota_plat': 'puede que también esté en otras plataformas',
     }
 
 
@@ -479,38 +640,11 @@ def tinte(im):
     return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
 
 
-def pedir_juego(juegos, nombre):
-    if any(norm(g.get('pedido') or '') == norm(nombre) or norm(g['titulo']) == norm(nombre) for g in juegos):
-        return None, '«%s» ya estaba en Tecnogames.' % nombre
-    s = steam_buscar(nombre)
-    ficha = steam_ficha(s['id']) if s else None
-    if not ficha:
-        g = {'id': slug(nombre), 'titulo': nombre, 'sub': '', 'fecha': '', 'generos': '',
-             'desc': 'Ficha pendiente: no he encontrado este juego en Steam.',
-             'ficha': [['Estado', 'Ficha pendiente de completar']], 'escena': 'hub', 'color': '#14182a',
-             'pedido': nombre, 'mods': []}
-        ids = {x['id'] for x in juegos}
-        while g['id'] in ids:
-            g['id'] += '-2'
-        juegos.insert(0, g)
-        return ('Añadir juego: %s (ficha pendiente)' % nombre,
-                'No he encontrado «%s» en Steam. Lo he añadido al carrusel con una ficha provisional; '
-                'pídeme en el chat que la complete.' % nombre)
-
+def steam_datos(s, ficha):
+    """Datos comunes a partir de la ficha de Steam."""
     appid = int(ficha.get('steam_appid') or s['id'])
-    if any(g.get('steam') == appid for g in juegos):
-        return None, '«%s» ya estaba en Tecnogames.' % ficha['name']
     titulo = limpio(ficha['name']).replace('™', '').replace('®', '').strip()
-    ids = {x['id'] for x in juegos}
-    gid = slug(titulo)
-    while gid in ids:
-        gid += '-2'
-
     corto, largo, anio = fecha((ficha.get('release_date') or {}).get('date', ''))
-    if (ficha.get('release_date') or {}).get('coming_soon'):
-        largo = (largo or 'Por anunciar') + ' (aún no ha salido)'
-    devs = [limpio(x) for x in ficha.get('developers') or []][:2]
-    pubs = [limpio(x) for x in ficha.get('publishers') or []][:2]
     generos = [limpio(x.get('description')) for x in ficha.get('genres') or [] if x.get('description')]
     generos = [x for x in generos if norm(x) not in ('indie', 'acceso anticipado', 'early access', 'free to play')][:3] or generos[:2]
     plat = ['PC (Steam)']
@@ -518,12 +652,63 @@ def pedir_juego(juegos, nombre):
         plat.append('Mac')
     if (ficha.get('platforms') or {}).get('linux'):
         plat.append('Linux')
+    a = steam_assets(appid)
+    return {
+        'titulo': titulo, 'corto': corto, 'largo': largo, 'anio': anio,
+        'devs': [limpio(x) for x in ficha.get('developers') or []][:2],
+        'pubs': [limpio(x) for x in ficha.get('publishers') or []][:2],
+        'generos': generos, 'plataformas': plat, 'desc': limpio(ficha.get('short_description'), 420),
+        'proximo': bool((ficha.get('release_date') or {}).get('coming_soon')),
+        'imagenes': {'hero': a['hero'] + ([ficha['background_raw']] if ficha.get('background_raw') else []), 'capsula': a['capsula']},
+        'fuente': 'Steam', 'clave': 'steam', 'valor': appid,
+        'nota_plat': 'puede que también esté en consolas',
+    }
 
+
+def pedir_juego(juegos, nombre):
+    if any(norm(g.get('pedido') or '') == norm(nombre) or norm(g['titulo']) == norm(nombre) for g in juegos):
+        return None, '«%s» ya estaba en Tecnogames.' % nombre
+    # 1) Steam, por defecto; 2) si no está, PlayStation Store
+    d = None
+    s = steam_buscar(nombre)
+    ficha = steam_ficha(s['id']) if s else None
+    if ficha:
+        d = steam_datos(s, ficha)
+    else:
+        log('  no está en Steam; pruebo en PlayStation Store')
+        x = ps_buscar(nombre)
+        if x:
+            d = ps_datos(x)
+    if not d:
+        g = {'id': slug(nombre), 'titulo': nombre, 'sub': '', 'fecha': '', 'generos': '',
+             'desc': 'Ficha pendiente: no he encontrado este juego en Steam ni en PlayStation Store.',
+             'ficha': [['Estado', 'Ficha pendiente de completar']], 'escena': 'hub', 'color': '#14182a',
+             'pedido': nombre, 'mods': []}
+        ids = {x['id'] for x in juegos}
+        while g['id'] in ids:
+            g['id'] += '-2'
+        juegos.insert(0, g)
+        return ('Añadir juego: %s (ficha pendiente)' % nombre,
+                'No he encontrado «%s» ni en Steam ni en PlayStation Store. Lo he añadido al carrusel con una ficha provisional; '
+                'pídeme en el chat que la complete.' % nombre)
+
+    if any(g.get(d['clave']) == d['valor'] for g in juegos):
+        return None, '«%s» ya estaba en Tecnogames.' % d['titulo']
+    titulo = d['titulo']
+    ids = {x['id'] for x in juegos}
+    gid = slug(titulo)
+    while gid in ids:
+        gid += '-2'
+
+    largo = d['largo']
+    if d['proximo']:
+        largo = (largo or 'Por anunciar') + ' (aún no ha salido)'
+    devs, pubs, generos = d['devs'], d['pubs'], d['generos']
     sub = y_lista(devs)
     if pubs and set(pubs) != set(devs):
-        sub += ' · ' + y_lista(pubs)
-    if anio:
-        sub += ' (%s)' % anio
+        sub += (' · ' if sub else '') + y_lista(pubs)
+    if d['anio']:
+        sub += ' (%s)' % d['anio']
     filas = [['Lanzamiento', largo or 'Por anunciar']]
     if devs and pubs and set(devs) == set(pubs):
         filas.append(['Desarrolla y edita', y_lista(devs)])
@@ -534,17 +719,14 @@ def pedir_juego(juegos, nombre):
             filas.append(['Edita', y_lista(pubs)])
     if generos:
         filas.append(['Género', y_lista(generos)])
-    filas.append(['Plataformas', y_lista(plat) + '; puede que también esté en consolas'])
-    filas.append(['Ficha', 'Creada automáticamente con los datos de Steam'])
+    filas.append(['Plataformas', y_lista(d['plataformas']) + '; ' + d['nota_plat']])
+    filas.append(['Ficha', 'Creada automáticamente con los datos de %s' % d['fuente']])
 
-    g = {'id': gid, 'titulo': titulo, 'sub': sub, 'fecha': corto or '', 'generos': ', '.join(generos),
-         'desc': limpio(ficha.get('short_description'), 420), 'ficha': filas}
+    g = {'id': gid, 'titulo': titulo, 'sub': sub, 'fecha': d['corto'] or '', 'generos': ', '.join(generos),
+         'desc': d['desc'], 'ficha': filas}
 
-    a = steam_assets(appid)
-    hero = bajar_imagen(a['hero'])
-    if hero is None and ficha.get('background_raw'):
-        hero = bajar_imagen([ficha['background_raw']])
-    capsula = bajar_imagen(a['capsula'])
+    hero = bajar_imagen(d['imagenes']['hero'])
+    capsula = bajar_imagen(d['imagenes']['capsula'])
     if hero is not None:
         if hero.height > 1000:
             hero = hero.resize((round(hero.width * 1000 / hero.height), 1000))
@@ -571,14 +753,16 @@ def pedir_juego(juegos, nombre):
             y0 = max(0, (h - nh) // 2)
             im = im.crop((0, y0, w, y0 + nh))
         if not PRUEBA:
+            IMG.mkdir(parents=True, exist_ok=True)
             im.resize((300, 400)).save(IMG / ('%s-mini.jpg' % gid), quality=84, optimize=True, progressive=True)
         g['mini'] = 'img/juegos/%s-mini.jpg' % gid
-    g['steam'] = appid
+    g[d['clave']] = d['valor']
     g['pedido'] = nombre
     g['mods'] = []
     juegos.insert(0, g)
     log('  ficha:', json.dumps(g, ensure_ascii=False)[:900])
-    msg = 'Añadido al carrusel: **%s** (%s). Ficha, fecha, estudio e imágenes sacados de su página de Steam.' % (titulo, g['fecha'] or 'sin fecha')
+    msg = 'Añadido al carrusel: **%s** (%s). Ficha, fecha, estudio e imágenes sacados de %s.' % (
+        titulo, g['fecha'] or 'sin fecha', 'su página de Steam' if d['clave'] == 'steam' else 'PlayStation Store (no estaba en Steam)')
     return 'Añadir juego: %s' % titulo, msg
 
 
