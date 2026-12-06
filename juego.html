@@ -16,6 +16,7 @@
   <symbol id="i-mods" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.7-.7-2.5z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.4 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
 </svg>
@@ -23,18 +24,19 @@
 <div class="bg" aria-hidden="true"><div class="amb" id="amb"></div><div class="art" id="art"></div><div class="shade"></div><div class="grain"></div></div>
 
 <nav class="rail" aria-label="Secciones">
-  <a class="logo" href="./" aria-label="Tecnogames, inicio"><img src="assets/logo.svg" alt="" width="34" height="34"></a>
-  <a class="rb" href="./" title="Todos los juegos"><svg class="i"><use href="#i-home"/></svg><span class="sr">Todos los juegos</span></a>
-  <a class="rb" href="./?f=guia" title="Juegos con guía"><svg class="i"><use href="#i-book"/></svg><span class="sr">Juegos con guía</span></a>
-  <a class="rb" href="./?f=mods" title="Juegos con mods apuntados"><svg class="i"><use href="#i-mods"/></svg><span class="sr">Juegos con mods apuntados</span></a>
-  <a class="rb" href="./?f=fav" title="Favoritos"><svg class="i"><use href="#i-heart"/></svg><span class="sr">Favoritos</span></a>
+  <a class="logo" href="./" aria-label="Tecnogames, inicio"><img src="assets/logo.svg" alt="" width="34" height="34"><span class="wm" aria-hidden="true">Tecno<b>games</b></span></a>
+  <a class="rb" href="./" title="Todos los juegos"><svg class="i"><use href="#i-home"/></svg><span class="lb">Todos los juegos</span></a>
+  <a class="rb" href="./?f=guia" title="Juegos con guía"><svg class="i"><use href="#i-book"/></svg><span class="lb">Con guía</span></a>
+  <a class="rb" href="./?f=mods" title="Juegos con mods apuntados"><svg class="i"><use href="#i-mods"/></svg><span class="lb">Con mods</span></a>
+  <a class="rb" href="./?f=fav" title="Favoritos"><svg class="i"><use href="#i-heart"/></svg><span class="lb">Favoritos</span></a>
+  <button class="rb add" id="r-add" type="button" title="Añadir juego"><svg class="i"><use href="#i-plus"/></svg><span class="lb">Añadir juego</span></button>
 </nav>
 
 <div class="main">
   <header class="top">
     <a class="back glass" href="./"><svg class="i"><use href="#i-back"/></svg>Juegos</a>
     <span class="sp"></span>
-    <a class="brand glass" href="./" aria-label="Tecnogames, inicio"><img src="assets/logo.svg" alt="" width="30" height="30"><span class="wm" aria-hidden="true">Tecno<b>games</b></span></a>
+    <a class="brand glass m-only" href="./" aria-label="Tecnogames, inicio"><img src="assets/logo.svg" alt="" width="30" height="30"><span class="wm" aria-hidden="true">Tecno<b>games</b></span></a>
   </header>
 
   <main id="contenido">
@@ -66,7 +68,10 @@
             <h2>Listado de mods</h2>
             <p class="lead">Los mods que uso en este juego, en el orden en que los instalo, con el enlace a la página de cada uno.</p>
           </div>
-          <button class="copy" id="copy" type="button" hidden><svg class="i"><use href="#i-copy"/></svg>Copiar lista</button>
+          <div class="mbtn">
+            <button class="btn pri sm" id="add-mod" type="button"><svg class="i"><use href="#i-plus"/></svg>Añadir mod</button>
+            <button class="copy" id="copy" type="button" hidden><svg class="i"><use href="#i-copy"/></svg>Copiar lista</button>
+          </div>
         </div>
         <ol class="mods" id="m-list"></ol>
         <p class="empty" id="m-empty" hidden>Todavía no hay mods en esta lista.</p>
@@ -80,6 +85,7 @@
 
 <script src="data/juegos.js"></script>
 <script src="assets/scenes.js"></script>
+<script src="assets/peticiones.js"></script>
 <script src="assets/juego.js"></script>
 </body>
 </html>

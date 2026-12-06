@@ -6,6 +6,7 @@ Guías de videojuegos en español y listados de mods de cada juego, pensados par
 
 | Juego | Guía | Ficha |
 |---|---|---|
+| The Witcher 3: Wild Hunt | — | `juego.html?j=the-witcher-3` |
 | Final Fantasy Resonance | — | `juego.html?j=final-fantasy-resonance` |
 | Dragon Quest XI S | En preparación | `juego.html?j=dragon-quest-xi` |
 | Trails in the Sky 2nd Chapter | — | `juego.html?j=trails-in-the-sky-2nd` |
@@ -14,39 +15,50 @@ Guías de videojuegos en español y listados de mods de cada juego, pensados par
 | Star Ocean (Super Famicom) | `guias/star-ocean/` | `juego.html?j=star-ocean` |
 | Digimon Story Time Stranger | En preparación | `juego.html?j=digimon-story-time-stranger` |
 
+Los juegos que se añadan desde la web aparecen al principio del carrusel.
+
 ## Estructura
 
 - `index.html`: portada con el juego destacado y el carrusel de juegos.
 - `juego.html?j=<id>`: ficha de cada juego con sus apartados «Ficha» y «Listado de mods» (`#mods` abre directamente el listado).
-- `data/juegos.js`: datos de todos los juegos (textos, imágenes, color, enlace de Steam y mods).
+- `data/juegos.js`: datos de todos los juegos (textos, imágenes, color, enlaces de Steam y Nexus Mods, y mods). Es JSON dentro de `window.TG_JUEGOS = [...]`.
 - `img/juegos/`: ilustración grande (`<id>.jpg`) y miniatura del carrusel (`<id>-mini.jpg`) de cada juego.
 - `assets/home.css`, `assets/home.js`, `assets/juego.js`: portada y fichas.
+- `assets/peticiones.js`: ventanas «Añadir juego» y «Añadir mod».
+- `.github/workflows/peticiones.yml` y `.github/scripts/peticiones.py`: la automatización que atiende esas peticiones.
 - `assets/tg.css`, `assets/guide.js`: maqueta de las guías (amarillo y blanco), índice lateral, progreso, buscador, teclado y mando.
 - `assets/scenes.js`: ilustraciones originales en SVG.
 - `guias/<juego>/index.html`: cada guía. Cada capítulo es una `<section class="ch">` y cada paso un `<h3 id="…">`.
 - La web se publica con GitHub Pages desde la rama `main` (carpeta raíz).
 
-## Añadir un juego
+## Añadir un juego o un mod desde la web
 
-1. Añade un objeto a `data/juegos.js` con un `id` nuevo.
-2. Sube su ilustración a `img/juegos/<id>.jpg` y la miniatura vertical (3:4) a `img/juegos/<id>-mini.jpg`.
+- **Añadir juego**: el botón `+` de la barra lateral o la última casilla del carrusel. Se escribe el nombre del juego.
+- **Añadir mod**: en la ficha de cada juego, apartado «Listado de mods», botón «Añadir mod». Se pega el nombre del mod.
 
-## Apuntar mods
+Al confirmar se abre GitHub con la petición ya escrita (un issue). Al pulsar el botón verde para crearla, la Action `Peticiones de Tecnogames`:
 
-En `data/juegos.js`, dentro del juego, añade cada mod al array `mods` en el orden en que se instala:
+- para un mod, lo busca en Nexus Mods dentro de ese juego y lo apunta al final de la lista con su enlace, versión, autor y resumen;
+- para un juego, lo busca en Steam y crea su ficha (fecha, estudio, editora, género y descripción) con la ilustración grande y la miniatura de su página de Steam.
 
-```js
-mods: [
-  { nombre: "Nombre del mod", url: "https://www.nexusmods.com/...", version: "1.2", nota: "Para qué lo uso", requiere: ["Otro mod"] }
-]
+Después guarda los cambios, contesta en el issue con lo que ha hecho y lo cierra. La web se actualiza sola en un par de minutos; mientras tanto la petición aparece como «Preparando…» o «Buscando…». Solo se atienden los issues del dueño del repositorio.
+
+Para probarla sin guardar nada: pestaña Actions → «Peticiones de Tecnogames» → «Run workflow», con «Solo probar» marcado.
+
+## Editar los datos a mano
+
+`data/juegos.js` tiene que seguir siendo JSON válido (comillas dobles y sin coma tras el último elemento). Un mod:
+
+```json
+{ "nombre": "Nombre del mod", "url": "https://www.nexusmods.com/...", "version": "1.2", "nota": "Para qué lo uso", "requiere": ["Otro mod"] }
 ```
 
-Solo `nombre` y `url` son obligatorios. La ficha muestra el número de mods, la web de origen (Nexus Mods, Steam Workshop, GitHub…) y un botón para copiar la lista entera con sus enlaces.
+Solo `nombre` y `url` son obligatorios. El orden de la lista es el orden de instalación. La ficha muestra el número de mods, la web de origen (Nexus Mods, Steam Workshop, GitHub…) y un botón para copiar la lista entera con sus enlaces.
 
 ## Controles
 
-- Portada: `←` `→` o la cruceta cambian de juego, `Enter` o `A` abre el botón principal, `M`, `X` o `Y` abren el listado de mods y `/` el buscador.
-- Ficha: `←` `→` cambian entre «Ficha» y «Listado de mods», `Esc` o `B` vuelven a la portada.
+- Portada: `←` `→` o la cruceta cambian de juego, `Enter` o `A` abre el botón principal, `M`, `X` o `Y` abren el listado de mods, `/` el buscador y `Select` añade un juego.
+- Ficha: `←` `→` cambian entre «Ficha» y «Listado de mods», `Y` añade un mod y `Esc` o `B` vuelven a la portada (o cierran la ventana de añadir).
 - Guía: `←` `→` cambian de capítulo, `/` abre el buscador y `M` el índice. Con mando, `L1` `R1` cambian de capítulo, `Start` abre el índice, `Select` el buscador y la cruceta desplaza el texto.
 
 ## Añadir capturas propias a la guía de Star Ocean
