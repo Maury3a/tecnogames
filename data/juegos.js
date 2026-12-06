@@ -6,21 +6,6 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
-    "id": "https-store-playstation-com-es-es-concept-10000730",
-    "titulo": "https://store.playstation.com/es-es/concept/10000730",
-    "sub": "",
-    "fecha": "",
-    "generos": "",
-    "desc": "Ficha pendiente: no he encontrado este juego en Steam.",
-    "ficha": [
-      ["Estado", "Ficha pendiente de completar"]
-    ],
-    "escena": "hub",
-    "color": "#14182a",
-    "pedido": "https://store.playstation.com/es-es/concept/10000730",
-    "mods": []
-  },
-  {
     "id": "dragon-quest-vii-reimagined",
     "titulo": "DRAGON QUEST VII Reimagined",
     "sub": "Square Enix y HEXADRIVE Inc. · Square Enix (2026)",
