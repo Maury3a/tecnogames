@@ -22,7 +22,7 @@
       if (l.trim()) out.push('<p>' + l + '</p>');
     });
     if (lista) out.push('</ul>');
-    return out.join('').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    return out.join('').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<i>$1</i>').replace(/\*/g, '').replace(/(https?:\/\/[^\s<)"]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
   }
 
   /* guías que se le pasan al modelo: primero en español, luego las más largas */
@@ -37,7 +37,7 @@
 
   function prompt(j, q, hist, guias, conBusqueda) {
     var s = 'Eres Tecnobot, el asistente de la web Tecnogames. Respondes preguntas sobre el videojuego «' + j.titulo + '»' + (j.sub ? ' (' + j.sub + ')' : '') + '.\n' +
-      'Reglas: responde siempre en español, claro y directo, con listas cortas cuando ayude. No inventes: si no encuentras el dato, dilo. ' +
+      'Reglas: responde siempre en español, claro y directo, con listas cortas cuando ayude. No te presentes ni saludes: ve directo a la respuesta. No inventes: si no encuentras el dato, dilo. ' +
       'No cuentes partes de la historia que la pregunta no pida (sin destripes). Si la respuesta depende de la versión o del parche, avísalo. ' +
       'No añadas lista de fuentes al final: la web ya las muestra.\n';
     if (conBusqueda) s += 'Busca en internet en varias fuentes (guías, wikis, foros, páginas oficiales) antes de responder.\n';
