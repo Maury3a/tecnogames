@@ -1,0 +1,434 @@
+/* Tecnogames, calendario de estrenos de videojuegos y películas.
+   Los datos salen de data/estrenos.js (window.TG_ESTRENOS). Para añadir o quitar se abre un issue de GitHub
+   con la petición escrita y la Action .github/workflows/peticiones.yml la procesa (IGDB/Steam/PlayStation para
+   los juegos, Filmaffinity para las películas). Mientras tanto la petición queda «buscando…» en este aparato. */
+(function () {
+  'use strict';
+  var REPO = 'Maury3a/tecnogames';
+  var KEY = 'tg:pendE';
+  var MAX_PEND = 60 * 60 * 1000;
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var DIAS_CORTOS = ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+  var FUENTES = { 'IGDB': 'IGDB', 'Steam': 'Steam', 'PlayStation Store': 'PlayStation Store', 'Filmaffinity': 'Filmaffinity' };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function ico(n, c) { return '<svg class="i' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDe(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function partes(f) { var a = f.split('-'); return { y: +a[0], m: +a[1], d: +a[2] }; }
+  function utc(f) { var p = partes(f); return Date.UTC(p.y, p.m - 1, p.d); }
+
+  var HOY = isoDe(new Date());
+  function diasHasta(f) { return Math.round((utc(f) - utc(HOY)) / 864e5); }
+
+  var items = (window.TG_ESTRENOS || []).filter(function (e) { return e && e.id && e.titulo; });
+  var filtro = 'todo';
+  var orden = 'recientes';
+  var sel = null;
+  var diaSel = null;
+  var vista = { y: +HOY.slice(0, 4), m: +HOY.slice(5, 7) - 1 };
+  var confirmar = null;
+
+  /* ---------- peticiones pendientes (solo en este aparato) ---------- */
+  function leerPend() {
+    var l = [];
+    try { l = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) {}
+    var ahora = Date.now();
+    return l.filter(function (p) { return p && p.tipo && (p.nombre || p.id) && ahora - (p.t || 0) < MAX_PEND; });
+  }
+  function guardarPend(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+  function resuelta(p) {
+    if (p.tipo === 'estreno-eliminar') return !items.some(function (e) { return e.id === p.id; });
+    var t = p.tipo === 'estreno-juego' ? 'juego' : 'pelicula';
+    return items.some(function (e) { return e.tipo === t && (norm(e.pedido) === norm(p.nombre) || norm(e.titulo) === norm(p.nombre)); });
+  }
+  function limpiarPend() {
+    var l = leerPend(), quedan = l.filter(function (p) { return !resuelta(p); });
+    if (quedan.length !== l.length) guardarPend(quedan);
+    return quedan;
+  }
+  function descartarPend(tt) { guardarPend(leerPend().filter(function (x) { return x.t !== tt; })); }
+  function ocultos() {
+    var o = {};
+    leerPend().forEach(function (p) { if (p.tipo === 'estreno-eliminar') o[p.id] = 1; });
+    return o;
+  }
+  var vigilando = false;
+  function vigilar() {
+    if (vigilando || !leerPend().length) return;
+    vigilando = true;
+    var inicio = Date.now();
+    var paso = function () {
+      if (!leerPend().length || Date.now() - inicio > 20 * 60 * 1000) { vigilando = false; return; }
+      fetch('data/estrenos.js', { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (t) {
+        var i = t.indexOf('[', t.indexOf('TG_ESTRENOS')), j = t.lastIndexOf(']');
+        var lista = JSON.parse(t.slice(i, j + 1));
+        var ant = items; items = lista;
+        var hay = leerPend().some(resuelta);
+        items = ant;
+        if (hay) location.reload(); else setTimeout(paso, 30000);
+      }).catch(function () { setTimeout(paso, 30000); });
+    };
+    setTimeout(paso, 20000);
+  }
+
+  /* ---------- datos derivados ---------- */
+  function visibles() {
+    var oc = ocultos();
+    return items.filter(function (e) { return !oc[e.id] && (filtro === 'todo' || e.tipo === filtro); });
+  }
+  function conDia(e) { return e.fecha && e.precision === 'dia'; }
+  function ordenar(lista) {
+    var a = lista.slice();
+    var sinFecha = function (e) { return !e.fecha; };
+    a.sort(function (x, y) {
+      if (sinFecha(x) !== sinFecha(y)) return sinFecha(x) ? 1 : -1;
+      if (sinFecha(x)) return 0;
+      if (orden === 'proximos') {
+        var fx = x.fecha >= HOY, fy = y.fecha >= HOY;
+        if (fx !== fy) return fx ? -1 : 1;
+        return fx ? (x.fecha < y.fecha ? -1 : x.fecha > y.fecha ? 1 : 0) : (x.fecha < y.fecha ? 1 : x.fecha > y.fecha ? -1 : 0);
+      }
+      return x.fecha < y.fecha ? 1 : x.fecha > y.fecha ? -1 : 0;
+    });
+    return a;
+  }
+  function porDia() {
+    var m = {};
+    visibles().forEach(function (e) { if (conDia(e)) (m[e.fecha] = m[e.fecha] || []).push(e); });
+    return m;
+  }
+  function buscar(id) { return items.filter(function (e) { return e.id === id; })[0] || null; }
+  function proximo() {
+    var f = visibles().filter(function (e) { return conDia(e) && e.fecha >= HOY; });
+    f.sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; });
+    return f[0] || null;
+  }
+  function fechaCorta(e) {
+    if (!e.fecha || e.precision === 'tbd') return 'Por anunciar';
+    var p = partes(e.fecha);
+    if (e.precision === 'dia') return p.d + ' ' + CORTOS[p.m - 1] + (p.y !== +HOY.slice(0, 4) ? ' ' + p.y : '');
+    if (e.precision === 'mes') return CORTOS[p.m - 1] + ' ' + p.y;
+    if (e.precision === 'trim') return 'T' + (Math.floor((p.m - 1) / 3) + 1) + ' ' + p.y;
+    return String(p.y);
+  }
+  function fechaLarga(e) {
+    if (!e.fecha || e.precision === 'tbd') return 'Por anunciar';
+    if (e.precision === 'dia') {
+      var p = partes(e.fecha), d = new Date(p.y, p.m - 1, p.d);
+      var s = DIAS_SEM[d.getDay()] + ', ' + p.d + ' de ' + MESES[p.m - 1] + ' de ' + p.y;
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    return (e.fechaTxt || fechaCorta(e)).replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  function estado(e) {
+    if (!e.fecha || e.precision === 'tbd') return 'tbd';
+    return e.fecha <= HOY ? 'ya' : 'fut';
+  }
+  function fila(e, k) { var r = (e.ficha || []).filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : ''; }
+  function meta(e) {
+    if (e.tipo === 'juego') return (e.plataformas || []).slice(0, 4).join(' / ') || 'Videojuego';
+    var m = ['Cine'], d = fila(e, 'Duración'), g = (e.generos || [])[0];
+    if (d) m.push(d.replace(/\.$/, ''));
+    if (g) m.push(g);
+    return m.join(' / ');
+  }
+
+  /* ---------- pintado ---------- */
+  function pintarMeses() {
+    $('#y-n').textContent = vista.y;
+    var tengo = {};
+    visibles().forEach(function (e) { if (e.fecha && e.precision !== 'tbd') { var p = partes(e.fecha); if (p.y === vista.y) tengo[p.m - 1] = 1; } });
+    $('#mtabs').innerHTML = MESES.map(function (n, i) {
+      return '<button type="button" class="mt' + (i === vista.m ? ' on' : '') + (tengo[i] ? ' has' : '') + '" role="tab" aria-selected="' + (i === vista.m) + '" data-m="' + i + '">' + n + '</button>';
+    }).join('');
+    var tabs = $('#mtabs'), on = $('.mt.on', tabs);
+    if (on) tabs.scrollLeft = on.offsetLeft - tabs.clientWidth / 2 + on.offsetWidth / 2;
+  }
+  function pintarDias() {
+    var cont = $('#dias'), mapa = porDia();
+    var n = new Date(vista.y, vista.m + 1, 0).getDate(), h = '';
+    for (var d = 1; d <= n; d++) {
+      var f = vista.y + '-' + p2(vista.m + 1) + '-' + p2(d);
+      var ev = mapa[f] || [], wd = new Date(vista.y, vista.m, d).getDay();
+      var c = ev[0] && (ev[0].mini || ev[0].img);
+      var cls = 'dy' + (ev.length ? ' ev' : '') + (c ? ' cv' : '') + (f === HOY ? ' hoy' : '') + (f === diaSel ? ' on' : '');
+      var lbl = d + ' de ' + MESES[vista.m] + (ev.length ? ': ' + ev.map(function (e) { return e.titulo; }).join(', ') : '');
+      h += '<button type="button" class="' + cls + '" data-f="' + f + '" aria-label="' + esc(lbl) + '"' + (f === diaSel ? ' aria-pressed="true"' : '') + '>' +
+        '<span class="n"' + (c ? ' style="background-image:url(\'' + esc(c) + '\')"' : '') + '>' + (c ? '<b>' + d + '</b>' : d) +
+        (ev.length > 1 ? '<span class="mas">+' + (ev.length - 1) + '</span>' : '') + '</span>' +
+        '<span class="w">' + DIAS_CORTOS[wd] + '</span></button>';
+    }
+    cont.innerHTML = h;
+    var on = $('.dy.on', cont);
+    if (on) cont.scrollLeft = on.offsetLeft - cont.clientWidth / 2 + on.offsetWidth / 2;
+    else if (vista.y === +HOY.slice(0, 4) && vista.m === +HOY.slice(5, 7) - 1) {
+      var hoy = $('.dy.hoy', cont);
+      if (hoy) cont.scrollLeft = hoy.offsetLeft - cont.clientWidth / 2 + hoy.offsetWidth / 2;
+    } else cont.scrollLeft = 0;
+  }
+
+  function cuentaAtras(e) {
+    if (!e.fecha || e.precision === 'tbd') return '';
+    if (e.precision !== 'dia') return e.fecha <= HOY ? '<span class="cd ya">Ya disponible</span>' : '';
+    var d = diasHasta(e.fecha);
+    if (d < 0) return '<span class="cd ya">' + (e.tipo === 'juego' ? 'Ya disponible' : 'Ya estrenada') + '</span>';
+    if (d === 0) return '<span class="cd">¡Hoy!</span>';
+    if (d === 1) return '<span class="cd">Mañana</span>';
+    return '<span class="cd">Faltan ' + d + ' días</span>';
+  }
+
+  function pintarDetalle() {
+    var cont = $('#det'), e = sel && buscar(sel);
+    if (e && !visibles().some(function (x) { return x.id === e.id; })) e = null;
+    if (!e) {
+      var sig = proximo();
+      cont.innerHTML = '<div class="vacio"><div><b>' + (diaSel ? 'Sin estrenos este día' : items.length ? 'Elige un estreno' : 'Todavía no hay estrenos') + '</b>' +
+        (diaSel ? 'Pulsa un día con portada o elige uno de la lista.' : items.length ? 'Pulsa un día con portada o un estreno de la lista.' : 'Añade un videojuego o una película y aparecerá aquí con su portada, sinopsis y tráiler.') + '</div>' +
+        '<div class="acts">' + (sig && diaSel ? '<button type="button" class="b pri" data-go="' + esc(sig.id) + '">Ir al próximo estreno</button>' : '') +
+        '<button type="button" class="b gh" data-add="1">' + ico('plus') + 'Añadir estreno</button></div></div>';
+      return;
+    }
+    var ac = e.tipo === 'juego' ? '#ffcc00' : '#ff8a3d';
+    var pic = e.img || e.mini;
+    var h = '<article class="det" style="--ac:' + ac + '">';
+    h += '<div class="stage">' + (pic ? '<div class="bl" style="background-image:url(\'' + esc(pic) + '\')"></div><img class="cv" src="' + esc(pic) + '" alt="Portada de ' + esc(e.titulo) + '">' :
+      '<div class="ph">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + '</div>') +
+      '<span class="tg">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + (e.tipo === 'juego' ? 'Videojuego' : 'Película') + '</span>' + cuentaAtras(e) + '</div>';
+    h += '<div class="dbody">';
+    var mismos = e.fecha && e.precision === 'dia' ? (porDia()[e.fecha] || []) : [];
+    if (mismos.length > 1) {
+      h += '<p class="mismo">Ese día también:' + mismos.map(function (x) { return '<button type="button" class="' + (x.id === e.id ? 'on' : '') + '" data-go="' + esc(x.id) + '">' + esc(x.titulo) + '</button>'; }).join('') + '</p>';
+    }
+    h += '<h3>' + esc(e.titulo) + '</h3>';
+    h += '<p class="fch">' + ico('cal') + esc(fechaLarga(e)) + '</p>';
+    var chips = (e.generos || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('');
+    if (e.nota) chips += '<li class="nota">' + ico('star') + esc(e.nota) + ' en Filmaffinity</li>';
+    if (chips) h += '<ul class="chips">' + chips + '</ul>';
+    var filas = (e.ficha || []).filter(function (r) { return ['Datos de', 'Lanzamiento', 'Estreno en cines (España)', 'Género'].indexOf(r[0]) < 0; });
+    if (filas.length) h += '<dl class="fich">' + filas.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
+    if (e.sinopsis) h += '<p class="sin">' + esc(e.sinopsis) + '</p>';
+    h += '<div class="acts"><button type="button" class="b pri" data-tv="' + esc(e.id) + '">' + ico('play') + (e.trailer ? 'Ver tráiler' : 'Buscar tráiler') + '</button>';
+    if (e.enlace) h += '<a class="b gh" href="' + esc(e.enlace) + '" target="_blank" rel="noopener">' + ico('out') + 'Ficha en ' + esc(FUENTES[e.fuente] || e.fuente || 'la web') + '</a>';
+    h += '<button type="button" class="b dng' + (confirmar === e.id ? ' ask' : '') + '" data-del="' + esc(e.id) + '">' + ico('trash') + (confirmar === e.id ? '¿Seguro? Pulsa otra vez' : 'Quitar') + '</button></div>';
+    h += '</div></article>';
+    cont.innerHTML = h;
+  }
+
+  function itemHTML(e) {
+    var st = estado(e), d = e.fecha && e.precision === 'dia' ? diasHasta(e.fecha) : null;
+    var pic = e.mini || e.img;
+    var h = '<article class="it' + (e.id === sel ? ' on' : '') + '" data-id="' + esc(e.id) + '" tabindex="0" aria-label="' + esc(e.titulo + ', ' + fechaCorta(e)) + '">';
+    h += pic ? '<img class="pt" src="' + esc(pic) + '" alt="" loading="lazy" width="76" height="114">' : '<div class="ph">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + '</div>';
+    h += '<div class="tx"><h3>' + esc(e.titulo) + '</h3>';
+    h += '<div class="mt2">' + ico(e.tipo === 'juego' ? 'pad' : 'film') + '<span>' + esc(meta(e)) + '</span></div>';
+    h += '<div class="fl"><button type="button" class="pl" data-tv="' + esc(e.id) + '" aria-label="' + (e.trailer ? 'Ver el tráiler de ' : 'Buscar el tráiler de ') + esc(e.titulo) + '">' + ico('play') + '</button>';
+    if (d !== null && d >= 0) h += '<span class="bl2" title="Días que faltan">' + ico('bell') + d + '</span>';
+    h += '<span class="st ' + st + '">' + ico(st === 'ya' ? 'check' : 'clock') + esc(fechaCorta(e)) + '</span></div></div></article>';
+    return h;
+  }
+  function pendHTML(p) {
+    var nombre = p.tipo === 'estreno-eliminar' ? '' : p.nombre;
+    if (!nombre) return '';
+    return '<article class="it pend" data-t="' + p.t + '"><div class="ph">' + ico(p.tipo === 'estreno-juego' ? 'pad' : 'film') + '</div>' +
+      '<div class="tx"><h3>' + esc(nombre) + '</h3><div class="mt2"><span>Buscando datos, portada y tráiler…</span></div></div>' +
+      '<button type="button" class="xx" data-x="' + p.t + '" aria-label="Descartar esta petición">' + ico('x') + '</button></article>';
+  }
+  function pintarLista() {
+    var l = ordenar(visibles()), pend = limpiarPend().filter(function (p) { return p.tipo !== 'estreno-eliminar' && (filtro === 'todo' || (filtro === 'juego') === (p.tipo === 'estreno-juego')); });
+    var h = pend.map(pendHTML).join('') + l.map(itemHTML).join('');
+    $('#lista').innerHTML = h || '<p class="nada">Aquí aparecerán los estrenos que añadas, de más reciente a menos reciente.</p>';
+    $('#ord-t').textContent = orden === 'recientes' ? 'Recientes' : 'Próximos';
+  }
+  function pintarNoti() {
+    var p = proximo(), t = $('#noti-t'), b = $('#noti-b');
+    if (p) {
+      var d = diasHasta(p.fecha);
+      t.innerHTML = '¡Próximo estreno! <b>' + esc(p.titulo) + '</b> ' + (d === 0 ? 'sale hoy' : d === 1 ? 'sale mañana' : 'sale en ' + d + ' días') + '.';
+      b.textContent = 'Ver detalles'; b.dataset.go = p.id; b.dataset.add = '';
+    } else {
+      t.innerHTML = 'No hay estrenos próximos en el calendario.';
+      b.textContent = 'Añadir uno'; b.dataset.go = ''; b.dataset.add = '1';
+    }
+    $('#bell-dot').hidden = !p;
+  }
+  function pintarFiltros() {
+    $$('.seg button').forEach(function (b) { var on = b.dataset.f === filtro; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('[data-nav]').forEach(function (b) { var on = b.dataset.nav === filtro; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  function pintar() { pintarFiltros(); pintarMeses(); pintarDias(); pintarDetalle(); pintarLista(); pintarNoti(); }
+
+  /* ---------- acciones ---------- */
+  function toast(t, ms) {
+    var el = $('#toast'); el.textContent = t; el.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, ms || 3200);
+  }
+  function seleccionar(id, desdeLista) {
+    var e = buscar(id); if (!e) return;
+    sel = id; confirmar = null;
+    if (e.fecha && e.precision !== 'tbd') { var p = partes(e.fecha); vista = { y: p.y, m: p.m - 1 }; }
+    diaSel = conDia(e) ? e.fecha : null;
+    try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (er) {}
+    pintar();
+    if (desdeLista && window.innerWidth <= 600) { var d = $('#det'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+  function elegirDia(f) {
+    var ev = porDia()[f] || [];
+    diaSel = f; confirmar = null;
+    sel = ev.length ? (ev.some(function (e) { return e.id === sel; }) ? sel : ev[0].id) : null;
+    if (sel) { try { history.replaceState(null, '', '#' + encodeURIComponent(sel)); } catch (er) {} }
+    pintar();
+  }
+  function irAHoy() {
+    vista = { y: +HOY.slice(0, 4), m: +HOY.slice(5, 7) - 1 };
+    var ev = porDia()[HOY] || [];
+    diaSel = HOY; sel = ev.length ? ev[0].id : null;
+    pintar();
+  }
+  function cambiarFiltro(f) {
+    filtro = f; confirmar = null;
+    if (sel && !visibles().some(function (e) { return e.id === sel; })) { sel = null; }
+    if (diaSel) { var ev = porDia()[diaSel] || []; sel = sel || (ev[0] && ev[0].id) || null; }
+    pintar();
+  }
+
+  /* tráiler */
+  function abrirTrailer(e) {
+    var t = e.trailer;
+    if (!t) {
+      var q = e.titulo + (e.tipo === 'juego' ? ' tráiler oficial videojuego' : ' tráiler oficial película');
+      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank', 'noopener');
+      return;
+    }
+    var dlg = $('#tv'), b = $('#tv-b'), f = $('#tv-f');
+    $('#tv-t').textContent = e.titulo + (t.titulo && !/^tr[aá]iler$/i.test(t.titulo) ? ' · ' + t.titulo : ' · Tráiler');
+    if (t.tipo === 'mp4') {
+      b.innerHTML = '<video controls autoplay playsinline' + (t.poster ? ' poster="' + esc(t.poster) + '"' : '') + ' src="' + esc(t.url) + '"></video>';
+      f.innerHTML = 'Tráiler de la ficha de Steam.';
+    } else if (t.tipo === 'dailymotion') {
+      b.innerHTML = '<iframe src="https://www.dailymotion.com/embed/video/' + encodeURIComponent(t.id) + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
+      f.innerHTML = 'Vídeo de Filmaffinity. Si no carga, <a href="https://www.dailymotion.com/video/' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">ábrelo en Dailymotion</a>.';
+    } else {
+      b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
+      f.innerHTML = 'Si no carga, <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">ábrelo en YouTube</a>.';
+    }
+    dlg.showModal();
+  }
+
+  /* añadir y quitar (abren GitHub con la petición escrita) */
+  function issueUrl(p) {
+    var cuerpo = '<!-- tecnogames -->\ntipo: ' + p.tipo + '\n' + (p.id ? 'juego: ' + p.id + '\n' : '') + 'nombre: ' + p.nombre + '\n\n---\n';
+    var titulo;
+    if (p.tipo === 'estreno-eliminar') {
+      titulo = 'Quitar estreno: ' + p.nombre;
+      cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, ' + p.nombre + ' se quita del calendario y se borra su portada.';
+    } else {
+      titulo = 'Añadir estreno: ' + p.nombre;
+      cuerpo += 'Petición enviada desde el calendario de Tecnogames. Al crearla, se busca ' + (p.tipo === 'estreno-juego' ? 'el juego en IGDB (o en Steam / PlayStation Store)' : 'la película en Filmaffinity') +
+        ' y se añade solo al calendario, en español, en un par de minutos.';
+    }
+    return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(cuerpo);
+  }
+  function enviar(p) {
+    var l = leerPend().filter(function (x) { return !(x.tipo === p.tipo && x.id === p.id && norm(x.nombre) === norm(p.nombre)); });
+    p.t = Date.now(); l.push(p); guardarPend(l);
+    var w = window.open(issueUrl(p), '_blank');
+    if (!w) location.href = issueUrl(p);
+    vigilar();
+  }
+  var dlg, dform, dn;
+  function abrirAnadir() {
+    dlg = dlg || $('#dlg'); dform = dform || $('#dform'); dn = dn || $('#dn');
+    dform.classList.remove('mal'); dn.value = '';
+    $$('input[name=t]', dform)[filtro === 'pelicula' ? 1 : 0].checked = true;
+    ajustarDlg();
+    dlg.showModal();
+    setTimeout(function () { dn.focus(); }, 40);
+  }
+  function ajustarDlg() {
+    var peli = $$('input[name=t]', dform)[1].checked;
+    dn.placeholder = peli ? 'Título de la película' : 'Nombre del videojuego';
+    $('#dlg-h').textContent = peli
+      ? 'Busco la película en Filmaffinity: fecha de estreno en cines, póster, sinopsis, reparto y tráiler. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.'
+      : 'Busco el juego en IGDB (si no está, en Steam o PlayStation Store): fecha de lanzamiento, portada, sinopsis traducida al español y tráiler. Se abrirá GitHub con la petición escrita: pulsa el botón verde para enviarla.';
+  }
+
+  /* ---------- eventos ---------- */
+  function iniciar() {
+    document.addEventListener('click', function (ev) {
+      var t = ev.target, b;
+      if ((b = t.closest('[data-tv]'))) { ev.stopPropagation(); var e = buscar(b.dataset.tv); if (e) abrirTrailer(e); return; }
+      if ((b = t.closest('[data-x]'))) { ev.stopPropagation(); descartarPend(+b.dataset.x); pintarLista(); toast('Petición descartada', 2200); return; }
+      if ((b = t.closest('[data-del]'))) {
+        var id = b.dataset.del;
+        if (confirmar !== id) { confirmar = id; pintarDetalle(); setTimeout(function () { if (confirmar === id) { confirmar = null; pintarDetalle(); } }, 4000); return; }
+        confirmar = null;
+        var e2 = buscar(id); if (e2) { enviar({ tipo: 'estreno-eliminar', nombre: e2.titulo, id: e2.id }); sel = null; pintar(); toast('Se abrirá GitHub: pulsa el botón verde para confirmar. Mientras tanto lo oculto aquí.', 5200); }
+        return;
+      }
+      if ((b = t.closest('[data-go],[data-add]'))) { if (b.dataset.go) seleccionar(b.dataset.go, true); else if (b.dataset.add) abrirAnadir(); return; }
+      if ((b = t.closest('.it:not(.pend)'))) { seleccionar(b.dataset.id, true); return; }
+      if ((b = t.closest('.dy'))) { elegirDia(b.dataset.f); return; }
+      if ((b = t.closest('.mt'))) { vista.m = +b.dataset.m; diaSel = null; pintarMeses(); pintarDias(); return; }
+      if ((b = t.closest('.seg button'))) { cambiarFiltro(b.dataset.f); return; }
+      if ((b = t.closest('[data-nav]'))) { cambiarFiltro(b.dataset.nav); return; }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('it') && !ev.target.classList.contains('pend')) {
+        ev.preventDefault(); seleccionar(ev.target.dataset.id, true);
+      }
+    });
+    $('#b-hoy').addEventListener('click', irAHoy);
+    $('#b-add').addEventListener('click', abrirAnadir);
+    $('#b-ord').addEventListener('click', function () { orden = orden === 'recientes' ? 'proximos' : 'recientes'; pintarLista(); });
+    $('#y-prev').addEventListener('click', function () { vista.y--; diaSel = null; pintarMeses(); pintarDias(); });
+    $('#y-next').addEventListener('click', function () { vista.y++; diaSel = null; pintarMeses(); pintarDias(); });
+    $('#b-bell').addEventListener('click', function () {
+      var n = $('#noti'), on = !n.classList.contains('open');
+      n.classList.toggle('open', on); this.setAttribute('aria-expanded', on);
+    });
+    $('#noti-b').addEventListener('click', function () { $('#noti').classList.remove('open'); $('#b-bell').setAttribute('aria-expanded', 'false'); });
+    $('#d-no').addEventListener('click', function () { $('#dlg').close(); });
+    $('#dlg').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+    $$('input[name=t]').forEach(function (r) { r.addEventListener('change', function () { dform = $('#dform'); dn = $('#dn'); ajustarDlg(); dn.focus(); }); });
+    $('#dform').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nombre = $('#dn').value.replace(/\s+/g, ' ').trim();
+      if (!nombre) { $('#dform').classList.remove('mal'); void $('#dform').offsetWidth; $('#dform').classList.add('mal'); $('#dn').focus(); return; }
+      var tipo = $$('input[name=t]').filter(function (r) { return r.checked; })[0].value;
+      var ya = items.filter(function (e) { return e.tipo === (tipo === 'estreno-juego' ? 'juego' : 'pelicula') && (norm(e.titulo) === norm(nombre) || norm(e.pedido) === norm(nombre)); })[0];
+      $('#dlg').close();
+      if (ya) { filtro = 'todo'; seleccionar(ya.id, true); toast('«' + ya.titulo + '» ya está en el calendario.', 3500); return; }
+      enviar({ tipo: tipo, nombre: nombre });
+      pintarLista();
+      toast('Se abrirá GitHub con la petición: pulsa el botón verde para enviarla.', 5200);
+    });
+    $('#tv-x').addEventListener('click', function () { $('#tv').close(); });
+    $('#tv').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+    $('#tv').addEventListener('close', function () { $('#tv-b').innerHTML = ''; });
+    if (window.innerWidth >= 1100) { $('#noti').classList.add('open'); $('#b-bell').setAttribute('aria-expanded', 'true'); }
+  }
+
+  /* ---------- arranque ---------- */
+  function arrancar() {
+    iniciar();
+    limpiarPend();
+    var id = decodeURIComponent((location.hash || '').slice(1)), e = id && buscar(id), p = proximo();
+    if (e && (filtro === 'todo' || e.tipo === filtro)) { sel = e.id; }
+    else if (p) { sel = p.id; }
+    else {
+      var l = ordenar(visibles()); sel = l[0] ? l[0].id : null;
+    }
+    var s = sel && buscar(sel);
+    if (s && s.fecha && s.precision !== 'tbd') { var q = partes(s.fecha); vista = { y: q.y, m: q.m - 1 }; }
+    diaSel = s && conDia(s) ? s.fecha : null;
+    pintar();
+    vigilar();
+  }
+  arrancar();
+})();
