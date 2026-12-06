@@ -2,7 +2,7 @@
 """Tecnogames: reseñas de Steam (sin spoilers) y nota de Metacritic para las fichas de los videojuegos del calendario.
 Se ejecuta solo, cada pocas horas, desde .github/workflows/resenas.yml y deja los datos en data/resenas.js.
 
-Para cada videojuego de data/estrenos.js que ya ha salido:
+Para cada videojuego de data/estrenos.js (calendario) y de data/juegos.js (portada) que ya ha salido:
   - Busca su página de Steam (por el enlace de la ficha o, si no, por el nombre).
   - Nota de Metacritic: la que publica Steam en la ficha del juego.
   - Resumen de reseñas de Steam («Muy positivas», porcentaje y total).
@@ -423,19 +423,34 @@ def procesar(e, previo):
     return d
 
 
+def lista_de_juegos():
+    """Todo lo que lleva reseñas: [(clave, ficha)]. Los estrenos del calendario con su id; los juegos de la portada como «juego:id»."""
+    out = [(e['id'], e) for e in E.leer() if e.get('tipo') == 'juego' and e.get('id') and e.get('titulo')]
+    try:
+        for g in P.leer():
+            if not g.get('id') or not g.get('titulo') or not g.get('steam'):
+                continue  # sin página en Steam (p. ej. juegos clásicos de consola) no hay reseñas que buscar
+            f, _ = E.parsear_fecha(g.get('fecha') or '')
+            e = {'id': g['id'], 'titulo': g['titulo'], 'fecha': f or '2000-01-01', 'ref': {'steam': str(g['steam'])}}
+            out.append(('juego:' + g['id'], e))
+    except Exception as ex:  # noqa: BLE001
+        log('No he podido leer data/juegos.js:', ex)
+    return out
+
+
 def main():
-    juegos = [e for e in E.leer() if e.get('tipo') == 'juego' and e.get('id') and e.get('titulo')]
+    juegos = lista_de_juegos()
     previos = leer()
     nuevo = {}
-    for e in juegos:
+    for clave, e in juegos:
         log('· %s (%s)' % (e['titulo'], e.get('fecha') or 's/f'))
         try:
-            d = procesar(e, previos.get(e['id']))
+            d = procesar(e, previos.get(clave))
         except Exception as ex:  # noqa: BLE001
             log('  fallo inesperado:', ex)
-            d = previos.get(e['id'])
+            d = previos.get(clave)
         if d:
-            nuevo[e['id']] = d
+            nuevo[clave] = d
         time.sleep(1.2)
     log('Resultado: %d juegos; con reseñas: %d; con Metacritic: %d' % (
         len(nuevo), sum(1 for v in nuevo.values() if v.get('r')), sum(1 for v in nuevo.values() if v.get('m'))))
