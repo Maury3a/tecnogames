@@ -71,6 +71,37 @@
     (j.guia && j.guia !== 'pronto' ? '<dt>Guía en Tecnogames</dt><dd><a href="' + esc(j.guia) + '">Abrir la guía completa</a></dd>' : '') +
     (j.steam ? '<dt>Tienda</dt><dd><a href="https://store.steampowered.com/app/' + j.steam + '/" target="_blank" rel="noopener">Página en Steam</a></dd>' : '');
 
+  /* reseñas de Steam (sin spoilers) y nota de Metacritic: data/resenas.js, lo mantiene la Action resenas.yml */
+  (function () {
+    var box = $('rv'); if (!box) return;
+    var d = (window.TG_RESENAS || {})['juego:' + j.id] || null;
+    var ico = function (n, c) { return '<svg class="i' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; };
+    var num = function (n) { try { return Number(n).toLocaleString('es-ES'); } catch (e) { return String(n); } };
+    function clase(r) { if (r.p == null) return /negativ/i.test(r.d) ? 'mal' : /positiv/i.test(r.d) ? 'ok' : 'mix'; return r.p >= 70 ? 'ok' : r.p >= 40 ? 'mix' : 'mal'; }
+    function carta(r, i) {
+      var pri = i === 0, meta = [r.h ? r.h + ' jugadas' : '', r.f || '', r.en ? 'traducida' : ''].filter(Boolean).join(' · ');
+      return '<article class="rc' + (pri ? ' pri' : '') + (r.ok ? '' : ' neg') + '">' +
+        (pri ? '<span class="rp">' + ico('up', r.ok ? '' : 'flip') + (r.ok ? 'Recomendado' : 'No recomendado') + '</span>' : '') +
+        '<p class="rq">' + esc(r.t) + '</p><footer class="rf"><img class="av" src="' + esc(r.a) + '" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' +
+        '<div class="rn"><b>' + esc(r.u) + '</b><small>' + (pri ? '' : '<span class="th ' + (r.ok ? 'si' : 'no') + '" title="' + (r.ok ? 'Recomendado' : 'No recomendado') + '">' + ico('up', r.ok ? '' : 'flip') + '</span>') + esc(meta) + '</small></div></footer></article>';
+    }
+    var s = d && d.s, m = d && d.m, h = '';
+    h += '<div class="rvh"><div class="rvt">' + (s ? '<span class="rvs ' + clase(s) + '" title="' + esc(s.t ? num(s.t) + ' reseñas en Steam' : 'Reseñas en Steam') + '"><i></i><span><b>' + esc(s.d) + '</b><small>Steam' + (s.p != null ? ' · ' + s.p + ' %' : '') + '</small></span></span>' :
+      '<span class="rvs"><span><b>Reseñas de Steam</b><small>Las más recientes, sin spoilers</small></span></span>') + '</div>';
+    if (m) h += '<a class="mc ' + (m.n >= 75 ? 'alta' : m.n >= 50 ? 'media' : 'baja') + '"' + (m.u ? ' href="' + esc(m.u) + '" target="_blank" rel="noopener"' : '') + ' title="Nota en Metacritic"><b>' + m.n + '</b><small>Metacritic</small></a>';
+    h += '</div>';
+    if (d && d.r && d.r.length) {
+      h += '<div class="rvl" tabindex="0" aria-label="Reseñas recientes">' + d.r.map(carta).join('') + '</div>';
+      h += '<p class="rvf">' + (s ? 'Reseñas más recientes de Steam, sin spoilers. ' : '') + (d.appid || j.steam ? '<a href="https://steamcommunity.com/app/' + esc(d.appid || j.steam) + '/reviews/?browsefilter=mostrecent" target="_blank" rel="noopener">Ver más en Steam</a>' : '') + '</p>';
+    } else {
+      var t = d ? 'Aún no hay reseñas que mostrar' : 'Buscando reseñas…';
+      var x = d ? 'Solo se enseñan reseñas con contenido y sin spoilers. Se vuelve a mirar solo cada pocas horas.' : 'Se actualizan solas cada pocas horas. Si acabas de añadir el juego, tardan un poco en aparecer.';
+      h += '<div class="rvn"><b>' + t + '</b><span>' + x + '</span></div>';
+    }
+    box.innerHTML = h; box.hidden = false;
+    $('fgrid').classList.add('con');
+  })();
+
   /* mods */
   var FUENTES = { 'nexusmods.com': 'Nexus Mods', 'steamcommunity.com': 'Steam Workshop', 'github.com': 'GitHub', 'moddb.com': 'ModDB', 'thunderstore.io': 'Thunderstore', 'gamebanana.com': 'GameBanana', 'curseforge.com': 'CurseForge' };
   function fuente(u) {

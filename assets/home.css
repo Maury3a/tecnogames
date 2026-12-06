@@ -1,7 +1,7 @@
 /* Tecnogames, portada y fichas de juego.
    Fondo oscuro teñido con el color de cada juego, ilustración a la derecha que se funde con el fondo,
    barra lateral de iconos, barra superior de cristal difuminado y carrusel de juegos abajo. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Saira:wght@600;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;500;600;800&family=Saira:wght@600;800&display=swap");
 @property --r{syntax:"<number>";inherits:true;initial-value:18}
 @property --g{syntax:"<number>";inherits:true;initial-value:20}
 @property --b{syntax:"<number>";inherits:true;initial-value:42}
@@ -484,3 +484,59 @@ body.ord .th.g.over{outline:3px solid var(--y);outline-offset:-3px}
 .th.pend{position:relative}
 .th.pend .pq{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:700 16px/24px Inter,sans-serif;text-align:center;cursor:pointer}
 .th.pend .pq:hover{background:#000}
+
+
+/* ---------- reseñas de Steam + Metacritic en la ficha del juego ---------- */
+#ficha{max-width:1500px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.fgrid .card.ficha{max-width:900px}
+.rv{min-width:0;display:flex;flex-direction:column;gap:12px}
+.rv[hidden]{display:none}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rvs{display:inline-flex;align-items:center;gap:9px;padding:8px 15px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);line-height:1.15}
+.rvs i{flex:none;width:10px;height:10px;border-radius:50%;background:#aab0cf;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.rvs.ok i{background:#3ddc84}.rvs.mix i{background:var(--y)}.rvs.mal i{background:#ff5a64}
+.rvs b{display:block;font-size:14px;font-weight:800}
+.rvs small{display:block;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.7)}
+.mc{display:flex;align-items:center;gap:9px;padding:4px 13px 4px 4px;border-radius:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.mc b{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;font-size:20px;font-weight:800;color:#fff;background:#66cc33;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.mc.media b{background:#ffbd3f;color:#2a2200;text-shadow:none}
+.mc.baja b{background:#ff4b4b}
+.mc small{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.85)}
+a.mc:hover{background:rgba(255,255,255,.2)}
+.rvl{display:flex;flex-direction:column;gap:10px;max-height:min(78vh,780px);overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;outline-offset:2px}
+.rc{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 16px 13px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.rc .rq{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.9);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rf{display:flex;align-items:center;gap:10px}
+.rf .av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.15)}
+.rn{min-width:0}
+.rn b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn small{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%}
+.th.si{background:rgba(61,220,132,.2);color:#3ddc84}.th.no{background:rgba(255,90,100,.2);color:#ff7d86}
+.th .i{width:11px;height:11px;stroke-width:2.4}
+.i.flip{transform:rotate(180deg)}
+.rc.pri{background:var(--y);border-color:var(--y);box-shadow:0 14px 34px rgba(255,204,0,.28);color:#12142a}
+.rc.pri .rq{font-family:Fraunces,Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.35;font-weight:800;color:#12142a;-webkit-line-clamp:5;letter-spacing:-.005em}
+.rc.pri .rn small{color:rgba(18,20,42,.72)}
+.rc.pri .rf .av{background:rgba(18,20,42,.15)}
+.rc.pri.neg{background:#fff;border-color:#ff5a64;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 0 0 2px #ff5a64}
+.rp{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;background:#12142a;color:var(--y);font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.rp .i{width:13px;height:13px;stroke-width:2.4}
+.rc.pri.neg .rp{color:#ff8f96}
+.rvf{margin:0;font-size:12px;font-weight:600;color:rgba(255,255,255,.55)}
+.rvf a{color:#ffe27a;font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.rvn{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.22);font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.rvn b{font-size:16px;font-weight:800}
+.rvn span{color:rgba(255,255,255,.72)}
+
+/* a la derecha de la ficha cuando hay sitio; si no, debajo y con las reseñas deslizando de lado */
+@media (min-width:1100px) and (min-height:561px){
+  .fgrid.con{grid-template-columns:minmax(0,900px) clamp(270px,27vw,400px)}
+}
+@media (max-width:1099px),(max-height:560px){
+  .rvl{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+  .rc{width:min(78%,300px);scroll-snap-align:start}
+  .rc .rq{-webkit-line-clamp:5}
+  .rc.pri .rq{font-size:15px;-webkit-line-clamp:5}
+}
