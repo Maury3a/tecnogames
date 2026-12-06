@@ -6,6 +6,29 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
+    "id": "clair-obscur-expedition-33",
+    "titulo": "Clair Obscur: Expedition 33",
+    "sub": "Sandfall Interactive · Kepler Interactive (2025)",
+    "fecha": "24 abr 2025",
+    "generos": "Acción, Rol",
+    "desc": "Guía a la expedición 33 en su viaje para destruir a la Peintresse para que no pinte la muerte. Explora un mundo inspirado por la Francia de la Belle Époque y combate enemigos únicos en este juego de rol por turnos con mecánicas en tiempo real.",
+    "ficha": [
+      ["Lanzamiento", "24 de abril de 2025"],
+      ["Desarrolla", "Sandfall Interactive"],
+      ["Edita", "Kepler Interactive"],
+      ["Género", "Acción y Rol"],
+      ["Plataformas", "PC (Steam); puede que también esté en consolas"],
+      ["Ficha", "Creada automáticamente con los datos de Steam"]
+    ],
+    "img": "img/juegos/clair-obscur-expedition-33.jpg",
+    "foco": "54% 35%",
+    "color": "#291f10",
+    "mini": "img/juegos/clair-obscur-expedition-33-mini.jpg",
+    "steam": 1903340,
+    "pedido": "Expedition 33",
+    "mods": []
+  },
+  {
     "id": "grand-theft-auto-vi",
     "titulo": "Grand Theft Auto VI",
     "sub": "Rockstar Games (2026)",
