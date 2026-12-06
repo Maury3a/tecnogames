@@ -13,10 +13,12 @@ Para cada videojuego de data/estrenos.js que ya ha salido:
 Si Steam no responde se conserva lo que ya había.
 """
 import datetime as dt
+import hashlib
 import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 
 import peticiones as P
@@ -77,22 +79,41 @@ def escribir(d):
 
 # ---------------------------------------------------------------- Steam: buscar el juego
 
+def steam_buscar_en(titulo):
+    """Busca en Steam con los nombres en inglés (en español algunos juegos se llaman distinto). Devuelve el resultado o None."""
+    mejor = None
+    for term in P.variantes(titulo)[:3]:
+        try:
+            r = P.get_json('https://store.steampowered.com/api/storesearch/?' + urllib.parse.urlencode({'term': term, 'l': 'english', 'cc': 'US'}), tries=2)
+        except RuntimeError as ex:
+            log('  steam (en inglés) no responde:', str(ex)[:100])
+            return None
+        for i in (r.get('items') or [])[:8]:
+            if i.get('type', 'app') != 'app':
+                continue
+            p = P.puntuacion(re.sub(r'[®™]', '', i['name']), titulo)
+            log('  steam candidato %.2f · %s (%s) [%s]' % (p, i['name'], i['id'], term))
+            if p >= 0.85 and (mejor is None or p > mejor[0]):
+                mejor = (p, i)
+        if mejor:
+            break
+    return mejor[1] if mejor else None
+
+
 def appid_de(e, previo):
-    """(appid, de_donde). Prueba el enlace/ref de la ficha, lo que ya se encontró y por último la búsqueda por nombre."""
+    """(appid, de_donde, metascore_de_la_busqueda). Prueba la ficha/enlace, lo ya encontrado y por último la búsqueda por nombre."""
     ref = (e.get('ref') or {}).get('steam')
     if ref and str(ref).isdigit():
-        return str(ref), 'ficha'
+        return str(ref), 'ficha', ''
     m = re.search(r'store\.steampowered\.com/app/(\d+)', e.get('enlace') or '')
     if m:
-        return m.group(1), 'enlace'
+        return m.group(1), 'enlace', ''
     if previo and previo.get('appid'):
-        return str(previo['appid']), 'previo'
-    s = P.steam_buscar(e['titulo'])
-    if s and P.puntuacion(s['name'], e['titulo']) >= 0.85:
-        return str(s['id']), 'busqueda'
+        return str(previo['appid']), 'previo', ''
+    s = steam_buscar_en(e['titulo'])
     if s:
-        log('  descarto %s (%s): se parece poco a «%s»' % (s['name'], s['id'], e['titulo']))
-    return None, ''
+        return str(s['id']), 'busqueda', str(s.get('metascore') or '')
+    return None, '', ''
 
 
 def ya_salio(e):
@@ -120,6 +141,56 @@ def metacritic(appid, html_tienda=None):
             if m:
                 a = s.select_one('#game_area_metacritic a[href], #game_area_metascore a[href]')
                 return {'n': int(m.group(0)), 'u': ((a or {}).get('href') or '').split('?')[0]}
+    return None
+
+
+def slugs_metacritic(titulo, enlace=''):
+    out = []
+
+    def add(x):
+        x = re.sub(r'-+', '-', x).strip('-')
+        if x and x not in out:
+            out.append(x)
+    t = unicodedata.normalize('NFD', titulo or '')
+    t = ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower()
+    t = re.sub(r"['’`´]", '', t)
+    add(re.sub(r'[^a-z0-9]+', '-', t))
+    add(re.sub(r'[^a-z0-9]+', '-', re.sub(r'^the ', '', t)))
+    add(re.sub(r'[^a-z0-9]+', '-', t.split(':')[0]))
+    m = re.search(r'releases\.com/p/([a-z0-9-]+)', enlace or '')
+    if m:
+        add(m.group(1))
+    return out[:4]
+
+
+def metacritic_web(titulo, enlace=''):
+    """Metascore (críticos, todas las plataformas) leído de la ficha de metacritic.com: {'n', 'u', 'c'} o None."""
+    for sl in slugs_metacritic(titulo, enlace):
+        url = 'https://www.metacritic.com/game/%s/' % sl
+        try:
+            h = P.http(url, headers=CAB, tries=1).decode('utf-8', 'replace')
+        except Exception as ex:  # noqa: BLE001
+            log('  metacritic.com/%s: %s' % (sl, str(ex)[:90]))
+            if '403' in str(ex) or '429' in str(ex):
+                return None
+            continue
+        for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', h, re.S):
+            try:
+                j = json.loads(m.group(1))
+            except ValueError:
+                continue
+            for x in (j if isinstance(j, list) else [j]):
+                if not isinstance(x, dict) or 'VideoGame' not in str(x.get('@type')):
+                    continue
+                ar = x.get('aggregateRating') or {}
+                try:
+                    n = int(float(ar.get('ratingValue')))
+                except (TypeError, ValueError):
+                    continue
+                if P.puntuacion(x.get('name') or '', titulo) < 0.8:
+                    log('  metacritic.com/%s es «%s»: no coincide' % (sl, x.get('name')))
+                    continue
+                return {'n': n, 'u': url, 'c': int(ar.get('reviewCount') or 0)}
     return None
 
 
@@ -176,10 +247,16 @@ def _fecha(t):
     return '%s %s%s' % (m.group(1), mes, ' ' + m.group(3) if m.group(3) else '')
 
 
+_PREFIJOS = re.compile(r'^(?:\s*(?:Reseña de acceso anticipado|Early Access Review|Producto recibido de forma gratuita|Product received for free|'
+                       r'Producto recibido de forma gratuita en un sorteo|Reseña de acceso anticipado de)\s*[:.\-–—]?\s*)+', re.I)
+
+
 def limpiar_texto(t):
     t = re.sub(r'https?://\S+', ' ', t or '')
     t = re.sub(r'\[/?[a-z0-9*]+(?:=[^\]]*)?\]', ' ', t, flags=re.I)  # restos de BBCode: [b], [h1], [url=...]
     t = re.sub(r'\s+', ' ', t).strip()
+    t = _PREFIJOS.sub('', t)
+    t = re.sub(r'\*{1,3}|^#{1,6}\s*|_{2,}', '', t).strip()
     return t
 
 
@@ -255,7 +332,7 @@ def reunir(appid, previo):
     elegidas, vistos = [], set()
     ok_red = True
     cache = {}
-    for r in (previo or {}).get('resenas', []):
+    for r in (previo or {}).get('r', []):
         if r.get('en') and r.get('o'):
             cache[r['o']] = r['t']
 
@@ -270,15 +347,16 @@ def reunir(appid, previo):
             vistos.add(clave)
             if ingles:
                 orig = r['t']
-                if orig in cache:
-                    r['t'] = cache[orig]
+                huella = hashlib.sha1(orig.encode('utf-8')).hexdigest()[:12]
+                if huella in cache:
+                    r['t'] = cache[huella]
                 elif nuevas < MAX_TRADUCIR:
                     r['t'] = E.traducir(orig, 'en')
                     nuevas += 1
                 else:
                     continue
                 r['en'] = 1
-                r['o'] = orig
+                r['o'] = huella
             r['t'] = P.limpio(r['t'], 260)
             elegidas.append(r)
 
@@ -303,34 +381,43 @@ def reunir(appid, previo):
 # ---------------------------------------------------------------- principal
 
 def procesar(e, previo):
-    """Datos de un juego, o None si no hay nada que enseñar. Si falla la red devuelve lo anterior."""
-    appid, de = appid_de(e, previo)
-    if not appid:
+    """Datos de un juego. Si falla la red conserva lo anterior."""
+    previo = previo or {}
+    salio = ya_salio(e)
+    appid, de, ms_busqueda = appid_de(e, previo)
+    d = {}
+    if appid:
+        log('  Steam %s (%s)' % (appid, de))
+        d['appid'] = appid
+    else:
         log('  sin página en Steam')
-        return {'sinSteam': 1}
-    log('  Steam %s (%s)' % (appid, de))
-    d = {'appid': appid}
-    if not ya_salio(e):
-        d['pendiente'] = 1
+        d['sinSteam'] = 1
+    if not salio:
+        if appid:
+            d['pendiente'] = 1
         return d
-    tienda = pagina_tienda(appid)
-    res = resumen(tienda)
-    mc = metacritic(appid, tienda)
-    resenas, ok_red = reunir(appid, previo)
-    if not ok_red and not tienda and previo:
+    tienda = pagina_tienda(appid) if appid else None
+    res = resumen(tienda) if appid else None
+    resenas, ok_red = reunir(appid, previo) if appid else ([], True)
+    mc = metacritic_web(e['titulo'], e.get('enlace') or '')
+    if not mc and appid:
+        mc = metacritic(appid, tienda)
+    if not mc and ms_busqueda.isdigit():
+        mc = {'n': int(ms_busqueda), 'u': ''}
+    if appid and not ok_red and not tienda and previo.get('appid'):
         log('  Steam no responde: conservo lo anterior')
         return previo
     if res:
         d['s'] = res
-    elif previo and previo.get('s') and not tienda:
+    elif previo.get('s') and appid and not tienda:
         d['s'] = previo['s']
     if mc:
         d['m'] = mc
-    elif previo and previo.get('m') and not tienda:
+    elif previo.get('m'):
         d['m'] = previo['m']
     if resenas:
         d['r'] = resenas
-    elif previo and previo.get('r') and not ok_red:
+    elif previo.get('r') and appid and not ok_red:
         d['r'] = previo['r']
     d['act'] = hoy().isoformat()
     return d
