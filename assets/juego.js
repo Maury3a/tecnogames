@@ -52,9 +52,21 @@
     if (favs[j.id]) delete favs[j.id]; else favs[j.id] = 1;
     LS.set('favs', favs); this.setAttribute('aria-pressed', favs[j.id] ? 'true' : 'false');
   });
+  var ctaEl = $('cta');
+  var bDel = document.createElement('button');
+  bDel.type = 'button'; bDel.className = 'cb soft del'; bDel.title = 'Eliminar juego';
+  bDel.innerHTML = '<svg class="i"><use href="#i-trash"/></svg><span class="sr">Eliminar juego</span>';
+  bDel.addEventListener('click', eliminarJuego);
+  ctaEl.appendChild(bDel);
+  function eliminarJuego() {
+    if (!P) return;
+    P.abrir({ tipo: 'eliminar', juego: j, alEnviar: function () { toast('Confirma la petición en GitHub con el botón verde. ' + j.titulo + ' se quitará de la portada.', 4500); setTimeout(function () { location.href = './'; }, 2200); } });
+  }
+  if (window.TGExtras) TGExtras.trailer(j, art, ctaEl);
 
   /* ficha */
   $('f-desc').textContent = j.desc || '';
+  if (window.TGExtras) TGExtras.duracion(j, $('f-dur'));
   $('f-dl').innerHTML = (j.ficha || []).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') +
     (j.guia && j.guia !== 'pronto' ? '<dt>Guía en Tecnogames</dt><dd><a href="' + esc(j.guia) + '">Abrir la guía completa</a></dd>' : '') +
     (j.steam ? '<dt>Tienda</dt><dd><a href="https://store.steampowered.com/app/' + j.steam + '/" target="_blank" rel="noopener">Página en Steam</a></dd>' : '');
@@ -119,9 +131,11 @@
   abrir(location.hash === '#mods' ? 'mods' : 'ficha');
   if (location.hash === '#mods') setTimeout(function () { var y = $('t-mods').getBoundingClientRect().top + window.pageYOffset - 12; if (y > window.innerHeight * .45) window.scrollTo(0, y); }, 60);
 
+  var gui = window.TGExtras ? TGExtras.guias(j, $('t-guias'), toast) : null;
+
   /* teclado y mando: B o Escape vuelve a la portada, izquierda/derecha cambian de pestaña */
   document.addEventListener('keydown', function (e) {
-    if (P && P.abierta()) return;
+    if ((P && P.abierta()) || (gui && gui.abierta())) return;
     var a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
     if (e.key === 'Escape') { e.preventDefault(); location.href = './'; }
     else if (e.key === 'ArrowRight') abrir('mods', true);
@@ -135,8 +149,10 @@
       var b = gp.buttons.map(function (x) { return x.pressed; });
       var press = function (k) { return b[k] && !prev[k]; };
       if (P && P.abierta()) { if (press(1)) P.cerrar(); prev = b; requestAnimationFrame(pad); return; }
+      if (gui && gui.abierta()) { if (press(1)) gui.cerrar(); prev = b; requestAnimationFrame(pad); return; }
       if (press(1)) location.href = './';
       if (press(3)) anadirMod();
+      if (press(2)) gui && gui.abrir();
       if (press(15) || press(5)) abrir('mods', true);
       if (press(14) || press(4)) abrir('ficha', true);
       if (press(13)) window.scrollBy({ top: 160, behavior: 'smooth' });

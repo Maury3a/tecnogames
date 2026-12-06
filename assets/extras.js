@@ -1,0 +1,186 @@
+/* Tecnogames, ficha de juego: duración (HowLongToBeat), tráiler de fondo y guías de internet.
+   Los datos salen de data/juegos.js: j.hltb, j.trailer y j.guias. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return Number(n).toLocaleString('es-ES'); }
+  function horas(h) { return String(h).replace('.', ',') + ' h'; }
+  function ls(k, d) { try { var v = localStorage.getItem('tg:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem('tg:' + k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- duración ---------- */
+  function duracion(j, el) {
+    var url = 'https://howlongtobeat.com/?q=' + encodeURIComponent(j.titulo);
+    var h = j.hltb;
+    if (!h || !h.horas) {
+      el.innerHTML = '<h3>Duración</h3><p class="src">Todavía no tengo la duración de este juego. <a href="' + esc(url) + '" target="_blank" rel="noopener">Búscala en HowLongToBeat</a> o pídemela en el chat.</p>';
+      return;
+    }
+    var e = ['Historia principal', 'Historia y extras', 'Completista'], max = h.horas[2] || 1;
+    var html = '<h3>Duración</h3><div class="dgrid">' + h.horas.map(function (x, i) {
+      return '<div class="dc"><b>' + horas(x) + '</b><span>' + e[i] + '</span><i style="--w:' + Math.max(6, Math.round(x / max * 100)) + '%"></i></div>';
+    }).join('') + '</div>';
+    if (h.dlc && h.dlc.length) {
+      html += '<ul class="dlc">' + h.dlc.map(function (d) {
+        return '<li><span>' + esc(d.n) + '</span><em>' + d.h.map(function (x) { return String(x).replace('.', ','); }).join(' · ') + ' h</em></li>';
+      }).join('') + '</ul>';
+    }
+    html += '<p class="src">Medias de los jugadores según <a href="' + esc(url) + '" target="_blank" rel="noopener">HowLongToBeat</a> (consultado el 6 dic 2026).</p>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- tráiler de fondo ---------- */
+  var ytCargando = null;
+  function cargarYT() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (ytCargando) return ytCargando;
+    ytCargando = new Promise(function (ok, mal) {
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) prev(); ok(); };
+      var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
+      s.onerror = function () { mal(new Error('yt')); };
+      document.head.appendChild(s);
+      setTimeout(function () { mal(new Error('tiempo')); }, 9000);
+    });
+    return ytCargando;
+  }
+
+  function trailer(j, art, cta) {
+    var t = j.trailer;
+    if (!t || !t.id) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = navigator.connection; if (c && c.saveData) return;
+    var box = null, player = null, sonido = false, activo = false, btnS = null, btnV = null;
+
+    function ajustar() {
+      if (!box || !player || !player.getIframe) return;
+      var f = player.getIframe(); if (!f) return;
+      var cw = art.clientWidth, ch = art.clientHeight, w = Math.max(cw, ch * 16 / 9) * 1.04;
+      f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
+    }
+    function mostrar(si) {
+      activo = si; art.classList.toggle('has-vid', si);
+      if (btnV) { btnV.setAttribute('aria-pressed', si ? 'true' : 'false'); btnV.title = si ? 'Volver a la imagen' : 'Ver el tráiler'; btnV.querySelector('.sr').textContent = btnV.title; }
+      if (player && player.pauseVideo) { if (si) player.playVideo(); else player.pauseVideo(); }
+    }
+    function botones() {
+      if (btnS || !cta) return;
+      btnS = document.createElement('button'); btnS.type = 'button'; btnS.className = 'cb soft'; btnS.title = 'Activar el sonido del tráiler';
+      btnS.innerHTML = '<svg class="i"><use href="#i-mute"/></svg><span class="sr">Activar el sonido del tráiler</span>';
+      btnS.addEventListener('click', function () {
+        sonido = !sonido; if (sonido) player.unMute(); else player.mute();
+        btnS.querySelector('use').setAttribute('href', sonido ? '#i-sound' : '#i-mute');
+        btnS.title = sonido ? 'Silenciar el tráiler' : 'Activar el sonido del tráiler'; btnS.querySelector('.sr').textContent = btnS.title;
+      });
+      btnV = document.createElement('button'); btnV.type = 'button'; btnV.className = 'cb soft'; btnV.setAttribute('aria-pressed', 'true'); btnV.title = 'Volver a la imagen';
+      btnV.innerHTML = '<svg class="i"><use href="#i-film"/></svg><span class="sr">Volver a la imagen</span>';
+      btnV.addEventListener('click', function () { mostrar(!activo); btnS.hidden = !activo; });
+      cta.appendChild(btnV); cta.appendChild(btnS);
+    }
+    function quitar() { if (box) { box.remove(); box = null; } art.classList.remove('has-vid'); if (btnS) { btnS.remove(); btnV.remove(); btnS = btnV = null; } }
+
+    function arrancar() {
+      cargarYT().then(function () {
+        box = document.createElement('div'); box.className = 'vid'; box.setAttribute('aria-hidden', 'true');
+        var d = document.createElement('div'); box.appendChild(d); art.appendChild(box);
+        var espera = setTimeout(quitar, 10000);
+        player = new YT.Player(d, {
+          videoId: t.id, host: 'https://www.youtube-nocookie.com',
+          playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, playsinline: 1, loop: 1, playlist: t.id, origin: location.origin },
+          events: {
+            onReady: function (e) { e.target.mute(); e.target.playVideo(); ajustar(); },
+            onStateChange: function (e) { if (e.data === 1 && !activo && box) { clearTimeout(espera); ajustar(); box.classList.add('on'); botones(); mostrar(true); } },
+            onError: function () { clearTimeout(espera); quitar(); }
+          }
+        });
+        window.addEventListener('resize', ajustar);
+        document.addEventListener('visibilitychange', function () { if (!player || !player.pauseVideo || !activo) return; if (document.hidden) player.pauseVideo(); else player.playVideo(); });
+      }).catch(function () { quitar(); });
+    }
+    setTimeout(arrancar, 2000);
+  }
+
+  /* ---------- guías oficiales de internet ---------- */
+  var dlg = null, estado = { filtro: 'todas', sel: null };
+  function frase(j, g) {
+    return 'Convierte la guía de ' + g.fuente + ' de ' + j.titulo + ' (' + g.url + ') en guía oficial de Tecnogames, con el mismo formato que la de Star Ocean y con todo su contenido reescrito con mis palabras.';
+  }
+  function copiar(txt, ok) {
+    var fin = function () { if (ok) ok(); };
+    var viejo = function () { var a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); fin(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fin, viejo); else viejo();
+  }
+
+  function guias(j, abrirBtn, toast) {
+    var lista = (j.guias || []).slice();
+    var medidas = lista.filter(function (g) { return g.palabras != null; });
+    var max = medidas.reduce(function (m, g) { return Math.max(m, g.palabras); }, 1);
+    var mejor = medidas.slice().sort(function (a, b) { return b.palabras - a.palabras; })[0];
+    var pedidas = ls('conv', {});
+
+    function crear() {
+      dlg = document.createElement('dialog'); dlg.className = 'gdlg'; dlg.setAttribute('aria-labelledby', 'g-t');
+      dlg.innerHTML = '<div class="gin"><header class="ghd"><div><p class="dk" id="g-k"></p><h2 id="g-t">Guías oficiales de internet</h2></div><button type="button" class="gx" id="g-x" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header><div class="gbody" id="g-b"></div></div>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('#g-x').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () { estado.sel = null; });
+    }
+
+    function pintar() {
+      var b = dlg.querySelector('#g-b'), h = '';
+      dlg.querySelector('#g-k').textContent = j.titulo;
+      if (j.guia && j.guia !== 'pronto') h += '<div class="gbn"><b>Este juego ya tiene guía oficial de Tecnogames.</b> <a href="' + esc(j.guia) + '">Abrirla</a></div>';
+      if (!lista.length) {
+        var f = 'Busca las guías de internet de ' + j.titulo + ', mide cuántas palabras tiene cada una y añádelas a Tecnogames.';
+        b.innerHTML = h + '<p class="gmsg">Todavía no he buscado guías de este juego. Hay que leerlas una a una para medirlas, así que me lo tienes que pedir en el chat.</p><div class="gact"><button type="button" class="btn pri sm" id="g-cp">Copiar la petición</button></div><p class="gmsg gsm" id="g-ok"></p>';
+        b.querySelector('#g-cp').addEventListener('click', function () { copiar(f, function () { b.querySelector('#g-ok').textContent = 'Copiada. Pégala en el chat con Claude.'; }); });
+        return;
+      }
+      h += '<p class="gmsg">He contado las palabras de cada guía recorriendo todas sus páginas (' + esc(j.guiasFecha || 'dic 2026') + '). Cuantas más palabras, más completa. <b>≈</b> indica una estimación porque la web no me dejó leerla entera.</p>';
+      h += '<div class="gfil" role="group" aria-label="Filtrar guías">' + [['todas', 'Todas'], ['ES', 'En español'], ['EN', 'En inglés']].map(function (x) {
+        return '<button type="button" class="gchip" data-f="' + x[0] + '" aria-pressed="' + (estado.filtro === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div>';
+      var vis = lista.filter(function (g) { return estado.filtro === 'todas' || g.idioma === estado.filtro; });
+      vis.sort(function (a, b) { return (b.palabras == null ? -1 : b.palabras) - (a.palabras == null ? -1 : a.palabras); });
+      h += '<ol class="glist">' + vis.map(function (g, i) {
+        var sel = estado.sel === g.url, w = g.palabras;
+        var pedida = (pedidas[j.id] || []).indexOf(g.url) >= 0;
+        var s = '<li class="gr' + (sel ? ' sel' : '') + '"><button type="button" class="grb" data-u="' + esc(g.url) + '" aria-expanded="' + sel + '">' +
+          '<span class="gn">' + (w == null ? '·' : i + 1) + '</span>' +
+          '<span class="gm"><span class="gf">' + esc(g.fuente) + '<em>' + esc(g.idioma) + '</em>' + (mejor && g === mejor ? '<strong class="gbd">La más completa</strong>' : '') + (pedida ? '<strong class="gbd p">Conversión pedida</strong>' : '') + '</span>' +
+          '<span class="gt">' + esc(g.titulo) + '</span></span>' +
+          '<span class="gw"><b>' + (w == null ? 'Sin medir' : (g.est ? '≈ ' : '') + num(w) + ' palabras') + '</b><small>' + (g.paginas ? g.paginas + (g.paginas === 1 ? ' página' : ' páginas') : '') + '</small>' +
+          (w == null ? '' : '<i style="--w:' + Math.max(1.5, Math.round(w / max * 1000) / 10) + '%"></i>') + '</span></button>';
+        if (sel) {
+          s += '<div class="gdet">' + (g.nota ? '<p>' + esc(g.nota) + '</p>' : '') +
+            '<div class="gact"><a class="btn gh sm" href="' + esc(g.url) + '" target="_blank" rel="noopener">Abrir la guía <svg class="i" style="width:16px;height:16px"><use href="#i-out"/></svg></a>' +
+            '<button type="button" class="btn pri sm" data-c="' + esc(g.url) + '">Convertir guía en oficial de Tecnogames</button></div>' +
+            '<div class="gconv" id="g-cv" hidden></div></div>';
+        }
+        return s + '</li>';
+      }).join('') + '</ol>';
+      h += '<p class="gmsg gsm">«Convertir» rehace la guía con mis palabras, sin copiar su texto ni sus capturas, con el formato de la guía de Star Ocean.</p>';
+      b.innerHTML = h;
+      Array.prototype.forEach.call(b.querySelectorAll('.gchip'), function (c) { c.addEventListener('click', function () { estado.filtro = c.getAttribute('data-f'); estado.sel = null; pintar(); }); });
+      Array.prototype.forEach.call(b.querySelectorAll('.grb'), function (c) {
+        c.addEventListener('click', function () { var u = c.getAttribute('data-u'); estado.sel = estado.sel === u ? null : u; pintar(); var n = dlg.querySelector('.gr.sel'); if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      });
+      Array.prototype.forEach.call(b.querySelectorAll('[data-c]'), function (c) {
+        c.addEventListener('click', function () {
+          var u = c.getAttribute('data-c'), g = lista.filter(function (x) { return x.url === u; })[0], t = frase(j, g);
+          var cv = b.querySelector('#g-cv'); cv.hidden = false;
+          cv.innerHTML = '<p>Para convertirla tengo que leerla entera y reescribirla, y eso lo hago contigo en el chat. He copiado esta frase: pégala allí.</p><blockquote>' + esc(t) + '</blockquote><button type="button" class="btn gh sm" id="g-c2">Copiar otra vez</button>';
+          cv.querySelector('#g-c2').addEventListener('click', function () { copiar(t, function () { toast('Frase copiada'); }); });
+          copiar(t, function () { toast('Frase copiada: pégala en el chat con Claude', 3200); });
+          var p = pedidas[j.id] || []; if (p.indexOf(u) < 0) { p.push(u); pedidas[j.id] = p; lsSet('conv', pedidas); }
+        });
+      });
+    }
+
+    abrirBtn.addEventListener('click', function () { if (!dlg) crear(); pintar(); dlg.showModal(); });
+    return { abierta: function () { return !!(dlg && dlg.open); }, cerrar: function () { if (dlg && dlg.open) dlg.close(); }, abrir: function () { abrirBtn.click(); } };
+  }
+
+  window.TGExtras = { duracion: duracion, trailer: trailer, guias: guias };
+})();

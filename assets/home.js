@@ -1,7 +1,7 @@
 /* Tecnogames, portada: carrusel de juegos con juego destacado. */
 (function () {
-  var J = window.TG_JUEGOS || [];
   var P = window.TGPet;
+  var J = (window.TG_JUEGOS || []).filter(function (g) { return !(P && P.eliminados().indexOf(g.id) >= 0); });
   var root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
   var LS = {
@@ -223,7 +223,7 @@
   if (['todos', 'guia', 'mods', 'fav'].indexOf(filtro) < 0) filtro = 'todos';
   var last = LS.get('sel', null);
   if (P) {
-    var hechas = P.limpiar(J).filter(function (p) { return p.tipo === 'juego'; });
+    var hechas = P.limpiar(window.TG_JUEGOS || []).filter(function (p) { return p.tipo === 'juego'; });
     if (hechas.length) {
       var nuevo = J.filter(function (g) { return norm(g.pedido) === norm(hechas[0].nombre) || norm(g.titulo) === norm(hechas[0].nombre); })[0];
       if (nuevo) { last = nuevo.id; setTimeout(function () { toast(nuevo.titulo + ' ya está en Tecnogames', 3500); }, 400); }
