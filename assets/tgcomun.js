@@ -73,6 +73,7 @@
       return;
     }
     var b = document.getElementById('tv-b'), f = document.getElementById('tv-f');
+    if (window.TGV) TGV.cerrar();
     document.getElementById('tv-t').textContent = g.titulo + ' · Tráiler';
     if (t.tipo === 'mp4') {
       b.innerHTML = '<video controls autoplay playsinline' + (t.poster ? ' poster="' + esc(t.poster) + '"' : '') + ' src="' + esc(t.url) + '"></video>';
@@ -80,9 +81,12 @@
     } else if (t.tipo === 'dailymotion') {
       b.innerHTML = '<iframe src="https://www.dailymotion.com/embed/video/' + encodeURIComponent(t.id) + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(g.titulo) + '"></iframe>';
       f.innerHTML = '';
+    } else if (window.TGV) {
+      TGV.modal(b, t.id, g.titulo);
+      f.innerHTML = 'Pulsa el vídeo para pausar. <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">Abrir en YouTube</a>.';
     } else {
-      b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(g.titulo) + '"></iframe>';
-      f.innerHTML = 'Si no carga, <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">ábrelo en YouTube</a>.';
+      b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0&playsinline=1&controls=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(g.titulo) + '"></iframe>';
+      f.innerHTML = '';
     }
     try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
   }
@@ -99,7 +103,9 @@
       if (!x) { x = mapa[k] = { key: k, id: g.id || k, titulo: g.titulo, origenes: {} }; orden.push(k); }
       x.origenes[origen] = 1;
       if (!g.precision && /^\d{4}-\d\d-\d\d$/.test(g.fecha || '')) g = Object.assign({}, g, { precision: 'dia' });
-      ['fecha', 'precision', 'fechaTxt', 'sinopsis', 'enlace', 'fuente', 'img'].forEach(function (c) { if (!x[c] && g[c]) x[c] = g[c]; });
+      ['fecha', 'precision', 'fechaTxt', 'enlace', 'fuente', 'img'].forEach(function (c) { if (!x[c] && g[c]) x[c] = g[c]; });
+      if (!x.sinopsis && g.sinopsis) { x.sinopsis = g.sinopsis; x.en = !!g.en; }
+      if ((g.nivel || 0) > (x.nivel || 0)) x.nivel = g.nivel;
       if (g.mini && !x.mini) x.mini = g.mini;
       if (!x.trailer && g.trailer) x.trailer = normTrailer(g.trailer);
       if ((g.plataformas || []).length > (x.plataformas || []).length) x.plataformas = g.plataformas.slice();
@@ -110,12 +116,13 @@
     var S = window.TG_SEMANAS && window.TG_SEMANAS.juegos || [];
     (window.TG_ESTRENOS || []).forEach(function (e) { if (e && e.tipo === 'juego' && e.titulo) meter(e, 'estreno'); });
     S.forEach(function (g) { if (g && g.titulo) meter(g, 'semana'); });
+    ((window.TG_SEMANAS_RL && window.TG_SEMANAS_RL.juegos) || []).forEach(function (g) { if (g && g.titulo) meter(g, 'semana'); });
     var T = window.TGD;
     if (T) T.activos().forEach(function (g) { meter(g, 'deseado'); mapa[T.clave(g)] && (mapa[T.clave(g)].deseado = true, mapa[T.clave(g)].prio = g.prio || 0, mapa[T.clave(g)].nota = g.nota || ''); });
     return orden.map(function (k) {
       var x = mapa[k];
       x.propio = !!x.origenes.estreno; x.deseado = !!x.deseado;
-      x.plataformas = x.plataformas || []; x.generos = x.generos || []; x.pop = x.pop || 0;
+      x.plataformas = x.plataformas || []; x.generos = x.generos || []; x.pop = x.pop || 0; x.nivel = x.nivel || 0;
       x.imp = esImp(x);
       return x;
     });

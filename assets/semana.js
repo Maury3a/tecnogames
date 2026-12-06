@@ -9,13 +9,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = C.esc;
-  var PREF = 'tg:semF', VISTA = 'tg:vista';
-  var F = { sem: C.lunesDe(C.HOY), imp: true, plat: '', gen: '', q: '', des: false };
+  var PREF = 'tg:semF2', VISTA = 'tg:vista';
+  var F = { sem: C.lunesDe(C.HOY), imp: false, ord: 'pot', plat: '', gen: '', q: '', des: false };
   var pooled = [], cerrados = {}, hcKey = null, hcFijo = false, tMostrar = 0, tOcultar = 0;
   var CORTO = { 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'Xbox Series X|S': 'Xbox Series', 'Xbox One': 'Xbox One', 'Nintendo Switch': 'Switch', 'Nintendo Switch 2': 'Switch 2', 'PC (acceso anticipado)': 'PC (EA)' };
 
-  try { var pr = JSON.parse(localStorage.getItem(PREF) || 'null'); if (pr) { F.imp = pr.imp !== false; F.plat = pr.plat || ''; } } catch (e) {}
-  function guardarPref() { try { localStorage.setItem(PREF, JSON.stringify({ imp: F.imp, plat: F.plat })); } catch (e) {} }
+  try { var pr = JSON.parse(localStorage.getItem(PREF) || 'null'); if (pr) { F.imp = pr.imp === true; F.ord = pr.ord === 'dia' ? 'dia' : 'pot'; F.plat = pr.plat || ''; } } catch (e) {}
+  function guardarPref() { try { localStorage.setItem(PREF, JSON.stringify({ imp: F.imp, ord: F.ord, plat: F.plat })); } catch (e) {} }
   function ico(n, c) { return '<svg class="i' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   function toast(t, ms) {
     var el = $('#toast'); if (!el) return;
@@ -40,6 +40,7 @@
     return true;
   }
   function lista() { return conFecha().filter(pasaFiltros); }
+  function porPot(a, b) { return ((b.nivel || 0) - (a.nivel || 0)) || ((b.pop || 0) - (a.pop || 0)) || (a.titulo < b.titulo ? -1 : 1); }
   function porPop(a, b) { return (b.deseado - a.deseado) || ((b.pop || 0) - (a.pop || 0)) || (a.titulo < b.titulo ? -1 : 1); }
   function buscarK(k) { return pooled.filter(function (g) { return g.key === k; })[0] || null; }
 
@@ -67,13 +68,14 @@
     var cont = $('#s-tira'); cont.innerHTML = h;
     var on = $('.wk.on', cont); if (on) cont.scrollLeft = on.offsetLeft - cont.clientWidth / 2 + on.offsetWidth / 2;
   }
-  function tarjeta(g) {
+  function tarjeta(g, conDia, chica) {
     var img = g.img || g.mini;
-    var h = '<article class="gc' + (g.deseado ? ' des' : '') + '" tabindex="0" role="button" aria-haspopup="dialog" data-k="' + esc(g.key) + '" aria-label="' + esc(g.titulo + ', ' + C.fechaCorta(g) + '. Pulsa para ver la ficha') + '">';
+    var h = '<article class="gc' + (g.deseado ? ' des' : '') + (chica ? ' gc-s' : '') + '" tabindex="0" role="button" aria-haspopup="dialog" data-k="' + esc(g.key) + '" aria-label="' + esc(g.titulo + ', ' + C.fechaCorta(g) + '. Pulsa para ver la ficha') + '">';
     h += '<div class="gc-p' + (img ? '' : ' sin') + '">';
     if (img) h += '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="200" height="300" onerror="this.parentNode.classList.add(\'sin\');this.remove()">';
     h += '<span class="gc-ft" aria-hidden="true">' + esc(g.titulo) + '</span>';
-    if ((g.pop || 0) >= 500) h += '<span class="gc-b">' + ico('star') + 'Muy esperado</span>';
+    if (conDia) h += '<span class="gc-d">' + esc(etDia(g.fecha)) + '</span>';
+    if ((g.nivel || 0) >= 5 || (g.pop || 0) >= 500) h += '<span class="gc-b">' + ico('star') + 'Muy esperado</span>';
     else if (g.propio) h += '<span class="gc-b suyo">En tu calendario</span>';
     h += '<button type="button" class="gc-h" data-h="' + esc(g.key) + '" aria-pressed="' + (g.deseado ? 'true' : 'false') + '" aria-label="' + (g.deseado ? 'Quitar de deseados: ' : 'Añadir a deseados: ') + esc(g.titulo) + '">' + ico('heart') + '</button>';
     h += '</div><h3 class="gc-n">' + esc(g.titulo) + '</h3><p class="gc-m">' + esc(plats(g, 3)) + '</p></article>';
@@ -88,7 +90,15 @@
   }
   function pintarDias() {
     var l = lista(), h = '', total = 0, run = [];
-    for (var i = 0; i < 7; i++) {
+    if (F.ord === 'pot') {
+      var fin = C.sumar(F.sem, 6);
+      var sm = l.filter(function (g) { return g.fecha >= F.sem && g.fecha <= fin; }).sort(porPot);
+      total = sm.length;
+      var altos = sm.filter(function (g) { return g.imp; }), bajos = sm.filter(function (g) { return !g.imp; });
+      if (altos.length) h += '<section class="pt"><h3 class="pt-h">' + ico('star') + 'Los más esperados<small>' + altos.length + '</small></h3><div class="sd-g">' + altos.map(function (g) { return tarjeta(g, true); }).join('') + '</div></section>';
+      if (bajos.length) h += '<section class="pt pt-r"><h3 class="pt-h">' + (altos.length ? 'Resto de lanzamientos' : 'Lanzamientos') + '<small>' + bajos.length + '</small></h3><div class="sd-g">' + bajos.map(function (g) { return tarjeta(g, true, true); }).join('') + '</div></section>';
+    }
+    else for (var i = 0; i < 7; i++) {
       var f = C.sumar(F.sem, i), p = C.partes(f), d = C.deIso(f);
       var gs = l.filter(function (g) { return g.fecha === f; }).sort(porPop);
       total += gs.length;
@@ -102,7 +112,7 @@
       h += '<div class="sd-g"' + (cerr ? ' hidden' : '') + '>' + gs.map(tarjeta).join('') + '</div>';
       h += '</section>';
     }
-    h += vaciosHTML(run);
+    if (F.ord !== 'pot') h += vaciosHTML(run);
     $('#s-dias').innerHTML = h;
     $('#s-total').textContent = total ? total + (total === 1 ? ' lanzamiento' : ' lanzamientos') : '';
     if (!total) {
@@ -117,6 +127,7 @@
   }
   function pintarFiltros() {
     $$('#s-imp button').forEach(function (b) { var on = (b.dataset.i === 'imp') === F.imp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('#s-ord button').forEach(function (b) { var on = b.dataset.o === F.ord; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     var hay = {}; conFecha().forEach(function (g) { var o = C.grupos(g); Object.keys(o).forEach(function (k) { hay[k] = (hay[k] || 0) + 1; }); });
     var ph = '<button type="button" class="pc' + (F.plat === '' ? ' on' : '') + '" data-p="" aria-pressed="' + (F.plat === '') + '">Todas</button>';
     C.GRUPOS.forEach(function (gr) { if (hay[gr[0]]) ph += '<button type="button" class="pc' + (F.plat === gr[0] ? ' on' : '') + '" data-p="' + gr[0] + '" aria-pressed="' + (F.plat === gr[0]) + '">' + gr[1] + '</button>'; });
@@ -167,6 +178,7 @@
     clearTimeout(tOcultar);
     var hoja = usaHoja();
     hcKey = g.key; hcFijo = !!fijar || hoja;
+    if (fondoHc) { fondoHc.destroy(); fondoHc = null; }
     hc.innerHTML = hcHTML(g);
     hc.classList.toggle('hoja', hoja);
     hc.setAttribute('aria-label', 'Ficha de ' + g.titulo);
@@ -174,7 +186,9 @@
     if (hoja) { document.documentElement.classList.add('hc-bloq'); hc.scrollTop = 0; var x = $('.hc-x', hc); if (x) x.focus({ preventScroll: true }); }
     else colocar(card);
     $$('.gc.act').forEach(function (e) { e.classList.remove('act'); }); card.classList.add('act');
+    if (window.TGV && g.trailer) { var hm = $('.hc-m', hc); if (hm) fondoHc = TGV.fondo(hm, g.trailer, { retraso: 600 }); }
   }
+  var fondoHc = null;
   function colocar(card) {
     var r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var w = hc.offsetWidth, h = hc.offsetHeight;
@@ -187,6 +201,7 @@
   function cerrarHc() {
     clearTimeout(tMostrar); clearTimeout(tOcultar);
     if (hc.hidden) return;
+    if (fondoHc) { fondoHc.destroy(); fondoHc = null; }
     hc.hidden = true; bg.hidden = true; hcKey = null; hcFijo = false;
     document.documentElement.classList.remove('hc-bloq');
     $$('.gc.act').forEach(function (e) { e.classList.remove('act'); });
@@ -218,6 +233,7 @@
       }
       if ((b = t.closest('[data-d]'))) { var f = b.dataset.d; cerrados[f] = !cerrados[f]; pintarDias(); return; }
       if ((b = t.closest('[data-w]'))) { irSemana(b.dataset.w); return; }
+      if ((b = t.closest('#s-ord button'))) { F.ord = b.dataset.o; guardarPref(); pintar(); return; }
       if ((b = t.closest('#s-imp button'))) { F.imp = b.dataset.i === 'imp'; guardarPref(); pintar(); return; }
       if ((b = t.closest('#s-plat .pc'))) { F.plat = b.dataset.p; guardarPref(); pintar(); return; }
       if (t.closest('#s-des')) { F.des = !F.des; pintar(); return; }

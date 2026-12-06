@@ -8,7 +8,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = C.esc;
   var Z = { cat: 'todos', plat: '', gen: '', q: '', ord: 'prox' };
-  var lista = [], detKey = null, tNota = 0;
+  var lista = [], detKey = null, tNota = 0, fondoZ = null;
   var CORTO = { 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'Xbox Series X|S': 'Xbox Series', 'Xbox One': 'Xbox One', 'Nintendo Switch': 'Switch', 'Nintendo Switch 2': 'Switch 2', 'PC (acceso anticipado)': 'PC (EA)' };
   var GR = { pc: 'PC', ps: 'PlayStation', xbox: 'Xbox', sw: 'Switch', mov: 'Móvil' };
   function ico(n, c) { return '<svg class="i' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
@@ -158,7 +158,8 @@
     h += '<div class="zdbt"><button type="button" class="zbtn" data-trl="' + esc(g.key) + '">' + ico('play') + (hayT ? 'Tráiler' : 'Buscar tráiler') + '</button>';
     if (g.enlace) h += '<a class="zbtn" href="' + esc(g.enlace) + '" target="_blank" rel="noopener">' + ico('out') + 'Ficha</a>';
     h += '<button type="button" class="zbtn dng" data-quitar="' + esc(g.key) + '">' + ico('trash') + 'Quitar</button></div></div>';
-    var d = $('#z-det'); d.innerHTML = h; abrir(d);
+    var d = $('#z-det'); if (fondoZ) { fondoZ.destroy(); fondoZ = null; } d.innerHTML = h; abrir(d);
+    if (window.TGV && hayT) { var zm = d.querySelector('.zdm'); if (zm) fondoZ = TGV.fondo(zm, g.trailer, { retraso: 900 }); }
   }
   function guardarNota() {
     var ta = $('#z-nota'); if (!ta || !detKey) return;
@@ -262,9 +263,9 @@
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('zk2')) { e.preventDefault(); e.target.click(); }
     });
     $$('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) cerrar(d); }); });
-    $('#z-det').addEventListener('close', function () { guardarNota(); detKey = null; });
+    $('#z-det').addEventListener('close', function () { guardarNota(); detKey = null; if (fondoZ) { fondoZ.destroy(); fondoZ = null; } });
     $('#z-det').addEventListener('input', function (e) { if (e.target.id === 'z-nota') { clearTimeout(tNota); tNota = setTimeout(guardarNota, 700); } });
-    $('#tv').addEventListener('close', function () { $('#tv-b').innerHTML = ''; });
+    $('#tv').addEventListener('close', function () { if (window.TGV) TGV.cerrar(); $('#tv-b').innerHTML = ''; $('#tv-b').classList.remove('tgv-m'); });
     $('#tv-x').addEventListener('click', function () { cerrar($('#tv')); });
     $('#z-add-b').addEventListener('click', abrirAñadir);
     $('#z-q').addEventListener('input', function () { Z.q = this.value.trim(); pintarGrid(); });

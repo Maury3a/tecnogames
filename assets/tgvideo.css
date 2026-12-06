@@ -1,0 +1,29 @@
+/* Tráilers que se reproducen solos, sin controles de YouTube (assets/tgvideo.js) */
+.tgv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1s ease;pointer-events:none;background:transparent;z-index:1}
+.tgv.on{opacity:1}
+.tgv iframe{position:absolute;border:0;pointer-events:none;max-width:none}
+.stage .tgv{filter:brightness(.78) saturate(1.05)}
+.hc-m .tgv,.zdm .tgv{z-index:1}
+.hc-m .hc-pl,.zdm .zhp,.zdm button{z-index:3}
+.tgv-snd{position:absolute;right:8px;bottom:8px;z-index:4;width:38px;height:38px;border:0;border-radius:50%;background:rgba(18,20,42,.72);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,transform .2s}
+.tgv-snd:hover{background:rgba(18,20,42,.92);transform:scale(1.07)}
+.tgv-snd[aria-pressed=true]{background:var(--y,#ffcc00);color:#12142a}
+/* ventana grande */
+.tvb.tgv-m{position:relative;overflow:hidden;background:#000}
+.tgv-p{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.tgv-p.on{opacity:1}
+.tgv-vel{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.tgv-vel.on{opacity:1}
+.tgv-vel span{width:92px;height:92px;border-radius:50%;background:rgba(255,204,0,.95);color:#111;display:grid;place-items:center;padding-left:6px}
+.tvb .tgv-p iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.tgv-tapa{position:absolute;left:0;right:0;top:0;bottom:58px;border:0;background:transparent;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.tgv-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:22px 12px 10px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent);z-index:3}
+.tgv-bar button{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.tgv-bar button:hover{background:rgba(255,255,255,.3)}
+.tgv-bar button:focus-visible,.tgv-tapa:focus-visible,.tgv-snd:focus-visible{outline:3px solid var(--y,#ffcc00);outline-offset:2px}
+.tgv-err{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;font-size:15px}
+.tgv-err a{color:#ffdc5c;font-weight:700}
+@media (prefers-reduced-motion:reduce){.tgv{transition:none}}
+.stage>:not(.tgv):not(.bl){z-index:2}
+.stage>.tgv-snd{z-index:4}
+.hc-m>.hc-pl{z-index:3}

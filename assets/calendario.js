@@ -240,7 +240,9 @@
     return h + '</aside>';
   }
 
+  var fondoDet = null;
   function pintarDetalle() {
+    if (fondoDet) { fondoDet.destroy(); fondoDet = null; }
     var cont = $('#det'), e = sel && buscar(sel);
     if (e && !visibles().some(function (x) { return x.id === e.id; })) e = null;
     if (!e) {
@@ -277,6 +279,7 @@
     h += '<button type="button" class="b dng' + (confirmar === e.id ? ' ask' : '') + '" data-del="' + esc(e.id) + '">' + ico('trash') + (confirmar === e.id ? '¿Seguro? Pulsa otra vez' : 'Quitar') + '</button></div>';
     h += '</div></article>';
     cont.innerHTML = h;
+    if (window.TGV && e.trailer) { var stg = cont.querySelector('.stage'); if (stg) fondoDet = TGV.fondo(stg, e.trailer, { sonido: true, retraso: 900 }); }
   }
 
   function itemHTML(e) {
@@ -435,6 +438,7 @@
       return;
     }
     var dlg = $('#tv'), b = $('#tv-b'), f = $('#tv-f');
+    if (window.TGV) TGV.cerrar();
     $('#tv-t').textContent = e.titulo + (t.titulo && !/^tr[aá]iler$/i.test(t.titulo) ? ' · ' + t.titulo : ' · Tráiler');
     if (t.tipo === 'mp4') {
       b.innerHTML = '<video controls autoplay playsinline' + (t.poster ? ' poster="' + esc(t.poster) + '"' : '') + ' src="' + esc(t.url) + '"></video>';
@@ -442,9 +446,12 @@
     } else if (t.tipo === 'dailymotion') {
       b.innerHTML = '<iframe src="https://www.dailymotion.com/embed/video/' + encodeURIComponent(t.id) + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
       f.innerHTML = 'Vídeo de Filmaffinity. ¿Se ve en negro o no carga? <a class="tvb" href="https://www.dailymotion.com/video/' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">▶ Abrir en Dailymotion</a>';
+    } else if (window.TGV) {
+      TGV.modal(b, t.id, e.titulo);
+      f.innerHTML = 'Pulsa el vídeo para pausar. <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">Abrir en YouTube</a>.';
     } else {
-      b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
-      f.innerHTML = 'Si no carga, <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">ábrelo en YouTube</a>.';
+      b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0&playsinline=1&controls=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Tráiler de ' + esc(e.titulo) + '"></iframe>';
+      f.innerHTML = '';
     }
     dlg.showModal();
   }
@@ -637,7 +644,7 @@
     });
     $('#tv-x').addEventListener('click', function () { $('#tv').close(); });
     $('#tv').addEventListener('click', function (e) { if (e.target === this) this.close(); });
-    $('#tv').addEventListener('close', function () { $('#tv-b').innerHTML = ''; });
+    $('#tv').addEventListener('close', function () { if (window.TGV) TGV.cerrar(); $('#tv-b').innerHTML = ''; $('#tv-b').classList.remove('tgv-m'); });
     if (window.innerWidth >= 1100) { $('#noti').classList.add('open'); $('#b-bell').setAttribute('aria-expanded', 'true'); }
   }
 

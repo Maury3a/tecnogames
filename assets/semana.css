@@ -205,3 +205,25 @@ html.hc-bloq{overflow:hidden}
   .s-sel select{width:100%}
 }
 @media (hover:none) and (pointer:coarse){.evl{min-height:44px;display:inline-flex;align-items:center}}
+
+/* ---------- orden por potencia ---------- */
+.pt{margin:6px 0 22px}
+.pt-h{display:flex;align-items:center;gap:8px;margin:0 2px 14px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.pt-h .i{width:19px;height:19px;color:#e0a800;fill:currentColor}
+.pt-h small{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:var(--y3);color:var(--ink);font-size:12.5px;font-weight:800}
+.pt-r .pt-h{font-size:16px;color:#4a4e70}
+.gc-d{position:absolute;left:6px;top:6px;padding:3px 8px;border-radius:8px;background:rgba(18,20,42,.78);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;backdrop-filter:blur(4px);z-index:1}
+.gc-s{width:112px}
+.gc-s .gc-n{font-size:12.5px;margin-top:7px}
+.gc-s .gc-m{font-size:11px}
+.gc-s .gc-h{width:30px;height:30px}
+.gc-s .gc-h .i{width:15px;height:15px}
+.gc-s .gc-ft{font-size:12.5px}
+#s-ord .lg{display:inline}
+@media (max-width:760px){
+  #s-ord .lg{display:none}
+  .gc-s{width:calc((100% - 30px)/4)}
+}
+@media (max-width:430px){
+  .gc-s{width:calc((100% - 20px)/3)}
+}
