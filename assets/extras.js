@@ -119,7 +119,7 @@
   }
 
   /* ---------- guías oficiales de internet ---------- */
-  var dlg = null, estado = { filtro: 'todas', sel: null };
+  var dlg = null, estado = { filtro: 'todas', sel: null, bot: false };
   function frase(j, g) {
     return 'Convierte la guía de ' + g.fuente + ' de ' + j.titulo + ' (' + g.url + ') en guía oficial de Tecnogames, con el mismo formato que la de Star Ocean y con todo su contenido reescrito con mis palabras' + (g.idioma === 'EN' ? ' y traducido entero al español.' : '.');
   }
@@ -142,9 +142,10 @@
 
     function crear() {
       dlg = document.createElement('dialog'); dlg.className = 'gdlg'; dlg.setAttribute('aria-labelledby', 'g-t');
-      dlg.innerHTML = '<div class="gin"><header class="ghd"><div><p class="dk" id="g-k"></p><h2 id="g-t">Guías oficiales de internet</h2></div><button type="button" class="gx" id="g-x" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header><div class="gbody" id="g-b"></div></div>';
+      dlg.innerHTML = '<div class="gin"><header class="ghd"><div><p class="dk" id="g-k"></p><h2 id="g-t">Guías oficiales de internet</h2></div><div class="gha"><button type="button" class="btn gh sm" id="g-bot"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg><span>Tecnobot</span></button><button type="button" class="gx" id="g-x" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div></header><div class="gbody" id="g-b"></div></div>';
       document.body.appendChild(dlg);
       dlg.querySelector('#g-x').addEventListener('click', function () { dlg.close(); });
+      dlg.querySelector('#g-bot').addEventListener('click', function () { estado.bot = !estado.bot; estado.sel = null; pintar(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       dlg.addEventListener('close', function () { estado.sel = null; });
     }
@@ -153,6 +154,12 @@
       datos();
       var b = dlg.querySelector('#g-b'), h = '';
       dlg.querySelector('#g-k').textContent = j.titulo;
+      var bt = dlg.querySelector('#g-bot');
+      bt.querySelector('span').textContent = estado.bot ? 'Guías' : 'Tecnobot';
+      bt.querySelector('use').setAttribute('href', estado.bot ? '#i-book' : '#i-bot');
+      dlg.querySelector('#g-t').textContent = estado.bot ? 'Tecnobot' : 'Guías oficiales de internet';
+      b.classList.toggle('tbmode', !!estado.bot);
+      if (estado.bot && window.TGBot) { TGBot.montar(b, j); return; }
       if (j.guia && j.guia !== 'pronto') h += '<div class="gbn"><b>Este juego ya tiene guía oficial de Tecnogames.</b> <a href="' + esc(j.guia) + '">Abrirla</a></div>';
       if (!lista.length) {
         var f = 'Busca las guías de internet de ' + j.titulo + ', mide cuántas palabras tiene cada una y añádelas a Tecnogames.';
@@ -201,7 +208,7 @@
       });
     }
 
-    abrirBtn.addEventListener('click', function () { if (!dlg) crear(); estado.sel = null; estado.filtro = 'todas'; pintar(); dlg.showModal(); });
+    abrirBtn.addEventListener('click', function () { if (!dlg) crear(); estado.sel = null; estado.filtro = 'todas'; estado.bot = false; pintar(); dlg.showModal(); });
     return { abierta: function () { return !!(dlg && dlg.open); }, cerrar: function () { if (dlg && dlg.open) dlg.close(); }, abrir: function () { abrirBtn.click(); } };
   }
 
