@@ -385,6 +385,188 @@ def ps_estreno(nombre):
     }
 
 
+# ---------------------------------------------------------------- videojuegos y eventos: Releases.com
+
+RL = 'https://www.releases.com'
+GENEROS_RL = {
+    'action': 'Acción', 'adventure': 'Aventura', 'rpg': 'Rol', 'jrpg': 'JRPG', 'indie': 'Indie', 'metroidvania': 'Metroidvania',
+    'platformer': 'Plataformas', 'open world': 'Mundo abierto', 'hack and slash': 'Hack and slash', 'horror': 'Terror',
+    'simulation': 'Simulación', 'strategy': 'Estrategia', 'puzzle': 'Puzles', 'racing': 'Carreras', 'sports': 'Deportes',
+    'shooter': 'Disparos', 'fps': 'Disparos en primera persona', 'fighting': 'Lucha', 'roguelike': 'Roguelike',
+    'survival': 'Supervivencia', 'stealth': 'Sigilo', 'arcade': 'Arcade', 'sandbox': 'Sandbox', 'card game': 'Cartas',
+    'visual novel': 'Novela visual', 'dating sim': 'Simulación de citas', 'crafting': 'Crafteo', 'soulslike': 'Soulslike',
+    'souls like': 'Soulslike', 'city builder': 'Construcción de ciudades', 'tower defense': 'Defensa de torres',
+    'rhythm': 'Ritmo', 'music': 'Música', 'party': 'Fiesta', 'turn based': 'Por turnos', 'tactical': 'Táctico',
+    'beat em up': 'Beat em up', 'farming': 'Granjas', 'driving': 'Conducción', 'mmo': 'MMO', 'moba': 'MOBA',
+    'comedy': 'Comedia', 'drama': 'Drama', 'thriller': 'Suspense', 'sci fi': 'Ciencia ficción', 'fantasy': 'Fantasía',
+}
+PLAT_RL = {
+    'switch 2': 'Nintendo Switch 2', 'switch': 'Nintendo Switch', 'xbox series x': 'Xbox Series X|S', 'xbox series s': 'Xbox Series X|S',
+    'pc early access': 'PC (acceso anticipado)', 'ps5': 'PlayStation 5', 'ps4': 'PlayStation 4',
+}
+ORDEN_PLAT = ['PC', 'PC (acceso anticipado)', 'PlayStation 5', 'PlayStation 4', 'Xbox Series X|S', 'Xbox One', 'Nintendo Switch 2', 'Nintendo Switch']
+
+
+def rl_abrir(ruta):
+    url = ruta if ruta.startswith('http') else RL + ruta
+    ultimo = None
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA_NAV, 'Accept': 'text/html,application/xhtml+xml',
+                                                       'Accept-Language': 'en-US,en;q=0.8'})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError as ex:
+            ultimo = ex
+            log('  Releases.com HTTP', ex.code, url[:110])
+            if ex.code in (403, 404):
+                break
+        except Exception as ex:  # noqa: BLE001
+            ultimo = ex
+            log('  error de red', url[:110], ex)
+        time.sleep(2 + i * 3)
+    raise RuntimeError('No se pudo abrir Releases.com (%s)' % ultimo)
+
+
+def rl_slug_de(nombre):
+    """Si el usuario pega una dirección de Releases.com, devuelve el slug; si no, ''."""
+    m = re.search(r'releases\.com/p/([a-z0-9\-]+)', nombre or '', re.I)
+    return m.group(1).lower() if m else ''
+
+
+def rl_candidatos(nombre):
+    s = rl_slug_de(nombre)
+    if s:
+        return [s]
+    base = re.sub(r'[\'’`]', '', nombre.lower())
+    base = re.sub(r'[^a-z0-9]+', '-', base).strip('-')
+    c = [base]
+    if base.startswith('the-'):
+        c.append(base[4:])
+    else:
+        c.append('the-' + base)
+    sin_subt = re.sub(r'[^a-z0-9]+', '-', re.sub(r'[\'’`]', '', re.split(r'[:\-–]', nombre.lower())[0])).strip('-')
+    if sin_subt and sin_subt not in c:
+        c.append(sin_subt)
+    return [x for x in c if x][:4]
+
+
+def _plataforma_rl(n):
+    k = P.norm(n)
+    if k in PLAT_RL:
+        return PLAT_RL[k]
+    return n.strip()
+
+
+def rl_ficha(h):
+    """Ficha de un producto de Releases.com (juego o evento) -> dict, o None si no existe."""
+    sp = soup(h)
+    t = sp.select_one('h1.RWP-Product-MainInfoView-Name') or sp.find('h1')
+    nombre = P.limpio(t.get_text()) if t else ''
+    if not nombre or nombre.lower() == 'product not found':
+        return None
+    tipo = P.limpio((sp.select_one('.RWP-Product-MainInfoView-MetaType') or sp.new_tag('x')).get_text())
+    fechas, plats = [], []
+    for it in sp.select('.RWP-Product-ReleaseInfoView-DateListItem'):
+        n = it.select_one('.RWP-Product-ReleaseInfoView-Item')
+        d = it.select_one('.RWP-Product-ReleaseInfoView-ItemReleaseDate')
+        if not n or not d:
+            continue
+        pn = P.limpio(n.get_text())
+        txt = P.limpio(d.get_text()).replace('*', '').strip()
+        if re.search(r'pre-?order|reserva', pn, re.I):
+            continue
+        iso, prec = parsear_fecha(txt)
+        fechas.append((iso, prec, txt))
+        plats.append(_plataforma_rl(pn))
+    dias = sorted(f for f in fechas if f[1] == 'dia')
+    if dias:
+        fecha, prec = dias[0][0], 'dia'
+    else:
+        otros = sorted((f for f in fechas if f[0]), key=lambda f: f[0])
+        fecha, prec = (otros[0][0], otros[0][1]) if otros else ('', 'tbd')
+    vistos = []
+    for pn in plats:
+        if pn not in vistos:
+            vistos.append(pn)
+    vistos.sort(key=lambda x: ORDEN_PLAT.index(x) if x in ORDEN_PLAT else 99)
+    etiquetas = [P.limpio(a.get_text()) for a in sp.select('.RWP-Product-MainInfoView-Tag')]
+    generos = []
+    for e in etiquetas:
+        g = GENEROS_RL.get(P.norm(e))
+        if g and g not in generos:
+            generos.append(g)
+    res = sp.select_one('.RWP-Product-MainInfoView-SummaryLong') or sp.select_one('.RWP-Product-MainInfoView-SummaryShort')
+    resumen = P.limpio(res.get_text()) if res else ''
+    img = sp.select_one('img.RWP-Product-MainInfoView-Img')
+    portada = ''
+    if img:
+        portada = img.get('src') or img.get('data-src') or ''
+    if not portada:
+        m = re.search(r'https://cdn\.releases\.com/img/image/[0-9a-f\-]+\.(?:jpg|jpeg|png|webp)(?:/\d+)?', h)
+        portada = m.group(0) if m else ''
+    portadas = []
+    if portada:
+        base = re.sub(r'/\d+$', '', portada.split('?')[0])
+        portadas = [base + '/600', base + '/400', base]
+    videos = []
+    for m in re.finditer(r'ytimg\.com/vi/([\w-]{11})/', h):
+        if m.group(1) not in videos:
+            videos.append(m.group(1))
+    enlaces = {}
+    for a in sp.select('.RWP-Product-MainInfoView-LinksPanel a'):
+        href = a.get('href') or ''
+        if href.startswith('http'):
+            enlaces[P.limpio(a.get_text())] = href
+    return {'titulo': nombre, 'tipo': tipo, 'fecha': fecha, 'precision': prec, 'plataformas': vistos, 'generos': generos,
+            'etiquetas': etiquetas, 'resumen': resumen, 'portadas': portadas, 'videos': videos[:5], 'enlaces': enlaces}
+
+
+def yt_titulo(vid):
+    try:
+        u = 'https://www.youtube.com/oembed?format=json&url=' + urllib.parse.quote('https://www.youtube.com/watch?v=' + vid, safe='')
+        return json.loads(P.http(u, tries=1, timeout=12).decode('utf-8')).get('title') or ''
+    except Exception:  # noqa: BLE001
+        return ''
+
+
+def rl_trailer(videos):
+    if not videos:
+        return None
+    mejor = None
+    for v in videos[:4]:
+        t = yt_titulo(v)
+        if t and re.search(r'trailer|tr[aá]iler|teaser|reveal|launch|gameplay|announce', t, re.I) and not re.search(r'review|reaction|análisis', t, re.I):
+            return {'tipo': 'youtube', 'id': v, 'titulo': recortar(t, 80)}
+        if mejor is None:
+            mejor = {'tipo': 'youtube', 'id': v, 'titulo': recortar(t, 80) if t else 'Tráiler'}
+    return mejor
+
+
+def rl_estreno(nombre):
+    """Busca el juego en Releases.com por su dirección (slug) y devuelve los datos como los demás orígenes."""
+    for slug in rl_candidatos(nombre):
+        try:
+            h = rl_abrir('/p/' + slug)
+        except Exception as ex:  # noqa: BLE001
+            log('  Releases.com:', ex)
+            return None
+        f = rl_ficha(h)
+        if not f or not re.search(r'game', f['tipo'], re.I):
+            log('  Releases.com: no hay juego en /p/%s' % slug)
+            continue
+        if not rl_slug_de(nombre) and P.parecido(f['titulo'], nombre) < 0.5:
+            log('  Releases.com: «%s» no se parece a «%s»' % (f['titulo'], nombre))
+            continue
+        return {
+            'titulo': f['titulo'], 'fecha': f['fecha'], 'precision': f['precision'], 'devs': [], 'pubs': [], 'generos': f['generos'],
+            'plataformas': f['plataformas'], 'sinopsis': f['resumen'], 'sinopsis_en_ingles': True, 'portadas': f['portadas'],
+            'trailer': rl_trailer(f['videos']), 'enlace': RL + '/p/' + slug, 'fuente': 'Releases.com', 'ref': {'releases': slug},
+        }
+    return None
+
+
+
 def _fila(k, v):
     return [k, v] if v else None
 
@@ -431,10 +613,11 @@ def duplicado(lista, tipo, titulo, ref=None):
 def pedir_juego(lista, nombre):
     if duplicado(lista, 'juego', nombre):
         return None, '«%s» ya estaba en el calendario.' % nombre
-    d = None
-    g = igdb_buscar(nombre)
-    if g:
-        d = igdb_datos(g)
+    d = rl_estreno(nombre)
+    if not d:
+        g = igdb_buscar(nombre)
+        if g:
+            d = igdb_datos(g)
     if not d:
         log('  pruebo en Steam')
         d = steam_estreno(nombre)
@@ -442,7 +625,7 @@ def pedir_juego(lista, nombre):
         log('  pruebo en PlayStation Store')
         d = ps_estreno(nombre)
     if not d:
-        return None, ('No he encontrado «%s» en IGDB, Steam ni PlayStation Store. Prueba con el nombre completo o en inglés.' % nombre)
+        return None, ('No he encontrado «%s» en Releases.com, IGDB, Steam ni PlayStation Store. Prueba con el nombre completo o en inglés.' % nombre)
     dup = duplicado(lista, 'juego', d['titulo'], d['ref'])
     if dup:
         return None, '«%s» ya estaba en el calendario.' % d['titulo']
@@ -450,8 +633,8 @@ def pedir_juego(lista, nombre):
     lista.insert(0, e)
     log('  estreno:', json.dumps(e, ensure_ascii=False)[:900])
     msg = 'Añadido al calendario: **%s** (%s). Datos de %s, en español.' % (e['titulo'], e['fechaTxt'], d['fuente'])
-    if d['fuente'] != 'IGDB' and not igdb_claves()[0]:
-        msg += '\n\nNota: no hay claves de IGDB configuradas en el repositorio, así que he usado %s. Con las claves gratuitas de Twitch (IGDB_CLIENT_ID e IGDB_CLIENT_SECRET) usaré IGDB.' % d['fuente']
+    if d['fuente'] in ('Steam', 'PlayStation Store') and not igdb_claves()[0]:
+        msg += '\n\nNota: no estaba en Releases.com ni hay claves de IGDB configuradas en el repositorio, así que he usado %s.' % d['fuente']
     return 'Añadir estreno: %s' % e['titulo'], msg
 
 

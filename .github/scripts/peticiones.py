@@ -805,15 +805,27 @@ def pedir_eliminar(juegos, juego_id, nombre):
 
 # ---------------------------------------------------------------- petición
 
+def separar_nombres(texto):
+    """Varios nombres en una misma línea se separan con punto y coma."""
+    return [re.sub(r'\s+', ' ', x).strip()[:120] for x in re.split(r'\s*;\s*', texto or '') if x.strip()]
+
+
 def leer_peticion():
     if os.environ.get('EVENTO') == 'workflow_dispatch':
-        return {'tipo': os.environ.get('IN_TIPO', ''), 'nombre': os.environ.get('IN_NOMBRE', ''), 'juego': os.environ.get('IN_JUEGO', '')}
+        nom = os.environ.get('IN_NOMBRE', '')
+        return {'tipo': os.environ.get('IN_TIPO', ''), 'nombre': nom, 'nombres': separar_nombres(nom.replace('\n', ';')),
+                'juego': os.environ.get('IN_JUEGO', '')}
     cuerpo = os.environ.get('ISSUE_BODY', '')
-    p = {}
+    p = {'nombres': []}
     for linea in cuerpo.splitlines():
         m = re.match(r'^\s*(tipo|juego|nombre)\s*:\s*(.+?)\s*$', linea, re.I)
-        if m and m.group(1).lower() not in p:
-            p[m.group(1).lower()] = m.group(2)
+        if not m:
+            continue
+        k = m.group(1).lower()
+        if k == 'nombre':
+            p['nombres'] += separar_nombres(m.group(2))
+        if k not in p:
+            p[k] = m.group(2)
     return p
 
 
@@ -855,32 +867,50 @@ def responder(texto, cerrar=True):
         sh('gh', 'issue', 'close', n, check=False)
 
 
-def main_estrenos(tipo, nombre, eid):
-    """Calendario de estrenos: lo hace estrenos.py y aquí solo se guarda y se responde."""
+def main_estrenos(tipo, nombres, eid):
+    """Calendario de estrenos: lo hace estrenos.py y aquí solo se guarda y se responde. Admite varios nombres de golpe."""
     import estrenos
     lista = estrenos.leer()
-    try:
-        commit, msg = estrenos.atender(tipo, lista, nombre, eid)
-    except Exception as e:  # noqa: BLE001
-        log('ERROR', repr(e))
-        responder('No he podido completar la petición (%s). Vuelve a intentarlo en un rato o pídemelo en el chat.' % e, cerrar=False)
-        return 1
-    log('Resultado:', msg)
+    mensajes, commits, fallos = [], [], 0
+    for n in nombres:
+        try:
+            commit, msg = estrenos.atender(tipo, lista, n, eid)
+        except Exception as e:  # noqa: BLE001
+            log('ERROR', n, repr(e))
+            mensajes.append('No he podido completar «%s» (%s).' % (n, e))
+            fallos += 1
+            continue
+        log('Resultado:', msg)
+        mensajes.append(msg)
+        if commit:
+            commits.append(commit)
+        else:
+            fallos += 1 if not re.search(r'ya estaba|Quitado', msg) else 0
+    msg = '\n\n'.join(mensajes)
     if PRUEBA:
         log('Modo prueba: no se guarda nada.')
         return 0
-    if commit:
+    if commits:
         estrenos.escribir(lista)
+        if len(commits) == 1:
+            mensaje = commits[0]
+        else:
+            tit = [c.split(': ', 1)[-1] for c in commits]
+            mensaje = ('Añadir estrenos: ' + ', '.join(tit))[:140]
 
         def rehacer():
             nueva = estrenos.leer()
-            estrenos.atender(tipo, nueva, nombre, eid)
+            for n in nombres:
+                try:
+                    estrenos.atender(tipo, nueva, n, eid)
+                except Exception as e:  # noqa: BLE001
+                    log('ERROR al rehacer', n, repr(e))
             estrenos.escribir(nueva)
 
-        guardar(commit, rehacer)
+        guardar(mensaje, rehacer)
         msg += '\n\nSe verá en el calendario en un par de minutos.'
-    responder(msg)
-    return 0
+    responder(msg, cerrar=bool(commits) or not fallos)
+    return 1 if fallos and not commits else 0
 
 
 def main():
@@ -894,7 +924,7 @@ def main():
         responder('No entiendo esta petición: falta el tipo (mod, juego, eliminar, estreno-juego, estreno-pelicula o estreno-eliminar) o el nombre.', cerrar=False)
         return 1
     if tipo.startswith('estreno'):
-        return main_estrenos(tipo, nombre, (p.get('juego') or '').strip())
+        return main_estrenos(tipo, p.get('nombres') or [nombre], (p.get('juego') or '').strip())
     juegos = leer()
     try:
         if tipo == 'mod':
