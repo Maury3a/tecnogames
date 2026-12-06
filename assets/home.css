@@ -480,3 +480,7 @@ body.ord .th.g.over{outline:3px solid var(--y);outline-offset:-3px}
 
 .tbp>span:first-child{flex:1;min-width:0}
 .tbq{display:flex;gap:14px;flex:none}
+
+.th.pend{position:relative}
+.th.pend .pq{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:700 16px/24px Inter,sans-serif;text-align:center;cursor:pointer}
+.th.pend .pq:hover{background:#000}

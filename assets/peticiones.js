@@ -7,13 +7,14 @@
   var KEY = 'tg:pend';
   var MAX_EDAD = 2 * 24 * 3600 * 1000;
   var MAX_EDAD_ELIMINAR = 3 * 3600 * 1000;
+  var MAX_EDAD_JUEGO = 60 * 60 * 1000;
 
   function norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   function leer() {
     var l = [];
     try { l = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) {}
     var ahora = Date.now();
-    return l.filter(function (p) { return p && p.nombre && ahora - (p.t || 0) < (p.tipo === 'eliminar' ? MAX_EDAD_ELIMINAR : MAX_EDAD); });
+    return l.filter(function (p) { return p && p.nombre && ahora - (p.t || 0) < (p.tipo === 'eliminar' ? MAX_EDAD_ELIMINAR : p.tipo === 'juego' ? MAX_EDAD_JUEGO : MAX_EDAD); });
   }
   function guardar(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
 
@@ -38,6 +39,8 @@
   }
   /* ids de juegos cuya eliminación está pedida y aún no se ha reflejado en los datos */
   function eliminados() { return leer().filter(function (p) { return p.tipo === 'eliminar'; }).map(function (p) { return p.juego; }); }
+  /* descarta una petición pendiente (por si se quedó sin respuesta) */
+  function descartar(p) { guardar(leer().filter(function (x) { return !(x.t === p.t && x.tipo === p.tipo && x.nombre === p.nombre); })); }
   function deshacer(id) { guardar(leer().filter(function (p) { return !(p.tipo === 'eliminar' && p.juego === id); })); }
 
   /* mientras haya algo pendiente, mira cada 30 s si los datos de la web ya lo traen y recarga */
@@ -143,5 +146,5 @@
   function abierta() { return !!(dlg && dlg.open); }
   function cerrar() { if (dlg && dlg.open) dlg.close(); }
 
-  window.TGPet = { abrir: abrir, abierta: abierta, cerrar: cerrar, limpiar: limpiar, pendientes: pendientes, eliminados: eliminados, deshacer: deshacer, vigilar: vigilar, issues: 'https://github.com/' + REPO + '/issues' };
+  window.TGPet = { abrir: abrir, abierta: abierta, cerrar: cerrar, limpiar: limpiar, pendientes: pendientes, eliminados: eliminados, deshacer: deshacer, descartar: descartar, vigilar: vigilar, issues: 'https://github.com/' + REPO + '/issues' };
 })();

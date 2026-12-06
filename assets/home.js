@@ -131,6 +131,10 @@
       b.title = viejo ? 'No ha llegado todavía: revisa la petición en GitHub' : 'Preparando la ficha de ' + p.nombre;
       b.innerHTML = viejo ? '<span>' + esc(p.nombre) + '<small>Sin respuesta, revisa GitHub</small></span>'
         : '<span class="spin" aria-hidden="true"></span><span>' + esc(p.nombre) + '<small>Preparando…</small></span>';
+      var x = document.createElement('span');
+      x.className = 'pq'; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Descartar esta petición'); x.title = 'Descartar esta petición'; x.textContent = '×';
+      x.addEventListener('click', function (e) { e.stopPropagation(); P.descartar(p); pintar(); toast('Petición descartada', 2500); });
+      b.insertBefore(x, b.firstChild);
       b.addEventListener('click', function () {
         if (viejo) window.open(P.issues, '_blank');
         else toast('Preparando la ficha de ' + p.nombre + '. Aparecerá aquí sola en unos minutos.', 3500);
