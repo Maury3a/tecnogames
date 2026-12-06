@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tecnogames: atiende las peticiones «Añadir mod», «Añadir juego» y «Eliminar juego» de la web.
+"""Tecnogames: atiende las peticiones «Añadir mod», «Añadir juego», «Eliminar juego» y las del calendario de estrenos.
 
 La web abre un issue de GitHub con un bloque como este:
 
     <!-- tecnogames -->
-    tipo: mod            (o: juego, eliminar)
+    tipo: mod            (o: juego, eliminar, estreno-juego, estreno-pelicula, estreno-eliminar)
     juego: kingdom-come-2  (para mods y para eliminar)
     nombre: Nombre del mod o del juego
 
@@ -12,6 +12,7 @@ La GitHub Action .github/workflows/peticiones.yml ejecuta este script, que:
   - mod:   busca el mod en Nexus Mods dentro del juego y lo añade al final de su lista;
   - juego: busca el juego en Steam y, si no está, en PlayStation Store; saca ficha, fecha, estudio e ilustraciones y lo añade al carrusel;
   - eliminar: quita el juego del carrusel y borra sus imágenes (img/juegos). No toca la carpeta guias/.
+  - estreno-juego / estreno-pelicula / estreno-eliminar: calendario de estrenos (ver estrenos.py), datos en data/estrenos.js.
 Después guarda data/juegos.js (y las imágenes), responde en el issue y lo cierra.
 
 También se puede lanzar a mano desde la pestaña Actions (workflow_dispatch) en modo prueba,
@@ -846,6 +847,28 @@ def responder(texto, cerrar=True):
         sh('gh', 'issue', 'close', n, check=False)
 
 
+def main_estrenos(tipo, nombre, eid):
+    """Calendario de estrenos: lo hace estrenos.py y aquí solo se guarda y se responde."""
+    import estrenos
+    lista = estrenos.leer()
+    try:
+        commit, msg = estrenos.atender(tipo, lista, nombre, eid)
+    except Exception as e:  # noqa: BLE001
+        log('ERROR', repr(e))
+        responder('No he podido completar la petición (%s). Vuelve a intentarlo en un rato o pídemelo en el chat.' % e, cerrar=False)
+        return 1
+    log('Resultado:', msg)
+    if PRUEBA:
+        log('Modo prueba: no se guarda nada.')
+        return 0
+    if commit:
+        estrenos.escribir(lista)
+        guardar(commit)
+        msg += '\n\nSe verá en el calendario en un par de minutos.'
+    responder(msg)
+    return 0
+
+
 def main():
     p = leer_peticion()
     tipo = norm(p.get('tipo'))
@@ -853,9 +876,11 @@ def main():
     log('Petición:', json.dumps(p, ensure_ascii=False), '· prueba' if PRUEBA else '')
     if PRUEBA:
         esquema()
-    if tipo not in ('mod', 'juego', 'eliminar') or not nombre:
-        responder('No entiendo esta petición: falta el tipo (mod, juego o eliminar) o el nombre.', cerrar=False)
+    if tipo not in ('mod', 'juego', 'eliminar', 'estreno juego', 'estreno pelicula', 'estreno eliminar') or not nombre:
+        responder('No entiendo esta petición: falta el tipo (mod, juego, eliminar, estreno-juego, estreno-pelicula o estreno-eliminar) o el nombre.', cerrar=False)
         return 1
+    if tipo.startswith('estreno'):
+        return main_estrenos(tipo, nombre, (p.get('juego') or '').strip())
     juegos = leer()
     try:
         if tipo == 'mod':
