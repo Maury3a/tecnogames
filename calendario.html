@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fff6cf">
 <title>Calendario de estrenos · Tecnogames</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/calendario.css?v=20261217">
+<link rel="stylesheet" href="assets/calendario.css?v=20261219">
 </head>
 <body class="cal">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,6 +38,7 @@
       <button class="ib on" type="button" data-nav="todo" title="Todo el calendario" aria-pressed="true"><svg class="i"><use href="#i-cal"/></svg><span class="sr">Todo el calendario</span></button>
       <button class="ib" type="button" data-nav="juego" title="Solo videojuegos" aria-pressed="false"><svg class="i"><use href="#i-pad"/></svg><span class="sr">Solo videojuegos</span></button>
       <button class="ib" type="button" data-nav="pelicula" title="Solo películas" aria-pressed="false"><svg class="i"><use href="#i-film"/></svg><span class="sr">Solo películas</span></button>
+      <button class="ib" type="button" id="b-ev" title="Eventos especiales"><svg class="i"><use href="#i-star"/></svg><span class="sr">Eventos especiales</span></button>
       <button class="ib" type="button" id="b-hoy" title="Ir a hoy"><svg class="i"><use href="#i-target"/></svg><span class="sr">Ir a hoy</span></button>
     </nav>
     <div class="notiw">
@@ -77,6 +78,27 @@
       <div class="box lista" id="lista"></div>
     </section>
   </div>
+
+  <section class="evs" id="eventos" aria-labelledby="t-ev">
+    <div class="hd">
+      <div>
+        <h2 id="t-ev">Eventos especiales</h2>
+        <p class="evnote">State of Play, Nintendo Direct, Xbox, Summer Game Fest, Gamescom, The Game Awards… Horas en horario de España. Se actualiza solo: en cuanto se anuncia uno, aparece aquí.</p>
+      </div>
+      <div class="evctl">
+        <div class="seg" id="ev-tiempo" role="group" aria-label="Cuándo">
+          <button type="button" class="on" data-t="prox" aria-pressed="true">Próximos</button>
+          <button type="button" data-t="pas" aria-pressed="false">Pasados</button>
+        </div>
+        <div class="seg" id="ev-tipo" role="group" aria-label="Cuáles">
+          <button type="button" class="on" data-k="princ" aria-pressed="true">Principales</button>
+          <button type="button" data-k="todos" aria-pressed="false">Todos</button>
+        </div>
+      </div>
+    </div>
+    <div class="evgrid" id="evgrid"></div>
+    <div class="evmas"><button type="button" class="b gh" id="ev-mas" hidden>Ver más eventos</button></div>
+  </section>
 </div>
 
 <dialog class="dlg" id="dlg" aria-labelledby="dlg-t">
@@ -87,7 +109,7 @@
       <label><input type="radio" name="t" value="estreno-juego" checked><span><svg class="i" aria-hidden="true"><use href="#i-pad"/></svg>Videojuego</span></label>
       <label><input type="radio" name="t" value="estreno-pelicula"><span><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>Película</span></label>
     </div>
-    <label class="fld"><span class="sr">Nombre</span><input id="dn" name="n" type="text" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="send" placeholder="Escribe aquí el nombre"></label>
+    <label class="fld"><span class="sr">Nombre</span><input id="dn" name="n" type="text" autocomplete="off" spellcheck="false" maxlength="120" enterkeyhint="send" placeholder="Escribe aquí el nombre (varios: sepáralos con ;)"></label>
     <p class="hint" id="dlg-h"></p>
     <details class="how"><summary>¿Cómo hacerlo?</summary><p>Una vez escrito el nombre, se abrirá GitHub con la petición ya escrita. Inicia sesión con el usuario maury3a o con el correo mauri3a@gmail.com y pulsa el botón verde para enviarla.</p></details>
     <div class="dbtn"><button type="button" class="b gh" id="d-no">Cancelar</button><button type="submit" class="b pri" id="d-ok">Añadir</button></div>
@@ -102,7 +124,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script>document.write('<script src="data/estrenos.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
-<script src="assets/calendario.js?v=20261217"></script>
+<script>document.write('<script src="data/estrenos.js?t='+Math.floor(Date.now()/60000)+'"><\/script><script src="data/eventos.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
+<script src="assets/calendario.js?v=20261219"></script>
 </body>
 </html>
