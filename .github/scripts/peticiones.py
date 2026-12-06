@@ -200,8 +200,8 @@ def escribir(juegos):
 
 # ---------------------------------------------------------------- Nexus Mods
 
-CAMPOS_MOD = 'modId name summary version author adult thumbnailUrl pictureUrl endorsements downloads updatedAt uploader { name } game { domainName name }'
-CAMPOS_MOD_MIN = 'modId name summary version author adult thumbnailUrl endorsements downloads game { domainName name }'
+CAMPOS_MOD = 'modId name summary version author adultContent thumbnailUrl pictureUrl endorsements downloads updatedAt uploader { name } game { domainName name }'
+CAMPOS_MOD_MIN = 'modId name summary version author thumbnailUrl endorsements updatedAt game { domainName name }'
 
 
 def esquema():
@@ -263,7 +263,8 @@ def nexus_dominio(juego):
     # 1) consulta directa de juegos, si la API la admite
     for q, v in (
         ('query($n:String!){ games(filter:{ name:[{ value:$n, op:WILDCARD }] }, count: 20){ nodes { name domainName } } }', {'n': '*%s*' % titulo}),
-        ('query($n:String!){ games(filter:{ nameStemmed:[{ value:$n, op:MATCHES }] }, count: 20){ nodes { name domainName } } }', {'n': titulo}),
+        ('query($n:String!){ games(filter:{ name:[{ value:$n, op:WILDCARD }] }, count: 20){ nodes { name domainName } } }', {'n': '*%s*' % titulo.split(':')[0].strip()}),
+        ('query($n:String!){ games(filter:{ name:[{ value:$n, op:MATCHES }] }, count: 20){ nodes { name domainName } } }', {'n': titulo}),
     ):
         d, e = gql(q, v)
         nodos = ((d or {}).get('games') or {}).get('nodes') or []
@@ -288,10 +289,24 @@ def nexus_dominio(juego):
     return None
 
 
+def reciente(m, dias=400):
+    try:
+        f = dt.datetime.fromisoformat(str(m.get('updatedAt') or '').replace('Z', '+00:00'))
+        return (dt.datetime.now(dt.timezone.utc) - f).days <= dias
+    except ValueError:
+        return False
+
+
 def puntuar(m, termino):
+    """Parecido del nombre; a igualdad, pesa algo la popularidad y bastante que esté actualizado (versiones nuevas del juego)."""
+    import math
     p = parecido(m.get('name'), termino)
-    p += min(0.08, (m.get('endorsements') or 0) / 50000)
-    if m.get('adult'):
+    if norm(m.get('name')) == norm(termino):
+        p += 0.2
+    p += min(0.05, math.log10((m.get('endorsements') or 0) + 1) / 100)
+    if reciente(m):
+        p += 0.03
+    if m.get('adultContent') or m.get('adult'):
         p -= 0.15
     return p
 
@@ -318,6 +333,7 @@ def pedir_mod(juegos, juego_id, nombre):
         log('  candidato %.2f · %s (id %s, %s apoyos)' % (puntuar(m, nombre), m.get('name'), m.get('modId'), m.get('endorsements')))
 
     entrada = {'nombre': nombre}
+    otros = []
     if encontrados:
         mejor = max(encontrados, key=lambda m: puntuar(m, nombre))
         if parecido(mejor.get('name'), nombre) >= 0.55:
@@ -333,9 +349,10 @@ def pedir_mod(juegos, juego_id, nombre):
             if mejor.get('summary'):
                 entrada['resumen'] = limpio(mejor['summary'], 170)
             img = mejor.get('thumbnailUrl') or mejor.get('pictureUrl')
-            if img and img.startswith('https://') and not mejor.get('adult'):
+            if img and img.startswith('https://') and not (mejor.get('adultContent') or mejor.get('adult')):
                 entrada['img'] = img
-            if parecido(mejor.get('name'), nombre) < 0.8:
+            otros = [m for m in sorted(encontrados, key=lambda m: -puntuar(m, nombre)) if m is not mejor and parecido(m.get('name'), nombre) >= 0.8][:3]
+            if norm(mejor.get('name')) != norm(nombre):
                 entrada['aprox'] = True
     if 'url' not in entrada:
         q = urllib.parse.quote_plus('%s %s' % (juego['titulo'], nombre))
@@ -353,7 +370,9 @@ def pedir_mod(juegos, juego_id, nombre):
         if entrada.get('version'):
             msg += ', versión %s' % entrada['version']
         if entrada.get('aprox'):
-            msg += '. El nombre no coincide del todo con «%s»: revisa que sea el mod que buscabas.' % nombre
+            msg += '. El nombre no coincide exactamente con «%s»: revisa que sea el mod que buscabas.' % nombre
+            if otros:
+                msg += ' Otros parecidos: ' + '; '.join('[%s](https://www.nexusmods.com/%s/mods/%s)' % (m['name'], dominio, m['modId']) for m in otros) + '.'
         else:
             msg += '.'
     return 'Añadir mod: %s (%s)' % (entrada['nombre'], juego['titulo']), msg
