@@ -1,0 +1,67 @@
+# Tecnogames: mantiene al día los juegos importantes de cada semana (vista «Semana» del calendario).
+# Pregunta a IGDB qué sale en los próximos meses y actualiza data/semanas.js. Necesita los secretos
+# IGDB_CLIENT_ID e IGDB_CLIENT_SECRET (los mismos de la Action de peticiones). Con «prueba» solo enseña lo que haría.
+name: Semana de Tecnogames
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo probar, sin guardar nada'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - '.github/workflows/semana.yml'
+      - '.github/scripts/semana.py'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: tecnogames-semana
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Preparar
+        run: pip install --quiet pillow beautifulsoup4
+
+      - name: Mirar los lanzamientos
+        env:
+          IN_PRUEBA: ${{ inputs.prueba }}
+          IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+          IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+        run: python .github/scripts/semana.py
+
+      - name: Guardar los cambios
+        if: ${{ inputs.prueba != true }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/semanas.js
+          if git diff --cached --quiet; then
+            echo 'Sin cambios en la semana.'
+            exit 0
+          fi
+          git commit -m 'Semana: actualización automática'
+          for i in 1 2 3 4 5 6; do
+            git push && break
+            git pull --rebase || git rebase --abort
+            sleep $((i * 3))
+          done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
