@@ -1,4 +1,4 @@
-# Tecnogames: atiende los botones «Añadir mod» y «Añadir juego» de la web.
+# Tecnogames: atiende los botones «Añadir mod», «Añadir juego» y «Eliminar juego» de la web.
 # La web abre un issue con la petición; esta Action la procesa, guarda los datos y cierra el issue.
 # Solo hace caso a los issues del dueño del repositorio.
 name: Peticiones de Tecnogames
@@ -11,13 +11,13 @@ on:
       tipo:
         description: 'Qué añadir'
         type: choice
-        options: [mod, juego]
+        options: [mod, juego, eliminar]
         default: mod
       nombre:
         description: 'Nombre del mod o del juego'
         required: true
       juego:
-        description: 'Id del juego en Tecnogames (solo para mods, p. ej. kingdom-come-2)'
+        description: 'Id del juego en Tecnogames (para mods y para eliminar, p. ej. kingdom-come-2)'
         required: false
       prueba:
         description: 'Solo probar, sin guardar nada'
