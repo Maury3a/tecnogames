@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Tecnogames: atiende las peticiones «Añadir mod» y «Añadir juego» de la web.
+"""Tecnogames: atiende las peticiones «Añadir mod», «Añadir juego» y «Eliminar juego» de la web.
 
 La web abre un issue de GitHub con un bloque como este:
 
     <!-- tecnogames -->
-    tipo: mod            (o: juego)
-    juego: kingdom-come-2  (solo para mods)
+    tipo: mod            (o: juego, eliminar)
+    juego: kingdom-come-2  (para mods y para eliminar)
     nombre: Nombre del mod o del juego
 
 La GitHub Action .github/workflows/peticiones.yml ejecuta este script, que:
   - mod:   busca el mod en Nexus Mods dentro del juego y lo añade al final de su lista;
-  - juego: busca el juego en Steam, saca ficha, fecha, estudio e ilustraciones y lo añade al carrusel.
+  - juego: busca el juego en Steam, saca ficha, fecha, estudio e ilustraciones y lo añade al carrusel;
+  - eliminar: quita el juego del carrusel y borra sus imágenes (img/juegos). No toca la carpeta guias/.
 Después guarda data/juegos.js (y las imágenes), responde en el issue y lo cierra.
 
 También se puede lanzar a mano desde la pestaña Actions (workflow_dispatch) en modo prueba,
@@ -581,6 +582,42 @@ def pedir_juego(juegos, nombre):
     return 'Añadir juego: %s' % titulo, msg
 
 
+def pedir_eliminar(juegos, juego_id, nombre):
+    """Quita un juego de la lista y borra sus imágenes. Las guías (carpeta guias/) no se tocan."""
+    j = None
+    for g in juegos:
+        if g['id'] == juego_id:
+            j = g
+            break
+    if j is None:
+        for g in juegos:
+            if norm(g['titulo']) == norm(nombre) or norm(g.get('pedido') or '') == norm(nombre):
+                j = g
+                break
+    if j is None:
+        return None, '«%s» ya no estaba en Tecnogames.' % nombre
+    juegos.remove(j)
+    borradas = []
+    for clave in ('img', 'mini'):
+        ruta = j.get(clave) or ''
+        # solo imágenes de img/juegos/ y que no use otro juego
+        if not ruta.startswith('img/juegos/') or '..' in ruta:
+            continue
+        if any(o.get(c) == ruta for o in juegos for c in ('img', 'mini')):
+            continue
+        f = RAIZ / ruta
+        if f.is_file():
+            if not PRUEBA:
+                f.unlink()
+            borradas.append(ruta)
+    aviso = ''
+    if j.get('guia') and j['guia'] != 'pronto':
+        aviso = ' Su guía (`%s`) sigue en el repositorio; bórrala a mano si ya no la quieres.' % j['guia']
+    log('  eliminado:', j['id'], borradas)
+    return ('Eliminar juego: %s' % j['titulo'],
+            'Eliminado de Tecnogames: **%s**%s.%s' % (j['titulo'], ' (imágenes borradas: %d)' % len(borradas) if borradas else '', aviso))
+
+
 # ---------------------------------------------------------------- petición
 
 def leer_peticion():
@@ -632,13 +669,15 @@ def main():
     log('Petición:', json.dumps(p, ensure_ascii=False), '· prueba' if PRUEBA else '')
     if PRUEBA:
         esquema()
-    if tipo not in ('mod', 'juego') or not nombre:
-        responder('No entiendo esta petición: falta el tipo (mod o juego) o el nombre.', cerrar=False)
+    if tipo not in ('mod', 'juego', 'eliminar') or not nombre:
+        responder('No entiendo esta petición: falta el tipo (mod, juego o eliminar) o el nombre.', cerrar=False)
         return 1
     juegos = leer()
     try:
         if tipo == 'mod':
             commit, msg = pedir_mod(juegos, (p.get('juego') or '').strip(), nombre)
+        elif tipo == 'eliminar':
+            commit, msg = pedir_eliminar(juegos, (p.get('juego') or '').strip(), nombre)
         else:
             commit, msg = pedir_juego(juegos, nombre)
     except Exception as e:  # noqa: BLE001
