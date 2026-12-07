@@ -42,6 +42,7 @@ window.TG_JUEGOS = [
       ["Edita", "Rockstar Games"],
       ["Género", "Acción"],
       ["Plataformas", "PS5; puede que también esté en otras plataformas"],
+      ["Guía en Tecnogames", "Por capítulos, con decisiones y puntos sin retorno"],
       ["Ficha", "Creada automáticamente con los datos de PlayStation Store"]
     ],
     "img": "img/juegos/grand-theft-auto-vi.jpg",
@@ -49,6 +50,7 @@ window.TG_JUEGOS = [
     "color": "#291017",
     "mini": "img/juegos/grand-theft-auto-vi-mini.jpg",
     "playstation": "EP1004-PPSA01547_00-GTAVISTANDARD001",
+    "guia": "guias/grand-theft-auto-vi/",
     "pedido": "gta 6",
     "guias": [
       {"fuente": "Vandal", "titulo": "Guía con trucos, consejos y secretos", "url": "https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos", "idioma": "ES", "palabras": 138467, "paginas": 105, "nota": "Historia por capítulos, secundarias, coleccionables y easter eggs. La más completa en español."},
