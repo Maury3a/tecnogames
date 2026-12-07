@@ -3,7 +3,8 @@
 Qué hace:
   1) Lee los juegos de data/semanas_rl.js y data/semanas.js (los que salen desde hace unos días en adelante).
   2) Para los que aún no tienen capturas, busca el juego en la tienda de Steam y guarda hasta 8 capturas.
-  3) Los juegos que no están en Steam (exclusivos de consola) se apuntan como «sin capturas» y se vuelven a probar
+  3) Para los que están en Steam, guarda también la ruta del póster vertical (la portada), que es más fiable que la de Releases.com.
+  4) Los juegos que no están en Steam (exclusivos de consola) se apuntan como «sin capturas» y se vuelven a probar
      pasados unos días; en la ficha se usa entonces la imagen del tráiler.
 
 No necesita claves. Si Steam no responde o limita las peticiones, para sin tocar lo que ya había.
@@ -23,7 +24,7 @@ import urllib.request
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 DATOS = RAIZ / 'data' / 'capturas.js'
 CABECERA = ('/* Tecnogames: capturas de pantalla de los juegos de FastReleases (Steam). Lo actualiza .github/workflows/semana.yml (no editar a mano).\n'
-            '   Formato: "clave-del-juego": [appid de Steam, [capturas], "día de la comprobación"]. */\n'
+            '   Formato: "clave-del-juego": [appid de Steam, [capturas], "día de la comprobación", "póster vertical" o "-"]. */\n'
             'window.TG_CAPTURAS = ')
 ATRAS_DIAS = 10         # se buscan los juegos que salen desde hace tantos días en adelante
 REINTENTO_DIAS = 10     # los que no se encontraron se vuelven a probar pasado este tiempo
@@ -132,6 +133,32 @@ def capturas_de(titulo):
     return (it['id'], out) if out else (0, [])
 
 
+def posters(previas, lista):
+    """Rellena el 4.º dato de cada juego con su póster vertical de Steam (ruta relativa), o «-» si Steam no tiene uno."""
+    faltan = [(k, v[0]) for k, v in sorted(previas.items()) if k in lista and v and v[0] and len(v) < 4]
+    if not faltan:
+        return 0
+    hechos = 0
+    for i in range(0, len(faltan), 40):
+        trozo = faltan[i:i + 40]
+        entrada = {'ids': [{'appid': a} for _, a in trozo], 'context': {'language': 'english', 'country_code': 'US'},
+                   'data_request': {'include_assets': True}}
+        url = 'https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=' + urllib.parse.quote(json.dumps(entrada, separators=(',', ':')))
+        d = pedir(url)
+        items = ((d or {}).get('response') or {}).get('store_items') or []
+        por_id = {it.get('appid') or it.get('id'): it for it in items}
+        for k, a in trozo:
+            it = por_id.get(a)
+            if not it or it.get('success') != 1:
+                continue                       # no contestó para este: se prueba en la próxima pasada
+            lib = (it.get('assets') or {}).get('library_capsule') or ''
+            previas[k] = list(previas[k][:3]) + [lib if '/' in lib else '-']
+            hechos += 1
+        time.sleep(0.6)
+    print('Pósters de Steam: %d guardados.' % hechos)
+    return hechos
+
+
 def main():
     previas = leer_js(DATOS) or {}
     lista = juegos()
@@ -164,6 +191,7 @@ def main():
                 vacias += 1
                 print('  · %s: no está en Steam' % t)
             time.sleep(0.5)
+        posters(previas, lista)
     except Limite as e:
         print('Aviso: %s. Se guarda lo que haya y se sigue otro día.' % e)
     # solo se conservan los juegos que siguen en las listas (el archivo no crece sin parar)
