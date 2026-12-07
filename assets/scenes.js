@@ -264,7 +264,79 @@
     return b;
   };
 
-  var LABEL = { hub: 'Horizonte estelar', so: 'Planeta sobre un océano de estrellas', cover: 'Portada de la guía', digi: 'Amanecer digital', dq: 'Árbol gigante y espada en la roca', intro: 'Aldea al amanecer bajo una montaña', pasado: 'Aldea al atardecer y un cruce de caminos', velcant: 'Guarida pirata en un islote de noche', 'astral-cius': 'Castillo sobre un acantilado de noche', 'astral-ashlay': 'Castillo sobre un acantilado al anochecer', 'astral-fear': 'Castillo de noche', parj: 'Templo antiguo en el bosque', van: 'Praderas camino del oeste', laberinto: 'Laberinto subterráneo con un emblema', vancastle: 'Una ciudad con castillo', sylvalant: 'Reino nevado', moore: 'Palacio junto al mar', santuario: 'Pasillos de tecnología antigua', 'mundo-demoniaco': 'Mundo demoníaco con un portal', laboratorio: 'Laboratorio espacial', revorse: 'Torre en un planeta lejano', epilogo: 'Constelación de siete estrellas sobre unas ruinas' };
+  /* ---- Escenas de la guía de GTA VI (originales de Tecnogames: costa, neones y palmeras) ---- */
+  function palm(x, y, s, c) {
+    var g = '<g transform="translate(' + f(x) + ',' + f(y) + ') scale(' + f(s) + ')"><path d="M0,0 Q10,-60 -4,-120" stroke="' + c + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    [[-70, 18], [-52, -26], [-22, -44], [26, -42], [54, -22], [72, 22], [-30, 34], [34, 36]].forEach(function (a) {
+      g += '<path d="M-4,-120 Q' + f(-4 + a[0] * .55) + ',' + f(-120 + a[1] * .5 - 26) + ' ' + f(-4 + a[0]) + ',' + f(-120 + a[1] + 26) + '" stroke="' + c + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    });
+    return g + '</g>';
+  }
+  function skyline(r, base, n, colA, colB, lit) {
+    var b = '', x = -10;
+    for (var i = 0; i < n; i++) {
+      var w = 40 + r() * 70, h = 70 + r() * 190;
+      b += '<rect x="' + f(x) + '" y="' + f(base - h) + '" width="' + f(w) + '" height="' + f(h) + '" fill="' + (i % 2 ? colA : colB) + '"/>';
+      for (var wy = base - h + 12; wy < base - 14; wy += 18) for (var wx = x + 8; wx < x + w - 10; wx += 14) if (r() > .55) b += '<rect x="' + f(wx) + '" y="' + f(wy) + '" width="6" height="9" fill="' + lit + '" opacity="' + f(.35 + r() * .55) + '"/>';
+      x += w + 4 + r() * 10;
+    }
+    return b;
+  }
+  function sea(r, y, c1, c2, glow) {
+    var b = '<rect y="' + y + '" width="1200" height="' + (400 - y) + '" fill="' + c1 + '"/>';
+    for (var i = 0; i < 40; i++) b += '<rect x="' + f(r() * 1200) + '" y="' + f(y + 4 + r() * (400 - y - 8)) + '" width="' + f(30 + r() * 110) + '" height="2" fill="' + (r() > .5 ? glow : c2) + '" opacity="' + f(.15 + r() * .4) + '"/>';
+    return b;
+  }
+  S['gta-hub'] = function (id, r) {
+    var b = defs(id, '#2a1459', '#ff7a7a', '#ffd6a0') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(600, 215, 62, '#ffe0a8', id);
+    b += skyline(r, 330, 16, '#1d1240', '#2b1a58', '#ffcf7a');
+    b += '<rect y="330" width="1200" height="70" fill="#14092f"/>' + sea(r, 346, '#14092f', '#ff7a7a', '#ffd6a0');
+    [90, 250, 980, 1120].forEach(function (x, i) { b += palm(x, 392, .9 + i % 2 * .25, '#0c0522'); });
+    return b;
+  };
+  S['gta-pantano'] = function (id, r) {
+    var b = defs(id, '#35184a', '#ff9460', '#ffe7a8') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(820, 190, 54, '#fff0c0', id);
+    b += '<path d="M0,250 Q300,225 600,248 T1200,244 V400 H0Z" fill="#1d3a2f"/>' + sea(r, 290, '#16352c', '#6bbf8a', '#ffd89a');
+    [60, 170, 330, 470, 1000, 1130].forEach(function (x, i) { b += palm(x, 300 + (i % 3) * 14, .75 + (i % 3) * .2, '#0d2119'); });
+    b += house(660, 292, .9, '#c9b891', '#7a4a32') + '<path d="M690,356 L770,356 L752,374 L704,374Z" fill="#e8d5a6"/><rect x="722" y="332" width="3" height="24" fill="#e8d5a6"/><path d="M725,332 L752,352 L725,352Z" fill="#fff6dc"/>';
+    return b;
+  };
+  S['gta-puerto'] = function (id, r) {
+    var b = defs(id, '#101a3c', '#4d6aa8', '#9fd4ff') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 70, 150) + orb(1030, 80, 26, '#eaf4ff', id);
+    b += '<rect y="300" width="1200" height="100" fill="#0b1630"/>';
+    [180, 520, 880].forEach(function (x) { b += '<path d="M' + x + ',300 V140 H' + (x + 120) + ' M' + x + ',160 L' + (x + 90) + ',300 M' + (x + 60) + ',140 V210" stroke="#1d2a4d" stroke-width="9" fill="none"/><circle cx="' + (x + 118) + '" cy="150" r="5" fill="#ff6a6a"/>'; });
+    for (var i = 0; i < 9; i++) b += '<rect x="' + (40 + i * 128) + '" y="' + (270 + (i % 2) * 18) + '" width="96" height="' + (30 + (i % 2) * 18) + '" fill="' + ['#8a3a3a', '#2d6a6f', '#b58a3a'][i % 3] + '"/><rect x="' + (40 + i * 128) + '" y="' + (270 + (i % 2) * 18) + '" width="96" height="6" fill="#000" opacity=".25"/>';
+    b += '<rect x="520" y="338" width="170" height="40" fill="#1a1230"/><rect x="540" y="350" width="130" height="16" fill="#ff4fa3" opacity=".9"/><rect x="540" y="350" width="130" height="16" fill="none" stroke="#ffd0ea" stroke-width="2"/>';
+    b += sea(r, 380, '#091328', '#6aa6e8', '#ff9ac8');
+    return b;
+  };
+  S['gta-vice'] = function (id, r) {
+    var b = defs(id, '#1a0b4a', '#ff4fa3', '#7cf3ff') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(300, 210, 70, '#ffd98a', id);
+    b += skyline(r, 340, 18, '#1b0f45', '#2a1666', '#7cf3ff') + skyline(r, 360, 14, '#12082f', '#1d0e4a', '#ff9ad2');
+    b += '<rect y="350" width="1200" height="50" fill="#0f0626"/><path d="M0,372 H1200" stroke="#ff4fa3" stroke-width="3" opacity=".8"/><path d="M0,388 H1200" stroke="#7cf3ff" stroke-width="2" opacity=".6"/>';
+    [70, 470, 740, 1110].forEach(function (x, i) { b += palm(x, 396, 1 + (i % 2) * .2, '#0a0420'); });
+    return b;
+  };
+  S['gta-playa'] = function (id, r) {
+    var b = defs(id, '#ff8a5c', '#ffe3b0', '#fff6d2') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(560, 170, 58, '#fffbe6', id);
+    b += sea(r, 230, '#3f9dc0', '#bfe9f4', '#fff2c8') + '<path d="M0,330 Q300,300 700,320 T1200,306 V400 H0Z" fill="#f4dcae"/>';
+    b += '<g fill="#fff4e2">' + [[880, 150], [960, 110], [1040, 170]].map(function (t) { return '<rect x="' + t[0] + '" y="' + t[1] + '" width="56" height="' + (230 - t[1]) + '"/>'; }).join('') + '</g>';
+    b += '<g fill="#e7c9a0" opacity=".7">' + [[880, 150], [960, 110], [1040, 170]].map(function (t) { return '<rect x="' + (t[0] + 34) + '" y="' + t[1] + '" width="22" height="' + (230 - t[1]) + '"/>'; }).join('') + '</g>';
+    [120, 260, 1100].forEach(function (x, i) { b += palm(x, 380, .95 + i * .1, '#5a3a24'); });
+    [[420, 352, '#ff5a7a'], [520, 360, '#ffd84a'], [610, 352, '#3ac4c4']].forEach(function (u) { b += '<path d="M' + (u[0] - 38) + ',' + u[1] + ' Q' + u[0] + ',' + (u[1] - 44) + ' ' + (u[0] + 38) + ',' + u[1] + 'Z" fill="' + u[2] + '"/><rect x="' + (u[0] - 1) + '" y="' + u[1] + '" width="3" height="28" fill="#6a4a2a"/>'; });
+    return b;
+  };
+  S['gta-final'] = function (id, r) {
+    var b = defs(id, '#12093a', '#ff6f6f', '#ffd7a0') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 70, 140) + orb(600, 235, 64, '#ffe9bb', id);
+    b += sea(r, 250, '#150a35', '#ff8a8a', '#ffd7a0');
+    b += '<path d="M0,300 L1200,300 L1200,312 L0,312Z" fill="#1d1040"/><path d="M0,312 L1200,312" stroke="#ffd7a0" stroke-width="3" stroke-dasharray="22 16" opacity=".7"/>';
+    for (var i = 0; i < 12; i++) b += '<rect x="' + (50 + i * 100) + '" y="262" width="5" height="38" fill="#1d1040"/>';
+    b += '<path d="M0,262 Q300,236 600,262 T1200,262" fill="none" stroke="#1d1040" stroke-width="4"/><rect y="312" width="1200" height="88" fill="#0e0626"/>';
+    [140, 1060].forEach(function (x) { b += palm(x, 392, 1.1, '#080318'); });
+    return b;
+  };
+
+  var LABEL = { 'gta-hub': 'Skyline de Vice City al atardecer', 'gta-pantano': 'Atardecer en los pantanos de Leonida', 'gta-puerto': 'Puerto de noche con un motel de neón', 'gta-vice': 'Vice City de noche, con neones y palmeras', 'gta-playa': 'Atardecer en la playa con hoteles al fondo', 'gta-final': 'Carretera hacia el sol al caer la tarde', hub: 'Horizonte estelar', so: 'Planeta sobre un océano de estrellas', cover: 'Portada de la guía', digi: 'Amanecer digital', dq: 'Árbol gigante y espada en la roca', intro: 'Aldea al amanecer bajo una montaña', pasado: 'Aldea al atardecer y un cruce de caminos', velcant: 'Guarida pirata en un islote de noche', 'astral-cius': 'Castillo sobre un acantilado de noche', 'astral-ashlay': 'Castillo sobre un acantilado al anochecer', 'astral-fear': 'Castillo de noche', parj: 'Templo antiguo en el bosque', van: 'Praderas camino del oeste', laberinto: 'Laberinto subterráneo con un emblema', vancastle: 'Una ciudad con castillo', sylvalant: 'Reino nevado', moore: 'Palacio junto al mar', santuario: 'Pasillos de tecnología antigua', 'mundo-demoniaco': 'Mundo demoníaco con un portal', laboratorio: 'Laboratorio espacial', revorse: 'Torre en un planeta lejano', epilogo: 'Constelación de siete estrellas sobre unas ruinas' };
   window.TGScene = function (kind) {
     var fn = S[kind] || S.so; uid++;
     var seed = 0; for (var i = 0; i < kind.length; i++) seed = seed * 31 + kind.charCodeAt(i);
