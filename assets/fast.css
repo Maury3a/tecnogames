@@ -130,7 +130,9 @@ html.pp-bloq{overflow:hidden}
 .fc.tile .hrt{top:8px;right:8px;width:38px;height:38px}
 .fc.tile h3{margin:10px 2px 2px;font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fc.tile .pls{margin:0 2px;font-size:12.5px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fc.tile .ac{display:flex;gap:6px;margin:8px 2px 0}
+.fc.tile .ac{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
+.fc.tile .cp.fe{flex:1 1 100%;min-width:0;justify-content:flex-start;background:var(--y3);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden}
+.fc.tile .cp.fe .i{flex:none;color:#b58900}
 .fc.tile .cp.bl{background:var(--box);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
 .fc.tile .cp.bl .i{color:#b58900}
 

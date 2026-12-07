@@ -1,5 +1,5 @@
 /* Tecnogames, FastReleases: la home de lanzamientos al estilo de Releases.com.
-   · Inicio: «Juegos calientes» de la semana (los más esperados en grande, el resto en filas).
+   · Inicio: «En tendencia» de la semana (los más esperados en grande, el resto en filas).
    · Al pasar el ratón por un juego (o al tocarlo en el móvil) se abre su ficha con el tráiler ya en marcha,
      las capturas en miniaturas, las fechas por plataforma y los botones de deseados y tráiler.
    · «Vista detallada»: todos los días uno tras otro, con los más esperados en grande y el resto en pósters.
@@ -38,6 +38,20 @@
   function caps(g) {
     var c = CAP[g.key]; if (!c || !c[1]) return [];
     return c[1].map(function (r) { return STEAM + c[0] + '/' + r; });
+  }
+  /* Portada vertical: la de Steam (fiable) y, si no hay, otras que se prueban una tras otra.
+     La de Releases.com va después porque su CDN a veces bloquea las peticiones desde otras webs. */
+  function portadas(g) {
+    var l = [], c = CAP[g.key], id = idTrailer(g), propia = g.img && !/^https?:/i.test(g.img);
+    if (propia) l.push(g.img);
+    if (c && c[0]) {
+      if (c[3] && c[3] !== '-') l.push(STEAM + c[0] + '/' + c[3]);
+      l.push(STEAM + c[0] + '/library_600x900.jpg');
+    }
+    if (g.img && !propia) l.push(g.img);
+    if (c && c[1] && c[1][0]) l.push(STEAM + c[0] + '/' + c[1][0]);
+    if (id) l.push('https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg');
+    return l;
   }
   function fondoImgs(g) {
     var l = [], id = idTrailer(g), c = caps(g);
@@ -96,24 +110,25 @@
   function grande(g, wide) {
     var h = attrs(g, 'big' + (wide ? ' wide' : ''));
     h += '<div class="bk">' + imgTag(fondoImgs(g)) + '</div>' + tagH(g) + heartH(g);
-    h += '<div class="inf">' + imgTag(g.img ? [g.img] : [], 'pos');
+    h += '<div class="inf">' + imgTag(portadas(g), 'pos');
     h += '<div class="tx"><h3>' + esc(g.titulo) + '</h3><p class="pls">' + esc(plats(g, 4)) + '</p><div class="ac">' + chipsH(g, false, true) + '</div></div></div></article>';
     return h;
   }
   function fila(g) {
     var h = attrs(g, 'row');
-    h += imgTag(g.img ? [g.img] : [], 'pos') + heartH(g);
+    h += imgTag(portadas(g), 'pos') + heartH(g);
     h += '<div class="tx">' + tagH(g) + '<h3>' + esc(g.titulo) + '</h3><p class="pls">' + esc(plats(g, 3)) + '</p><div class="ac">' + chipsH(g, true, true) + '</div></div></article>';
     return h;
   }
   function poster(g, conFecha) {
     var h = attrs(g, 'tile');
-    h += '<div class="pp-p' + (g.img ? '' : ' sin') + '">' + imgTag(g.img ? [g.img] : []) + '<span class="ft" aria-hidden="true">' + esc(g.titulo) + '</span>' + tagH(g) + heartH(g) + '</div>';
+    var pl = portadas(g);
+    h += '<div class="pp-p' + (pl.length ? '' : ' sin') + '">' + imgTag(pl) + '<span class="ft" aria-hidden="true">' + esc(g.titulo) + '</span>' + tagH(g) + heartH(g) + '</div>';
     h += '<h3>' + esc(g.titulo) + '</h3><p class="pls">' + esc(plats(g, 3)) + '</p><div class="ac">' + chipsH(g, true, conFecha) + '</div></article>';
     return h;
   }
 
-  /* ---------- inicio: juegos calientes ---------- */
+  /* ---------- inicio: en tendencia ---------- */
   function rangoTxt() {
     var a = C.partes(F.sem), b = C.partes(C.sumar(F.sem, 6));
     if (a.m === b.m) return a.d + ' – ' + b.d + ' de ' + C.MESES[a.m - 1] + (b.y !== +C.HOY.slice(0, 4) ? ' de ' + b.y : '');
@@ -263,7 +278,7 @@
   function ppHTML(g) {
     var c = caps(g), hayT = !!idTrailer(g), pas = g.fecha < C.HOY;
     var h = '<button type="button" class="pp-x" data-x aria-label="Cerrar">' + ico('x') + '</button>';
-    h += '<div class="pp-l"><div class="pp-h">' + imgTag(g.img ? [g.img] : [], 'pos');
+    h += '<div class="pp-l"><div class="pp-h">' + imgTag(portadas(g), 'pos');
     h += '<div><h3>' + esc(g.titulo) + '</h3><div class="pp-m"><span class="t1">' + ico('pad') + 'Juego</span><span class="t2">' + ico('cal') + (pas ? 'Ya disponible' : 'Próximo') + ' (' + Math.max(1, g.plataformas.length) + ')</span><span class="cp bl" title="Seguidores en Releases.com">' + ico('bell') + fmtPop(g.pop) + '</span></div></div></div>';
     if (g.sinopsis) h += '<p class="pp-s">' + esc(g.sinopsis) + (g.en ? '<small>Sinopsis en inglés, tal como la publica Releases.com.</small>' : '') + '</p>';
     var base = hayT ? fondoImgs(g) : (c.length ? c : fondoImgs(g));
