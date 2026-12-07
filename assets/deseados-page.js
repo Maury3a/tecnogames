@@ -299,6 +299,12 @@
     $('#z-tk').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); probarClave(); } });
     $('#z-pap').addEventListener('click', function () { pintarPapelera(); abrir($('#z-pdl')); });
     $('#z-exp').addEventListener('click', exportar);
+    $('#z-enl').addEventListener('click', function () {
+      if (!T.activos().length && !T.quitados().length) { toast('Todavía no tienes deseados que pasar. Añade alguno primero.', null, 4000); return; }
+      T.enlaceLista().then(function (url) {
+        copiarTexto(url, function () { toast('Enlace copiado. Ábrelo en el otro aparato (mándatelo por WhatsApp o Telegram) y tu lista aparecerá allí.', null, 8000); });
+      });
+    });
     $('#z-imp').addEventListener('change', function () {
       var f = this.files && this.files[0]; if (!f) return;
       var r = new FileReader();
@@ -311,5 +317,11 @@
     try { if (sessionStorage.getItem('tg:conectado')) { sessionStorage.removeItem('tg:conectado'); toast('Aparato conectado. Tu lista se guarda en GitHub y sale en todos los aparatos.', null, 5000); } } catch (e) {}
   }
   iniciar(); pintar();
-  T.listo.then(function () { pintar(); });
+  T.listo.then(function () {
+    pintar();
+    try {
+      var n = sessionStorage.getItem('tg:lista-llegada');
+      if (n !== null) { sessionStorage.removeItem('tg:lista-llegada'); toast(+n > 0 ? 'Lista recibida: ' + n + (+n === 1 ? ' juego nuevo' : ' juegos nuevos') + ' en este aparato.' : 'Ya tenías todos esos juegos.', null, 5000); }
+    } catch (e) {}
+  });
 })();

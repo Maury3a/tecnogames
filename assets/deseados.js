@@ -197,6 +197,45 @@
     return location.origin + location.pathname.replace(/[^\/]*$/, '') + 'deseados.html#conectar=' + t;
   }
 
+  /* ---------- pasar la lista a otro aparato con un enlace (sin clave) ---------- */
+  /* deseados.html#lista=z.… lleva la lista dentro del propio enlace (comprimida). Al abrirlo se une a la que ya haya. */
+  function aB64url(bytes) { var b = ''; for (var i = 0; i < bytes.length; i += 8192) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function deB64url(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function flujo(bytes, Clase) {
+    var w = new Clase('gzip'), esc = w.writable.getWriter(); esc.write(bytes); esc.close();
+    return new Response(w.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function enlaceLista() {
+    var min = { v: 1, items: {} };
+    Object.keys(S.items).forEach(function (k) {
+      var x = S.items[k], o = {};
+      ['k', 'id', 'titulo', 'fecha', 'precision', 'fechaTxt', 'plataformas', 'generos', 'img', 'trailer', 'enlace', 'pop', 'fuente', 'prio', 'nota', 't', 'q', 'm'].forEach(function (c) { if (x[c] !== undefined && x[c] !== '' && !(Array.isArray(x[c]) && !x[c].length)) o[c] = x[c]; });
+      if (x.sinopsis) o.sinopsis = String(x.sinopsis).slice(0, 220);
+      min.items[k] = o;
+    });
+    var base = location.origin + location.pathname.replace(/[^\/]*$/, '') + 'deseados.html#lista=';
+    var bytes = new TextEncoder().encode(JSON.stringify(min));
+    if (typeof CompressionStream === 'function') return flujo(bytes, CompressionStream).then(function (z) { return base + 'z.' + aB64url(z); }, function () { return base + 'j.' + aB64url(bytes); });
+    return Promise.resolve(base + 'j.' + aB64url(bytes));
+  }
+  function leerEnlaceLista() {
+    var m = /[#&]lista=([zj])\.([A-Za-z0-9_-]+)/.exec(location.hash || '');
+    if (!m) return Promise.resolve(0);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    var datos;
+    try { datos = deB64url(m[2]); } catch (e) { return Promise.resolve(-1); }
+    var texto = m[1] === 'j' ? Promise.resolve(new TextDecoder().decode(datos)) :
+      (typeof DecompressionStream === 'function' ? flujo(datos, DecompressionStream).then(function (u) { return new TextDecoder().decode(u); }) : Promise.reject());
+    return texto.then(function (t) {
+      var antes = Object.keys(S.items).length, o = JSON.parse(t);
+      if (!o || !o.items) return -1;
+      if (unir(S, o)) guardar();
+      var n = Object.keys(S.items).length - antes;
+      try { sessionStorage.setItem('tg:lista-llegada', String(Math.max(n, 0))); } catch (e) {}
+      return n;
+    }).catch(function () { return -1; });
+  }
+
   /* ---------- arranque ---------- */
   var cargada = new Promise(function (ok) {
     var l = leerLS(); if (l) unir(S, l);
@@ -206,6 +245,8 @@
     listo = true;
     volcarLS(); escribirDB();
     if (cambio) avisar();
+    return leerEnlaceLista();
+  }).then(function () {
     return leerEstatico();
   }).then(function (r) {
     if (r && unir(S, r)) { volcarLS(); escribirDB(); avisar(); }
@@ -228,7 +269,7 @@
     activos: activos, quitados: quitados, tiene: tiene, poner: poner, quitar: quitar, restaurar: restaurar, editar: editar, alternar: alternar,
     exportar: exportar, importar: importar, empujar: function () { pendiente = true; return empujar(); },
     cambio: function (f) { oyentes.push(f); }, enEstado: function (f) { oyentesEstado.push(f); f(estado); },
-    estado: function () { return estado; }, hayClave: sincronizable, repo: REPO, enlaceConectar: enlaceConectar,
+    estado: function () { return estado; }, hayClave: sincronizable, repo: REPO, enlaceConectar: enlaceConectar, enlaceLista: enlaceLista,
     guardadoEn: function () { return { ls: true, idb: !!db && !dbMal }; }
   };
 })();
