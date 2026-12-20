@@ -336,7 +336,59 @@
     return b;
   };
 
-  var LABEL = { 'gta-hub': 'Skyline de Vice City al atardecer', 'gta-pantano': 'Atardecer en los pantanos de Leonida', 'gta-puerto': 'Puerto de noche con un motel de neón', 'gta-vice': 'Vice City de noche, con neones y palmeras', 'gta-playa': 'Atardecer en la playa con hoteles al fondo', 'gta-final': 'Carretera hacia el sol al caer la tarde', hub: 'Horizonte estelar', so: 'Planeta sobre un océano de estrellas', cover: 'Portada de la guía', digi: 'Amanecer digital', dq: 'Árbol gigante y espada en la roca', intro: 'Aldea al amanecer bajo una montaña', pasado: 'Aldea al atardecer y un cruce de caminos', velcant: 'Guarida pirata en un islote de noche', 'astral-cius': 'Castillo sobre un acantilado de noche', 'astral-ashlay': 'Castillo sobre un acantilado al anochecer', 'astral-fear': 'Castillo de noche', parj: 'Templo antiguo en el bosque', van: 'Praderas camino del oeste', laberinto: 'Laberinto subterráneo con un emblema', vancastle: 'Una ciudad con castillo', sylvalant: 'Reino nevado', moore: 'Palacio junto al mar', santuario: 'Pasillos de tecnología antigua', 'mundo-demoniaco': 'Mundo demoníaco con un portal', laboratorio: 'Laboratorio espacial', revorse: 'Torre en un planeta lejano', epilogo: 'Constelación de siete estrellas sobre unas ruinas' };
+  /* Divinity: Original Sin 2 */
+  S['dos-hub'] = function (id, r) {
+    var b = defs(id, '#1b0d0d', '#6a2a1c', '#ffb066') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 40, 120, '#ffd9b0') + orb(900, 170, 46, '#ffd9a0', id);
+    b += ridge(r, 270, 22, 12, '#3a1812', true) + sea(r, 312, '#1a0b0b', '#c9703a', '#ffb066');
+    b += castle(330, 318, 1.5, '#2a1410', '#4a1f16', '#ffb066') + tower(560, 318, .8, '#2a1410', '#ffb066') + sailship(860, 360, 1.3, '#120707', '#3a1a14');
+    return b;
+  };
+  S['dos-barco'] = function (id, r) {
+    var b = defs(id, '#04070f', '#17324a', '#9ad6ff') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 70, 200) + orb(210, 90, 30, '#e8f6ff', id);
+    b += '<ellipse cx="880" cy="150" rx="260" ry="60" fill="#5a2a8a" opacity=".35"/><ellipse cx="880" cy="150" rx="140" ry="30" fill="#b678ff" opacity=".35"/>';
+    b += sea(r, 280, '#07121e', '#2f6a94', '#9ad6ff') + sailship(560, 330, 2.1, '#0a0d14', '#26364a');
+    return b;
+  };
+  S['dos-fuerte'] = function (id, r) {
+    var b = defs(id, '#241008', '#c4672a', '#ffd08a') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(220, 250, 70, '#ffe2a8', id);
+    b += ridge(r, 250, 30, 10, '#5a2a18', true) + castle(700, 330, 2, '#3a1c12', '#2a120c', '#ffd08a') + tower(480, 330, .9, '#3a1c12', '#ffd08a') + tower(950, 330, .8, '#3a1c12', '#ffd08a');
+    b += '<rect y="330" width="1200" height="70" fill="#1a0b07"/>';
+    return b;
+  };
+  S['dos-galeon'] = function (id, r) {
+    var b = defs(id, '#0a0518', '#2e1a58', '#c8a0ff') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 110, 360, '#e4d0ff');
+    for (var i = 0; i < 6; i++) b += '<rect x="' + (80 + i * 200) + '" y="40" width="26" height="250" fill="#1a0d33" opacity=".7"/><circle cx="' + (93 + i * 200) + '" cy="36" r="16" fill="#9a70e0" opacity=".6"/>';
+    b += '<ellipse cx="600" cy="330" rx="520" ry="34" fill="#140a2a"/>' + sailship(600, 330, 1.8, '#0b0618', '#3a2670');
+    return b;
+  };
+  S['dos-costa'] = function (id, r) {
+    var b = defs(id, '#1b1233', '#e0806a', '#ffd7a0') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + orb(760, 230, 54, '#ffe9bb', id);
+    b += ridge(r, 250, 24, 14, '#4a2a3a', false) + sea(r, 300, '#241a3a', '#e0806a', '#ffd7a0');
+    [180, 300, 420, 520].forEach(function (x, i) { b += house(x, 312, 1.1 + i * .06, '#6a3a2e', '#2a1620'); });
+    b += sailship(960, 345, 1, '#150c1e', '#4a2a3a');
+    return b;
+  };
+  S['dos-isla'] = function (id, r) {
+    var b = defs(id, '#12060a', '#8a2a14', '#ff8a3a') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 50, 130, '#ffd0a0');
+    b += ridge(r, 230, 40, 9, '#2a0f0c', true) + '<path d="M0,330 Q300,300 600,336 T1200,320 L1200,400 L0,400Z" fill="#c8421a" opacity=".85"/><path d="M0,350 Q300,326 600,356 T1200,342" fill="none" stroke="#ffb066" stroke-width="3" opacity=".8"/>';
+    b += temple(300, 330, 1.5, '#4a2218', '#ffb066') + temple(860, 330, 1.2, '#4a2218', '#ffb066') + '<circle cx="600" cy="200" r="50" fill="none" stroke="#ffd7a0" stroke-width="5" opacity=".8"/><circle cx="600" cy="200" r="30" fill="#ffb066" opacity=".35"/>';
+    return b;
+  };
+  S['dos-arx'] = function (id, r) {
+    var b = defs(id, '#0a1020', '#46628a', '#cfe4ff') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 50, 150) + orb(1000, 90, 30, '#f2f8ff', id);
+    b += ridge(r, 280, 14, 16, '#1c2a44', false);
+    [120, 280, 460, 760, 940, 1090].forEach(function (x, i) { b += tower(x, 340, .55 + (i % 3) * .15, '#16223a', '#ffe2a0'); });
+    b += castle(610, 340, 2.3, '#16223a', '#0e1830', '#ffe2a0') + '<rect y="340" width="1200" height="60" fill="#0b1428"/>';
+    return b;
+  };
+  S['dos-final'] = function (id, r) {
+    var b = defs(id, '#05040f', '#2a1760', '#e8d0ff') + '<rect width="1200" height="400" fill="url(#' + id + 's)"/>' + stars(r, 150, 300, '#fff');
+    b += '<circle cx="600" cy="190" r="110" fill="none" stroke="#e8d0ff" stroke-width="3" opacity=".7"/><circle cx="600" cy="190" r="70" fill="url(#' + id + 'g)"/><circle cx="600" cy="190" r="26" fill="#fff" opacity=".9"/>';
+    b += sea(r, 330, '#080618', '#6a48b0', '#e8d0ff') + sailship(600, 350, 1.5, '#050310', '#2a1a60');
+    return b;
+  };
+
+  var LABEL = { 'dos-hub': 'Fuerte junto al mar al atardecer', 'dos-barco': 'Barco bajo una niebla del Vacío', 'dos-fuerte': 'Fortaleza sobre un acantilado', 'dos-galeon': 'Galeón en un salón de columnas', 'dos-costa': 'Aldea costera al atardecer', 'dos-isla': 'Templos junto a la lava', 'dos-arx': 'Ciudad amurallada de noche', 'dos-final': 'Galeón ante un portal de luz', 'gta-hub': 'Skyline de Vice City al atardecer', 'gta-pantano': 'Atardecer en los pantanos de Leonida', 'gta-puerto': 'Puerto de noche con un motel de neón', 'gta-vice': 'Vice City de noche, con neones y palmeras', 'gta-playa': 'Atardecer en la playa con hoteles al fondo', 'gta-final': 'Carretera hacia el sol al caer la tarde', hub: 'Horizonte estelar', so: 'Planeta sobre un océano de estrellas', cover: 'Portada de la guía', digi: 'Amanecer digital', dq: 'Árbol gigante y espada en la roca', intro: 'Aldea al amanecer bajo una montaña', pasado: 'Aldea al atardecer y un cruce de caminos', velcant: 'Guarida pirata en un islote de noche', 'astral-cius': 'Castillo sobre un acantilado de noche', 'astral-ashlay': 'Castillo sobre un acantilado al anochecer', 'astral-fear': 'Castillo de noche', parj: 'Templo antiguo en el bosque', van: 'Praderas camino del oeste', laberinto: 'Laberinto subterráneo con un emblema', vancastle: 'Una ciudad con castillo', sylvalant: 'Reino nevado', moore: 'Palacio junto al mar', santuario: 'Pasillos de tecnología antigua', 'mundo-demoniaco': 'Mundo demoníaco con un portal', laboratorio: 'Laboratorio espacial', revorse: 'Torre en un planeta lejano', epilogo: 'Constelación de siete estrellas sobre unas ruinas' };
   window.TGScene = function (kind) {
     var fn = S[kind] || S.so; uid++;
     var seed = 0; for (var i = 0; i < kind.length; i++) seed = seed * 31 + kind.charCodeAt(i);
