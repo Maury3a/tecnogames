@@ -6,6 +6,28 @@
    Solo "nombre" y "url" son obligatorios. El orden de la lista es el orden de instalación. */
 window.TG_JUEGOS = [
   {
+    "id": "divinity-original-sin-2-definitive-edition",
+    "titulo": "Divinity: Original Sin 2 - Definitive Edition",
+    "sub": "Larian Studios (2017)",
+    "fecha": "14 sep 2017",
+    "generos": "Aventura, Rol, Estrategia",
+    "desc": "The critically acclaimed RPG that raised the bar, from the creators of Baldur's Gate 3. Gather your party. Master deep, tactical combat. Venture as a party of up to four - but know that only one of you will have the chance to become a God.",
+    "ficha": [
+      ["Lanzamiento", "14 de septiembre de 2017"],
+      ["Desarrolla y edita", "Larian Studios"],
+      ["Género", "Aventura, Rol y Estrategia"],
+      ["Plataformas", "PC (Steam) y Mac; puede que también esté en consolas"],
+      ["Ficha", "Creada automáticamente con los datos de Steam"]
+    ],
+    "img": "img/juegos/divinity-original-sin-2-definitive-edition.jpg",
+    "foco": "50% 35%",
+    "color": "#291010",
+    "mini": "img/juegos/divinity-original-sin-2-definitive-edition-mini.jpg",
+    "steam": 435150,
+    "pedido": "Divinity Original Sin 2",
+    "mods": []
+  },
+  {
     "id": "clair-obscur-expedition-33",
     "trailer": {"id": "ejgW-upPMgk", "canal": "Sandfall Interactive", "titulo": "Tráiler de lanzamiento"},
     "titulo": "Clair Obscur: Expedition 33",
