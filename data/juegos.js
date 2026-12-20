@@ -25,6 +25,22 @@ window.TG_JUEGOS = [
     "mini": "img/juegos/divinity-original-sin-2-definitive-edition-mini.jpg",
     "steam": 435150,
     "pedido": "Divinity Original Sin 2",
+    "guias": [
+      {"fuente": "Gamepressure", "titulo": "Divinity Original Sin 2 Guide: estrategia, clases, misiones y walkthrough por capítulos", "url": "https://www.gamepressure.com/originalsinii/", "idioma": "EN", "palabras": 167410, "paginas": 217, "nota": "La más completa: guía de estrategia, mecánicas, personajes, misiones, acertijos, jefes y walkthrough de los 7 capítulos."},
+      {"fuente": "GameFAQs", "titulo": "Walkthrough & Guide (chris-williams)", "url": "https://gamefaqs.gamespot.com/ps4/236378-divinity-original-sin-ii-definitive-edition/faqs/81674", "idioma": "EN", "palabras": 111098, "paginas": 15, "nota": "Guía de la Definitive Edition en 15 apartados: creación de personaje, builds, 7 capítulos, objetos, crafteo y trofeos."},
+      {"fuente": "Quest Compendium", "titulo": "Guide and Walkthrough", "url": "https://questcompendium.com/guides/divinity-original-sin-2-definitive-edition/", "idioma": "EN", "palabras": 41326, "paginas": 49, "nota": "Una página por zona, con misiones y logros. El recuento incluye algo de texto de la propia página, así que es aproximado."},
+      {"fuente": "TrueAchievements", "titulo": "Walkthrough de la Definitive Edition", "url": "https://www.trueachievements.com/game/Divinity-Original-Sin-2/walkthrough/1", "idioma": "EN", "palabras": 26960, "paginas": 10, "nota": "Consejos generales, creación de personaje, capítulos 1 a 6 y consejos para el modo Honor."},
+      {"fuente": "Fextralife", "titulo": "Walkthrough (wiki)", "url": "https://divinityoriginalsin2.wiki.fextralife.com/Walkthrough", "idioma": "EN", "palabras": 14209, "paginas": 4, "nota": "Recorrido por actos en 4 partes; el resto de la wiki (misiones, objetos) no está contado."},
+      {"fuente": "PC Gamer", "titulo": "Build guide", "url": "https://www.pcgamer.com/divinity-original-sin-2-build-guide", "idioma": "EN", "palabras": 3948, "paginas": 1},
+      {"fuente": "Kotaku", "titulo": "Tips for playing Divinity: Original Sin 2", "url": "https://kotaku.com/tips-for-playing-divinity-original-sin-2-1819010276", "idioma": "EN", "palabras": 3401, "paginas": 1, "nota": "Pensada para el primer tramo del juego y para una partida en solitario."},
+      {"fuente": "PC Gamer", "titulo": "Beginner's guide: 10 tips", "url": "https://www.pcgamer.com/divinity-original-sin-2-guide-beginners", "idioma": "EN", "palabras": 1582, "paginas": 1},
+      {"fuente": "GameSpot", "titulo": "Tips, class and crafting guides", "url": "https://www.gamespot.com/articles/divinity-original-sin-2-tips-class-guides-and-walk/1100-6453690/", "idioma": "EN", "palabras": 1362, "paginas": 2, "nota": "Página resumen con consejos, clases y habilidades, más la guía de crafteo."},
+      {"fuente": "GamesRadar", "titulo": "Tips: 10 hints to explore Rivellon", "url": "https://www.gamesradar.com/divinity-original-sin-2-tips/", "idioma": "EN", "palabras": 1304, "paginas": 1},
+      {"fuente": "PCGamesN", "titulo": "Builds: a guide to the perfect party", "url": "https://www.pcgamesn.com/divinity-original-sin-2/divinity-original-sin-2-builds", "idioma": "EN", "palabras": 1237, "paginas": 1},
+      {"fuente": "GamesRadar", "titulo": "Builds for different classes", "url": "https://www.gamesradar.com/divinity-original-sin-2-builds/", "idioma": "EN", "palabras": 1049, "paginas": 1},
+      {"fuente": "SegmentNext", "titulo": "Beginners guide", "url": "https://segmentnext.com/divinity-original-sin-2/beginners-guide", "idioma": "EN", "palabras": 1037, "paginas": 1}
+    ],
+    "guiasFecha": "20 dic 2026",
     "mods": []
   },
   {
