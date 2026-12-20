@@ -17,6 +17,7 @@ window.TG_JUEGOS = [
       ["Desarrolla y edita", "Larian Studios"],
       ["Género", "Aventura, Rol y Estrategia"],
       ["Plataformas", "PC (Steam) y Mac; puede que también esté en consolas"],
+      ["Guía en Tecnogames", "Por capítulos, en español, con decisiones, compañeros y crafteo"],
       ["Ficha", "Creada automáticamente con los datos de Steam"]
     ],
     "img": "img/juegos/divinity-original-sin-2-definitive-edition.jpg",
@@ -24,6 +25,7 @@ window.TG_JUEGOS = [
     "color": "#291010",
     "mini": "img/juegos/divinity-original-sin-2-definitive-edition-mini.jpg",
     "steam": 435150,
+    "guia": "guias/divinity-original-sin-2-definitive-edition/",
     "pedido": "Divinity Original Sin 2",
     "guias": [
       {"fuente": "Gamepressure", "titulo": "Divinity Original Sin 2 Guide: estrategia, clases, misiones y walkthrough por capítulos", "url": "https://www.gamepressure.com/originalsinii/", "idioma": "EN", "palabras": 167410, "paginas": 217, "nota": "La más completa: guía de estrategia, mecánicas, personajes, misiones, acertijos, jefes y walkthrough de los 7 capítulos."},
