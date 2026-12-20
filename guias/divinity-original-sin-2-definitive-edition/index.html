@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guía de Divinity: Original Sin 2 – Definitive Edition por capítulos, en español: decisiones, misiones, jefes, compañeros, clases, efectos y crafteo, con los nombres del juego en español.">
+<meta name="theme-color" content="#120707">
+<title>Divinity: Original Sin 2 · Tecnogames</title>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/tg.css?v=20261226">
+<link rel="stylesheet" href="../../assets/tbflotante.css?v=20261226">
+</head>
+<body data-guide="divinity-original-sin-2-definitive-edition" data-title="Divinity: Original Sin 2 · Tecnogames" data-updated="20 de diciembre de 2026" data-total="7">
+<header class="top">
+  <button class="ib menu-btn" id="menu" aria-label="Índice de la guía" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../../" aria-label="Tecnogames, inicio"><img class="mark" src="../../assets/marca.svg" alt="" width="36" height="36"><span class="wm" aria-hidden="true"><span class="w1">Tecno</span><span class="w2">games</span></span></a>
+  <span class="sp"></span>
+  <button class="ib" id="fsm" aria-label="Texto más pequeño"><svg viewBox="0 0 24 24"><path d="M4 18l4-11 4 11M5.5 14h5M15 12h6"/></svg></button>
+  <button class="ib" id="fsp" aria-label="Texto más grande"><svg viewBox="0 0 24 24"><path d="M3 19l5-14 5 14M5 14h6M18 9v6M15 12h6"/></svg></button>
+  <button class="ib" id="sbtn" aria-label="Buscar en la guía" aria-controls="sbox" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+</header>
+<div class="sbox" id="sbox" role="search">
+  <label for="sin">Busca una misión, un jefe, una aptitud, un objeto o un consejo</label>
+  <input id="sin" type="search" placeholder="Ej.: collar antifuente, Gareth, Bendecir, Arx…" autocomplete="off">
+  <ul class="sres" id="sres"></ul>
+</div>
+<div class="ghead">
+  <div class="gh-in">
+    <div class="cover"><img src="img/portada-vertical.jpg" alt="Ilustración original de Tecnogames: una fortaleza sobre un acantilado al atardecer" width="483" height="600"></div>
+    <div><p class="gh-k">Guía por capítulos · Definitive Edition</p><p class="gh-t">Divinity: Original Sin 2</p><p class="gh-d">7 capítulos · decisiones · jefes · compañeros · clases · crafteo</p></div>
+  </div>
+  <nav class="tabs" aria-label="Secciones de la guía">
+    <a href="#inicio" data-tab="inicio">Inicio</a>
+    <a href="#cap1" data-tab="walk">Capítulos</a>
+    <a href="#personajes" data-tab="personajes">Compañeros</a>
+    <a href="#fuentes" data-tab="fuentes">Créditos</a>
+  </nav>
+</div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Índice de la guía">
+  <h2>Índice de la guía</h2>
+  <div class="prog"><span id="progtext">Progreso</span><div class="meter"><i id="progbar"></i></div></div>
+  <ul class="toc" id="toc"></ul>
+</nav>
+<main id="main">
+
+<section class="ch" id="inicio" data-n="★" data-short="Inicio de la guía" data-group="Comienzo" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Inicio</p>
+<h2>Cómo afrontar Divinity: Original Sin 2 sin arrepentirte después</h2>
+<p class="sum">Un RPG por turnos donde casi todo tiene consecuencias: lo que roban tus manos, a quién perdonas y con quién te peleas. Esta guía recorre la aventura capítulo a capítulo y te avisa de lo que conviene hacer antes de que se cierre cada zona.</p>
+<div class="meta"><span>Capítulos: <b>7</b></span><span>Edición: <b>Definitive Edition</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-hub"></div><figcaption>Ilustración: Fuerte junto al mar al atardecer</figcaption></figure>
+<p><a class="cta" id="continue" href="#cap1" hidden>Seguir por <b>Capítulo 1</b></a></p>
+<div class="start-grid">
+  <a href="#cap1"><b>Empezar</b><span>Capítulo 1: el Buenviento y la huida del barco.</span></a>
+  <a href="#cap2"><b>Fuerte del Júbilo</b><span>El capítulo más largo en decisiones: cómo escapar y quitarte el collar.</span></a>
+  <a href="#personajes"><b>Compañeros</b><span>Quién es quién, qué clase les encaja y dónde reclutarlos.</span></a>
+  <a href="#efectos"><b>Efectos y combinaciones</b><span>Charcos, nubes y estados: la clave de los combates.</span></a>
+</div>
+<div class="walk">
+<h3 id="inicio-uso">Cómo usar esta guía</h3>
+<ul>
+<li>Abre el menú <kbd>☰</kbd> para saltar a cualquier capítulo o apartado. Cada capítulo del juego tiene su propia página.</li>
+<li>Los objetos que conviene no olvidar aparecen en <span class="it" style="pointer-events:none">dorado</span>. Tócalos para marcarlos como conseguidos: la guía recuerda lo que llevas en este dispositivo.</li>
+<li>Las decisiones con consecuencias están en recuadros propios y los jefes en desplegables. Las consecuencias están plegadas para que decidas tú cuándo verlas.</li>
+<li>La lupa busca en toda la guía. Los botones <kbd>A</kbd> cambian el tamaño del texto.</li>
+<li>Con teclado: <kbd>←</kbd> <kbd>→</kbd> cambian de capítulo, <kbd>/</kbd> abre el buscador y <kbd>M</kbd> el menú.</li>
+</ul>
+<aside class="box"><p class="lab">Nombres en español</p><p>Todos los nombres de aptitudes, estados, objetos, lugares y personajes están en español tal como aparecen en la edición española del juego, según la Wiki de Divinity en español. Cuando no hemos podido confirmar cómo se llama algo en español lo dejamos en inglés y en cursiva (<em>así</em>). Los títulos de misión que no figuran en la wiki los hemos traducido de forma descriptiva. La lista de lo no confirmado está en la sección de créditos.</p></aside>
+
+<h3 id="inicio-forma">Cómo está montada la historia</h3>
+<p>Eres un Cazador de la Fuente, es decir, alguien capaz de usar la magia de la Fuente, a quien los maestres de la Orden Divina deportan en barco a una isla-prisión donde te colocarán un collar que te impide usarla. La campaña se reparte en siete capítulos: cinco con una zona abierta que explorar y dos más cortos y lineales (el barco del principio y el final).</p>
+<div class="tbl"><table>
+<thead><tr><th>Capítulo</th><th>Lugar</th><th>De qué va</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>El Buenviento</td><td>Despiertas en la bodega y huyes del barco.</td></tr>
+<tr><td>2</td><td>Fuerte del Júbilo</td><td>Escapar de la prisión y librarte del collar.</td></tr>
+<tr><td>3</td><td>Lady Vengeance</td><td>Un barco abandonado que lleva a la Sala de los Ecos.</td></tr>
+<tr><td>4</td><td>Costa de la Parca</td><td>Un mapa grande con la mayoría de misiones secundarias.</td></tr>
+<tr><td>5</td><td>Isla sin Nombre</td><td>La Academia y el camino hacia el origen de los dioses.</td></tr>
+<tr><td>6</td><td>Arx</td><td>Una ciudad entera para cazar a Dallis.</td></tr>
+<tr><td>7</td><td>Fin de los tiempos</td><td>El combate final y los finales.</td></tr>
+</tbody></table></div>
+
+<h3 id="inicio-modo">Dificultad y modos</h3>
+<p>Hay cinco modos de dificultad. El más suave es el modo Explorador, pensado para disfrutar de la historia sin preocuparse del combate. El más duro desactiva el guardado manual, así que solo es para quien quiera jugar sin red. Si es tu primera partida, empieza en uno intermedio; siempre puedes bajar si un combate te atasca.</p>
+
+<h3 id="inicio-equipo">Qué equipo montar</h3>
+<p>Controlas a cuatro personajes. La combinación más segura es un guerrero cuerpo a cuerpo, un pícaro (o explorador) para el daño a distancia o por la espalda, y dos magos que se complementen. También existe el talento <em>Lobo Solitario</em> (<em>Lone Wolf</em>) para quien quiera jugar con menos compañeros pero más fuertes. Nada te obliga a quedarte con tu primera elección: puedes ir cambiando de compañeros durante la aventura.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>El último momento para cambiar a tus compañeros es el capítulo 3, en la Lady Vengeance. Después de embarcarte hacia la Sala de los Ecos ya no podrás cambiar de equipo, así que revisa quién va contigo antes.</p></aside>
+
+<h3 id="inicio-consejos">Hábitos que te ahorran disgustos</h3>
+<ul>
+<li><b>Haz clic en todo.</b> Los cofres, las estanterías y hasta los cadáveres esconden objetos. Una mochila con poco espacio se llena enseguida, así que vende o deja lo que no uses.</li>
+<li><b>Guarda a menudo.</b> Hay 25 ranuras manuales; usa <kbd>F5</kbd> para guardar rápido y <kbd>F8</kbd> para cargar. Guarda antes de robar, antes de una conversación importante y antes de pelear.</li>
+<li><b>Un personaje con <span class="it">Amuleto de la suerte</span>.</b> Con esa aptitud el personaje tiene más suerte al registrar contenedores, así que conviene que sea quien rebusque en cofres y estanterías.</li>
+<li><b>Un personaje con <em>Amigo de los animales</em>.</b> Es el talento que te deja hablar con animales. Ifan y Fane lo llevan de serie. Los animales de la Costa de la Parca dan misiones, pistas y a veces la solución a un problema.</li>
+<li><b>Busca una <span class="it">pala</span> y un saco de dormir.</b> La pala abre túneles y entierra cosas, y el saco de dormir te permite descansar fuera de las posadas.</li>
+<li><b>Persuade antes de pelear.</b> Muchos encuentros se resuelven hablando. Cuantos más puntos en <em>Persuasión</em> tenga quien lleva la conversación, más opciones tendrás de evitar un combate.</li>
+<li><b>Sigilo y robo.</b> Con <kbd>C</kbd> activas el sigilo. Robar al principio da mucho beneficio y es una buena forma de equipar al grupo, pero siempre con un guardado reciente: los vecinos reaccionan rápido.</li>
+<li><b>Usa el terreno.</b> Subirse a un lugar elevado mejora el alcance y el daño. Los barriles de aceite, de veneno o de explosivos son armas.</li>
+</ul>
+
+<h3 id="inicio-no">Lo que no conviene hacer</h3>
+<ul>
+<li>Atacar a todo lo que se mueva. Muchos personajes son útiles vivos.</li>
+<li>Acumular consumibles sin usarlos: el objetivo de un frasco o un pergamino es gastarse.</li>
+<li>Saltarte las misiones secundarias. Son la fuente principal de experiencia y de equipo.</li>
+<li>Ignorar el crafteo. Algunas recetas sencillas valen más que un arma comprada (mira el apartado de crafteo).</li>
+<li>Quedarte parado sobre aceite o veneno cuando haya enemigos con fuego o electricidad cerca.</li>
+<li>Aplicar estados (como atontar) a enemigos que aún tienen la armadura entera: casi nunca funciona. Rompe primero la armadura.</li>
+</ul>
+
+<h3 id="inicio-primeras">Primeras aptitudes que merece la pena llevar</h3>
+<p>Al empezar tendrás acceso a una selección amplia. Estas son de las más recomendables para los primeros capítulos: <b>Paz de espíritu</b> (cuesta solo 1 punto de acción), <b>Tótem elemental</b>, <b>Conjurar reencarnado</b>, <b>Golpe de tentáculo</b> y <b>Cuernos de toro</b>. Hay muchas más; el apartado de clases te da una idea de qué escuela se combina con qué.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap1" data-n="1" data-short="El Buenviento" data-group="Historia">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 1</p>
+<h2>El Buenviento</h2>
+<p class="sum">El prólogo en el barco que te lleva a prisión. Es corto, pero ya contiene una decisión que cambia cómo acaba la escena de la huida.</p>
+<div class="meta"><span>Misión principal: <b>Aguas turbulentas</b></span><span>Decisión: <b>escapar o rescatar</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-barco"></div><figcaption>Ilustración: Barco bajo una niebla del Vacío</figcaption></figure>
+<details class="facts"><summary>Resumen rápido del capítulo</summary><dl>
+<dt>Qué haces</dt><dd>Despertar en la bodega, recorrer las cubiertas, resolver tres conflictos con los maestres y las criaturas del Vacío y elegir cómo salir del barco.</dd>
+<dt>Qué conviene</dt><dd>Hablar con todos antes de salir y despertar a los demás prisioneros: afecta a la escena de la huida.</dd>
+<dt>Dónde sigue</dt><dd>Pasas al capítulo 2, en las costas del Fuerte del Júbilo.</dd>
+</dl></details>
+<div class="walk">
+<h3 id="cap1-bodega">La bodega y la cubierta intermedia</h3>
+<p>Empiezas encerrado en la bodega del barco. Antes de subir, rebusca en todo lo que veas: es la mejor ocasión para hacerte con un primer equipo. La misión <em>Aguas turbulentas</em> arranca en cuanto despiertas y te lleva de cubierta en cubierta mientras la nave sufre un ataque.</p>
+<p>En esta parte aparecen los maestres Siwan, Waters y William, cuyos asesinatos forman parte de la trama. En la cubierta intermedia hay un camarote con dos maestres: si tienes bastante <em>Persuasión</em> puedes evitar el combate y entrar sin pelear.</p>
+
+<h3 id="cap1-cubierta">La cubierta superior</h3>
+<p>Arriba te esperan dos criaturas del Vacío. Son un combate sencillo para estrenarte con el sistema de turnos: aprovecha para probar tus aptitudes iniciales y comprobar cuántos puntos de acción gasta cada una.</p>
+
+<h3 id="cap1-decision">Decisión: escapar o rescatar</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>Al final llegas a los botes salvavidas y tienes que elegir entre <b>escapar</b> por tu cuenta o <b>rescatar a los demás</b> prisioneros.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>La elección condiciona la escena de la huida y el modo en que se cierra el capítulo. Si no despertaste a los otros prisioneros antes, es posible que la escena de rescate no se active. Si quieres ver las dos versiones, guarda antes de entrar al bote.</p>
+</div></details>
+<aside class="box"><p class="lab">Consejo</p><p>No tengas prisa en este tramo: los siguientes capítulos tienen mucha más libertad, pero el prólogo es la única ocasión de ver el barco con calma.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap2" data-n="2" data-short="Fuerte del Júbilo" data-group="Historia" data-next="cap3">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 2</p>
+<h2>Fuerte del Júbilo</h2>
+<p class="sum">La prisión-fuerte donde te ponen el collar antifuente. Es un capítulo de planificar la huida: reclutar compañeros, resolver misiones y elegir por dónde escapas.</p>
+<div class="meta"><span>Objetivo: <b>escapar</b></span><span>Importante: <b>el collar</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-fuerte"></div><figcaption>Ilustración: Fortaleza sobre un acantilado</figcaption></figure>
+<details class="facts"><summary>Resumen rápido del capítulo</summary><dl>
+<dt>Qué conservas</dt><dd>Tu personaje y los compañeros que recluten, las aptitudes que aprendas y casi todo el equipo.</dd>
+<dt>Qué debes tener claro</dt><dd>Con el collar puesto no puedes usar puntos de Fuente. Quitártelo tiene consecuencias con los maestres.</dd>
+<dt>Spoiler</dt><dd>Las consecuencias de cada elección están plegadas.</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="cap2-reclutar">Reclutar a los compañeros</h3>
+<p>Al entrar al Fuerte puedes reunir a los candidatos de la zona antes de escapar. Cada uno está en un sitio concreto:</p>
+<div class="tbl"><table>
+<thead><tr><th>Compañero</th><th>Dónde encontrarlo</th></tr></thead>
+<tbody>
+<tr><td><b>Lohse</b></td><td>En el patio, cerca de la entrada norte, junto a las escaleras que suben a un santuario de teletransporte.</td></tr>
+<tr><td><b>Ifan ben-Mezd</b></td><td>Justo tras la puerta principal, un poco al norte de Lohse.</td></tr>
+<tr><td><b>Sebille</b></td><td>Cerca de la salida sur, escondida tras un barril, vigilando a una colapicuda.</td></tr>
+<tr><td><b>Fane</b></td><td>En un hueco escondido junto a un cadáver, en un campo al este de la playa.</td></tr>
+<tr><td><b>El Príncipe Rojo</b></td><td>En la playa por la que empiezas, un poco al sur del lugar del naufragio.</td></tr>
+<tr><td><b>Bestia</b></td><td>En una playa al oeste del Fuerte, escondido junto a un naufragio.</td></tr>
+</tbody></table></div>
+<p>No tienes que reclutarlos a todos. Elige según la clase que quieras que haga cada uno y recuerda que el personaje que no elijas como protagonista queda disponible como compañero.</p>
+
+<h3 id="cap2-escapar">Las rutas de escape</h3>
+<p>Hay varias formas de salir del Fuerte. Escoge antes de empezar, porque algunas se bloquean entre sí.</p>
+<ul>
+<li><b>Túnel subterráneo.</b> Se abre gracias al elfo prisionero y a una <span class="it">pala</span>. Es la vía discreta.</li>
+<li><b>Guantes de teletransporte.</b> Los consigues con la misión del teletransportador y sirven para saltar fuera.</li>
+<li><b>Trampilla del lord Withermoore.</b> Se llega con la ayuda de su vaso de alma (ver más abajo).</li>
+<li><b>Celdas y prisión del Fuerte.</b> Hace falta una llave que se obtiene tras el combate con el domador de sabuesos, la contraseña de Delorus («Madam Zoor») y un bote con Han.</li>
+</ul>
+
+<h3 id="cap2-collar">El collar antifuente</h3>
+<p>El collar bloquea los puntos de Fuente y te marca como prisionero. Quitártelo tiene un precio: tras hacerlo, los miembros de la Orden se vuelven hostiles. Hay dos formas de librarte de él.</p>
+<ul>
+<li>En la Arena del Uno, hablando con Nebora.</li>
+<li>Con ayuda de Leya, en el Santuario de Amadia, para el resto del grupo.</li>
+</ul>
+<aside class="warn box"><p class="lab">Ojo</p><p>Una vez sin collar, ya no puedes presentarte como un prisionero cualquiera. Haz antes todo lo que requiera pasar desapercibido: conversar con los maestres, comprar o robar cerca de ellos.</p></aside>
+
+<h3 id="cap2-misiones">Misiones del Fuerte</h3>
+<p>Estas son las misiones más importantes de la zona. Todas dan experiencia y algunas, equipo y aptitudes.</p>
+<ul>
+<li><b>El teletransportador (Gawin).</b> Dile que vas solo. Al terminar obtienes unos guantes y la aptitud <em>Teletransporte</em>.</li>
+<li><b>El mouro asesino (<em>Migo</em>).</b> Un mouro mata a los prisioneros. Puedes resolver la misión de varias formas; otra vía usa una flor llamada <em>Yarrow</em>. Da 300 de experiencia.</li>
+<li><b>Vaso de alma (Mody, lord Withermoore).</b> Conduce a la lanza de Braccus Rex y a la trampilla de escape.</li>
+<li><b>Buscando a Emmie.</b> Usa la aptitud para hablar con animales y a Buddy para encontrar a la desaparecida en la habitación del domador.</li>
+<li><b>Más peligroso acorralado (Gareth).</b> Lleva a las viejas ruinas y tiene tres finales posibles.</li>
+<li><b>El cerdo en llamas.</b> Bendice a todos los cerdos, habla con Feder y usa el manantial curativo. Es la que más experiencia da del capítulo: 3.600.</li>
+<li><b>La bóveda de Braccus Rex.</b> Hay que acertar las respuestas de las estatuas y luego combatir contra Trompdoy.</li>
+<li><b>El dragón purificado.</b> Slane, Radeka en la Cueva del Cráneo y una varita purificadora (<em>Purging Wand</em>).</li>
+<li><b>Llamada a las armas.</b> Aparecen los <em>Shriekers</em> y tendrás que decidir cómo usar esa misma varita.</li>
+<li><b>El laberinto de la gárgola.</b> Usa <em>Bendecir</em> contra los no muertos; una maldición recae sobre El Historiador.</li>
+<li><b>La armería.</b> Una palanca maldita que requiere <em>Bendecir</em>. 1.800 de experiencia.</li>
+<li><b>Señales de resistencia.</b> Atusa, las celdas, Vasyna, Verdas, Delorus y Han.</li>
+<li><b>Las voces</b> (<em>The Voices</em>, nombre sin confirmar). Se llega a la Sala de los Ecos a través de una estatua en el recinto del loco; allí Tir-Cendelius te enseña <em>Bendecir</em> y se desbloquea <em>Adalid de los dioses</em>.</li>
+</ul>
+<p>Para los detalles más finos, la Wiki de Divinity en español tiene una página por cada una de estas misiones.</p>
+
+<h3 id="cap2-gareth">Decisión: Gareth</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>En <em>Más peligroso acorralado</em> tendrás que decidir qué hacer con Gareth. La misión tiene tres finales posibles.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>La decisión no te cierra ninguno de los finales del juego. Gareth vuelve a aparecer más adelante, en la Isla sin Nombre, así que lo que hagas ahora puede tener eco allí.</p>
+</div></details>
+
+<h3 id="cap2-bloodmoon">Los secretos de <em>Bloodmoon</em></h3>
+<p>Hay una cadena de misiones ligada al Abogado del diablo, al árbol ancestral y a unos archivos que se exploran con calma. Se cierra mucho más tarde, en Arx, donde acabas enfrentándote a un demonio llamado Adramahlikh que se hace pasar por el doctor de la Casa Negra.</p>
+
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap3" data-n="3" data-short="Lady Vengeance" data-group="Historia" data-next="cap4">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 3</p>
+<h2>Lady Vengeance</h2>
+<p class="sum">Un capítulo muy corto y muy conversado: un barco sin mando, un enigma de puertas y un viaje a la Sala de los Ecos. Aquí es donde cierras tu grupo definitivo.</p>
+<div class="meta"><span>Misión: <b>Lady Guerra</b></span><span>Experiencia: <b>18.000</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-galeon"></div><figcaption>Ilustración: Galeón en un salón de columnas</figcaption></figure>
+<details class="facts"><summary>Resumen rápido del capítulo</summary><dl>
+<dt>Qué haces</dt><dd>Hablar con Malady y Alexandar, abrir dos puertas con una gema, cantarle a la figura de proa y defender a Malady durante un ataque.</dd>
+<dt>Punto sin retorno</dt><dd>Es el último lugar donde puedes cambiar a tus compañeros.</dd>
+</dl></details>
+<div class="walk">
+<h3 id="cap3-malady">Hablar con Malady y con Alexandar</h3>
+<p>Nada más subir al barco, habla con Malady. Te contará que los Buscadores (<em>Seekers</em>) no saben controlar la nave y que Alexandar ha sobrevivido. Alexandar está en la planta más baja, en la misma celda que el maestre Ranley: si no le dices que vienes solo y desarmado, tendrás que combatirlo. Alexandar estará inconsciente, pero puedes registrarlo para quedarte con una <span class="it"><em>Strange Gem</em></span>.</p>
+
+<h3 id="cap3-puertas">El enigma de las dos puertas</h3>
+<ol>
+<li>Ve a la puerta del camarote de estribor, usa la gema y habla con ella. Te pedirá una contraseña. Di que la has olvidado y que te la recuerde.</li>
+<li>Te pedirá un código de seguridad. Usa la persuasión: dile que se lo darás si ella te da primero la contraseña.</li>
+<li>Con la contraseña, ve a la puerta del camarote de babor, usa otra vez la gema y dile la contraseña. Se abrirá.</li>
+<li>Dentro, coge la carta de la mesa y el tomo polvoriento del escritorio. Léelos.</li>
+</ol>
+
+<h3 id="cap3-proa">La figura de proa y el ataque</h3>
+<p>Antes de zarpar, habla con tus compañeros e intenta reclutarlos de nuevo: los necesitarás. Luego sube a cubierta y canta una canción a la figura de proa para liberar al barco de los hechizos. Dile a Malady que todo está listo.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>Este es el último lugar donde puedes cambiar a tu grupo. Piensa bien si quieres mantener a los actuales antes de zarpar.</p></aside>
+<p>El viaje se interrumpe con un ataque de Dallis. Tu objetivo es mantener viva a Malady entre cuatro y cinco turnos, hasta que termine un hechizo. Al acabar, llegarás a la Sala de los Ecos.</p>
+
+<h3 id="cap3-eco">La Sala de los Ecos</h3>
+<p>Los dioses están malditos y no podrán hablar contigo hasta que uses <em>Bendecir</em> sobre ellos. Después te cuentan quién lo hizo y por qué, y te piden que lo detengas. De vuelta en el barco, casi toda la cubierta estará vacía: los supervivientes estarán en la jaula de Alexandar. En cuanto los alcances, el barco abandona la Sala de los Ecos y termina la misión.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap4" data-n="4" data-short="Costa de la Parca" data-group="Historia" data-next="cap5">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 4</p>
+<h2>Costa de la Parca</h2>
+<p class="sum">El mapa grande y abierto del juego. Casi todas las misiones secundarias están aquí, y la principal te manda a conseguir más puntos de Fuente antes de volver a la Sala de los Ecos.</p>
+<div class="meta"><span>Misión principal: <b>Un poderoso despertar</b></span><span>Zona libre: <b>sí</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-costa"></div><figcaption>Ilustración: Aldea costera al atardecer</figcaption></figure>
+<details class="facts"><summary>Resumen rápido del capítulo</summary><dl>
+<dt>Qué haces</dt><dd>Encontrar a la maestre Siwan, realizar dos rituales que te llevan a la Sala de los Ecos y aprender a ganar puntos de Fuente extra.</dd>
+<dt>Qué conviene</dt><dd>Explorar con calma: es el capítulo con más misiones y la mayor fuente de experiencia y equipo.</dd>
+<dt>Spoiler</dt><dd>Las consecuencias de las decisiones están plegadas.</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="cap4-despertar">Un poderoso despertar</h3>
+<p>Al salir de la Sala de los Ecos, Malady te manda buscar a la maestre Siwan. La encuentras colgada junto al puente que lleva a <em>Driftwood</em>. Si cortas la soga te atacarán los maestres que la vigilan. Tras la pelea, ve a hablar con ella a su casa en <em>Driftwood</em>.</p>
+<p>Siwan te ordena abrir un refugio. Para llegar a la trampilla tienes que descolgar un cuadro de la pared y pulsar el botón que había detrás; la trampilla pide un código que te da ella. Dentro te explica que hay que hacer un ritual dos veces, y cada uno te manda a la Sala de los Ecos. Los ingredientes están en el armario más cercano a la fuente de la Fuente.</p>
+<h4>El primer ritual</h4>
+<ol>
+<li>Usa la <em>Obsidian Lancet</em> y se convertirá en una versión ensangrentada.</li>
+<li>Combina el cuenco ritual, la raíz negra (<em>Blackroot</em>) y la lanceta ensangrentada.</li>
+<li>Coloca la mezcla sobre la rejilla y gira la válvula de control del incinerador.</li>
+<li>Interactúa con la nube alucinógena resultante, que te lleva a la Sala de los Ecos. Allí habla contigo mismo: al terminar recibirás la aptitud <b>Visión espiritual</b>. Úsala y verás que hablas con tu dios.</li>
+</ol>
+<h4>El segundo ritual</h4>
+<p>Necesitas otra raíz negra, que puedes encontrar cerca de <em>Cloisterwood</em>, y dos puntos de Fuente. Para conseguir puntos extra tienes que encontrar a alguien que te enseñe a obtenerlos. Hay cinco maestros posibles: Saheila, Hannag, Ryker, Jahan y el Abogado.</p>
+<ul>
+<li><b>Saheila.</b> Solo si no la mataste en el Fuerte. Está retenida por Roost en un aserradero, vigilado por sus hombres. Puedes luchar o pagar para pasar. Tras vencer a Roost, la escoltas hasta el campamento elfo y te enseña. Si ya has convencido a los elfos, esto completa también <em>La vidente elfa</em>.</li>
+<li><b>Hannag.</b> En las ruinas de <em>Cloisterwood</em> un grupo de maestres intenta capturarla. Si la ayudas se abre <em>On the Ropes</em>, y después te enseña. Aviso: si quien habla con ella tiene el talento <em>Amigo de los animales</em>, lo pierde.</li>
+<li><b>Ryker.</b> Vive en una mansión en <em>Stonegarden</em>. Te enseña si le traes un objeto que te pide.</li>
+</ul>
+<aside class="box"><p class="lab">Consejo</p><p>No tienes que hacerlo todo ya: puedes explorar y completar misiones antes de continuar con los rituales. Es el mapa más grande del juego y casi todo lo que encuentras da experiencia.</p></aside>
+
+<h3 id="cap4-secundarias">Las misiones secundarias más interesantes</h3>
+<div class="tbl"><table>
+<thead><tr><th>Misión</th><th>Qué pasa</th><th>Detalle útil</th></tr></thead>
+<tbody>
+<tr><td><b>Ni un paso más</b> (<em>They Shall Not Pass</em>)</td><td>Un niño, Barin, quiere cruzar un puente levadizo para ver a su madre, Mari, rodeada de criaturas del Vacío.</td><td>Distrae a las criaturas hacia ti para que Mari sobreviva; si no consigues desviar su atención, muere.</td></tr>
+<tr><td><b>Jugando al escondite</b></td><td>Dos niños, Harriet y Ben Buttons, esperan a su amigo Joe en el muelle.</td><td>Mata al tiburón de la playa. Si tienes un elfo en el grupo puedes comer una pierna y descubrir de quién era. Luego decides si les cuentas la verdad o mientes.</td></tr>
+<tr><td><b>Prueba de las cuatro estaciones</b> (<em>A Trial for All Seasons</em>)</td><td>Cuatro tótems de estaciones y una hoguera parlante.</td><td>Hay que activar cada tótem con un elemento: invierno, hielo; primavera, <em>Lluvia</em> o <em>Sacrificio de carne</em>; verano, un rayo de calor; otoño, en orden: lluvia, calor o fuego, y electricidad. Luego peleas con los héroes de las estaciones. 51.900 de experiencia y un <em>Phoenix Heart</em>.</td></tr>
+<tr><td><b>La vidente elfa</b></td><td>Solo existe si no mataste a Saheila.</td><td>Roost la tiene retenida en el aserradero. Con Ifan en el grupo puedes moverte por su campamento sin pelear.</td></tr>
+<tr><td><b>Los maestres desaparecidos</b></td><td>Los maestres Carver y Caryl buscan a un compañero desaparecido.</td><td>Con <em>Visión espiritual</em> en la taberna <em>The Black Bull</em> ves el fantasma de Harrick. El estofado de Lorvik contiene carne humana. Puedes enfrentarte a la cocinera Wyvlia o denunciarla.</td></tr>
+<tr><td><b>Sombra sobre Driftwood</b></td><td>Lohar te manda registrar la casa de Mordus.</td><td>En el sótano liberas a unos enanos y encuentras una librería oculta: Mordus quiere muerto a Lohar. Mordus está en la <em>Wreckers Cave</em>.</td></tr>
+<tr><td><b>Los tres altares</b></td><td>Un espantapájaros no muerto te pide hacer un ritual en tres altares.</td><td>El de <em>Cloisterwood</em> lo guarda una abominación que puede matar de un golpe: mantén la distancia. 37.400 de experiencia.</td></tr>
+<tr><td><b>Los siervos reacios</b></td><td>Una guardiana de tumbas te pide matar a Ryker.</td><td>Ryker te da otras dos misiones (una acaba con su muerte). Con <em>Visión espiritual</em> puedes hablar con sus criados.</td></tr>
+<tr><td><b>Los olvidados y los condenados</b></td><td>Tres estatuas en <em>Bloodmoon</em> esconden criptas.</td><td>La contraseña está en un himnario; para leerlo necesitas un compañero con la etiqueta de erudito. Hay que arreglar una palanca en dos de las tres salas.</td></tr>
+<tr><td><b>El Abogado del diablo</b></td><td>El árbol ancestral de <em>Bloodmoon</em> te pide acabar con el demonio que la encerró.</td><td>Se resuelve en Arx; consulta el capítulo 6.</td></tr>
+</tbody></table></div>
+
+<h3 id="cap4-sabor">Un sabor a libertad</h3>
+<p>En el sótano de la casa de Mordus cuelga una cabeza sin un ojo. El ojo está en la <em>Wreckers Cave</em>, tras una trampilla que se abre con el amuleto de Mordus. Si lo devuelves, se abre un pasadizo con una sala de plataformas y una puerta. Usa <em>Visión espiritual</em> para ver los símbolos: la secuencia de placas pulsadas es 1000, 0010, 1010 y 0100, donde 1 es una placa pulsada. Detrás hay un lich encerrado por Mordus y tendrás que decidir qué hacer con él.</p>
+
+<h3 id="cap4-decision">Decisión: Los maestres desaparecidos</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>Cuando descubras que el estofado contiene carne humana, puedes <b>encararte a Wyvlia</b> o <b>informar a Carver</b>.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>Encararte con la cocinera te lleva a la cocina de <em>The Black Bull</em>. Denunciarla te da un desenlace distinto con los maestres. Si quieres ver las dos, guarda antes de hablar con Wyvlia.</p>
+</div></details>
+
+<h3 id="cap4-hide">Decisión: Jugando al escondite</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>Los niños te preguntan por Joe. Puedes decirles <b>la verdad</b> (que murió) o <b>mentirles</b>.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>Decir la verdad entristece a los niños. Si quieres ahorrarles el disgusto, tendrás que mentir; guarda antes si quieres ver las dos versiones.</p>
+</div></details>
+
+<h3 id="cap4-jefe">Un combate duro de la zona</h3>
+<details class="boss mini"><summary><span class="bk">Pelea contra mini boss:</span> <span class="bn">Abominación de Cloisterwood</span></summary><div class="bbody"><dl class="bstats"><dt>Dónde</dt><dd>Custodia el tercer altar de <em>Los tres altares</em></dd><dt>Peligro</dt><dd>Puede matar a un personaje de un solo golpe</dd></dl><p class="bh">Estrategia</p><ol><li>Mantén la distancia en todo momento.</li><li>Cuidado con los lobos que la acompañan.</li></ol><p class="bh">Consejos</p><ul><li>Es la parte más peligrosa de la misión: guarda antes de acercarte.</li></ul></div></details>
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap5" data-n="5" data-short="Isla sin Nombre" data-group="Historia" data-next="cap6">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 5</p>
+<h2>Isla sin Nombre</h2>
+<p class="sum">Un territorio volcánico con siete templos, un portal lunar que abrir y una Academia al final. Aquí se toman varias decisiones con peso en el desenlace.</p>
+<div class="meta"><span>Objetivo: <b>abrir la Puerta Lunar</b></span><span>Destino: <b>la Academia</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-isla"></div><figcaption>Ilustración: Templos junto a la lava</figcaption></figure>
+<details class="facts"><summary>Resumen rápido del capítulo</summary><dl>
+<dt>Qué haces</dt><dd>Abrir la Puerta Lunar activando los altares de los dioses, y después atravesar la Academia hasta la Arena del Uno.</dd>
+<dt>Decisiones importantes</dt><dd>A qué bando apoyas (maestres o Anillo Negro), qué haces con el Árbol Madre y con Gareth y Alexandar.</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="cap5-llegada">Llegada y la Puerta Lunar</h3>
+<p>La misión principal arranca sola al pisar la isla. Nada más desembarcar verás muchos maestres muertos y, un poco más allá, una batalla entre el Anillo Negro y más maestres. Puedes elegir bando o quedarte al margen; cualquiera de los dos puede ayudarte con tu objetivo. Si salvaste a Delorus en el Fuerte, estará cerca y te contará que los maestres son el rebaño de Alexandar.</p>
+<p>Tu meta es abrir la Puerta Lunar para llegar a la Academia. Para ello hay que activar los altares de los templos de Rhalic, Zorl-Stissa, Duna, Amadia, Vrogir y Tir-Cendelius, además de lidiar con el gran rubí que da acceso al portal.</p>
+
+<h3 id="cap5-bandos">Decisión: maestres o Anillo Negro</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>En <em>Invasores</em> (<em>Invaders</em>) eliges bando en la batalla de la entrada. Después, el contacto con Forktongue te pone en comunicación con el <em>Sallow Man</em>, que pide la cabeza de Alexandar.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>Si te alías con los maestres, Alexandar te pedirá la cabeza del <em>Sallow Man</em> y te dará una capucha que revela su escondite (<em>An Unlikely Patron</em>); completar esa misión cancela la del <em>Sallow Man</em>. Si apoyaste a los maestres en el primer combate, tendrás que convencer a Forktongue de que estás de su parte; si no, te toca pelear con él y el Anillo Negro se volverá hostil.</p>
+</div></details>
+
+<h3 id="cap5-misiones">Misiones que no debes saltarte</h3>
+<ul>
+<li><b>El Templo Hundido</b> (<em>The Drowned Temple</em>). El templo de Vrogir está inundado y la solución está en el campamento del Anillo Negro, donde se mantiene un portal sobre el agua. Si no te has puesto del lado de los maestres, puedes presentarte como Lobo Solitario y convencer al capitán de que se vaya (50.150 de experiencia). Si fallas, o apoyaste a los maestres, toca pelear con todo el campamento (210.650 de experiencia).</li>
+<li><b>La misericordia del Vigilante</b> (<em>The Watcher's Mercy</em>). En los campos de lava, el Vigilante te pide matar al Caballero Maldito de Duna. Solo se llega con teletransporte o vuelo. Puedes convencerlo con persuasión alta o matarlo. 120.375 de experiencia.</li>
+<li><b>Funcionando como un reloj</b> (<em>Running Like Clockwork</em>). Con <em>Visión espiritual</em> junto al altar de Xantezza ves al fantasma del caballero, que te cuenta que han robado una gema. Dos lobos guardan el gran rubí: dales un miembro de tu inventario o mátalos. Habla con el rubí con un personaje místico y entrarás en un mecanismo donde te mueves a cámara lenta. Hay dos formas de escapar del núcleo: por la tubería junto al punto de viaje rápido, o por la sala contigua.</li>
+<li><b>El Árbol Madre</b> (<em>The Mother Tree</em>). Una elfa te lleva al Corazón del Árbol Madre, que te pide matar al Príncipe de las Sombras en los campos de lava. Él, a su vez, te pide matar al Árbol Madre y te da una caja con Niebla Mortal.</li>
+<li><b>Venganza</b> (<em>Seeking Revenge</em>). Solo se activa si completaste <em>Burying the Past</em>. Gareth quiere vengarse de Alexandar en el Templo de Tir-Cendelius y tú eliges bando. 200.625 de experiencia.</li>
+</ul>
+<aside class="warn box"><p class="lab">Ojo</p><p>Si Sebille va en tu grupo cuando hables con el Príncipe de las Sombras, no tendrás más remedio que matarlo y se cierra uno de los finales. Cámbiala por otro compañero antes de la conversación.</p></aside>
+
+<h3 id="cap5-gareth">Decisión: Gareth o Alexandar</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>En <em>Venganza</em> ayudas a <b>Gareth</b> a acabar con Alexandar, o te pones del lado de <b>Alexandar</b> y matas a Gareth.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>Si ayudas a Gareth, mata primero a las unidades de las plataformas, que son las que más daño hacen, protege a Gareth y cúralo si baja de vida. Si defiendes a Alexandar, todos los presentes se unen al combate y matar a Gareth es solo cuestión de trámite. Ambas versiones dan la recompensa principal.</p>
+</div></details>
+
+<h3 id="cap5-academia">La Academia</h3>
+<p>La misión comienza sola cuando entras. Cerca de la entrada se te acerca una criatura del Vacío con la que puedes hablar sobre los siete dioses. Al fondo del vestíbulo encontrarás al <em>Seneschal</em>, desactivado: para activarlo necesitas un <span class="it"><em>Phase Capacitator</em></span>, que se puede encontrar en cuatro sitios, entre ellos la sala de profesores y la biblioteca de la Academia. Una de las estancias de la biblioteca se abre con una secuencia de pasos: pisar la trampilla del centro, pulsar un botón del muro este, activar la tablilla insólita y accionar la palanca derecha junto a la puerta.</p>
+
+<h3 id="cap5-arena">La Arena del Uno</h3>
+<p>La continuación de la misión de la Academia te enfrenta con los personajes que dejaron tu grupo, convertidos en no muertos. Para llegar a la Fuente de origen tendrás que derrotarlos, además de a dos centinelas eternos. Al acercarte a la Fuente, Dallis aparece y la destruye. Desde ese momento tienes que escapar de la Arena antes de que se hunda, y para ello tendrás que combatir contra las Encarnaciones.</p>
+<aside class="choice box"><p class="lab">Decisión</p><p>Antes de la lucha se te ofrece <b>arrodillarte</b> ante las Encarnaciones, o no.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>Si te arrodillas, tu personaje muere al instante y el resto del grupo debe combatir con las Encarnaciones de dos dioses. Si no te arrodillas, te enfrentas a la Encarnación de tu dios y a copias de tu propio grupo, que tienen aptitudes distintas.</p>
+</div></details>
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap6" data-n="6" data-short="Arx" data-group="Historia" data-next="cap7">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 6</p>
+<h2>Arx</h2>
+<p class="sum">Una ciudad entera con muchas pequeñas intrigas. La misión principal es encontrar y cazar a Dallis, pero casi todo lo bueno está en los edificios y las alcantarillas.</p>
+<div class="meta"><span>Misión principal: <b>Hammerfall</b></span><span>Objetivo: <b>cazar a Dallis</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-arx"></div><figcaption>Ilustración: Ciudad amurallada de noche</figcaption></figure>
+<details class="facts"><summary>Resumen rápido del capítulo</summary><dl>
+<dt>Qué haces</dt><dd>Hallar el escondite de los maestres, localizar a Dallis en la cripta de Lucian y desentrañar la ciudad.</dd>
+<dt>Experiencia</dt><dd>Las misiones de Arx dan mucha: varias superan las 90.000 y la mayor llega a 426.300.</dd>
+</dl></details>
+<div class="walk">
+
+<h3 id="cap6-hammerfall">Hammerfall</h3>
+<p>Al llegar, Malady te informa de que debes encontrar y matar a Dallis, pero no se sabe dónde está. La pista está en el escondite de los maestres, bajo el cuartel, al que solo se entra por una trampilla que se abre con la sucesión de frases del lema de los maestres. Escoge las líneas de diálogo que se refieren a Mente, Cuerpo, Sociedad y Lealtad.</p>
+<p>Abajo tendrás que luchar contra el maestre Reimond. Después puedes inspeccionar el escondite: el diario revela que Dallis está en la Cripta de Lucian, dentro de la Catedral. En la planta superior hay además dos documentos importantes, entre ellos el <em>Report of the Toyseller</em>.</p>
+
+<h3 id="cap6-consulado">El Consulado</h3>
+<p>El edificio está ardiendo. Habla con el paladín de la entrada y ofrece tu ayuda. Dentro encuentras lagartos no muertos que se regeneran mientras haya fuego maldito en el campo de batalla, así que céntrate en apagarlo; <em>Bendecir</em> es la mejor opción. Para llegar al jardín tienes que atravesar tres pares de puertas: la llave de una está en el despacho del lado opuesto y el resto se abre con <em>Robo</em>. En el jardín, <em>Visión espiritual</em> revela un portal que te lleva a una arena donde luchas contra Alexandar, Malady y el Wendigo. Los enemigos pueden resucitar mientras haya espejos negros en la arena, y debes destruirlos todos o el portal no se abrirá.</p>
+
+<h3 id="cap6-misiones">Misiones de la ciudad</h3>
+<div class="tbl"><table>
+<thead><tr><th>Misión</th><th>Cómo se resuelve</th><th>Experiencia</th></tr></thead>
+<tbody>
+<tr><td><b>Un asunto urgente</b> (<em>A Most Urgent Matter</em>)</td><td>La perra Charlie, de lord Arhu, perdió su pelota en las habitaciones privadas del lord. Entra por la fuerza o teletranspórtate al balcón y recupera la pelota con <em>Teletransporte</em>.</td><td>96.950</td></tr>
+<tr><td><b>Buscando a lord Arhu</b></td><td>Con <em>Visión espiritual</em> ves a tres fantasmas que lo retienen; absorbe la energía de cada uno. Mantén vivo a Arhu y teletranspórtalo lejos del combate.</td><td>96.950 + objetos</td></tr>
+<tr><td><b>Errores del pasado</b> (<em>Past Mistakes</em>)</td><td>En las alcantarillas, un niño enjaulado con collar. Enciende a la vez las antorchas del pentagrama del suelo con <em>Bola de fuego</em>. Luego combates contra el Godwoken y no muertos, que pueden encantar a alguien de tu grupo.</td><td>96.950</td></tr>
+<tr><td><b>La bóveda de Linder Kemm</b></td><td>Empieza de varias formas; pasa por las alcantarillas, con persuasión para evitar la pelea con unos trolls y niños.</td><td>—</td></tr>
+<tr><td><b>Fuera de clase</b> (<em>School's Out</em>)</td><td>Beryl Griff te pide echar a la hermana Schori de una escuela. Necesitas <em>Robo</em> para abrir la puerta. Si hablas a Beryl de su marido (conocido en el Fuerte), sumas experiencia extra.</td><td>96.650 (+19.400)</td></tr>
+<tr><td><b>La misericordia es poder</b> (<em>Mercy Is Power</em>)</td><td>Windego sigue viva y está presa. Convence a los paladines o pelea, y quita la barrera con 6 puntos de Fuente.</td><td>—</td></tr>
+<tr><td><b>Un artesano de sueños y pesadillas</b></td><td>El <em>Toyseller</em> te ayuda con el ritual de la Catedral si lo convences (se facilita si liberaste a lord Arhu). Te da un amuleto de Fuente.</td><td>150.850</td></tr>
+<tr><td><b>La última batalla de los maestres</b></td><td>Linder Kemm te manda al escondite subterráneo; mata al maestre Reimond y a sus mouros.</td><td>426.300</td></tr>
+<tr><td><b>Dote de sangre</b> (<em>Blood Dowry</em>)</td><td>En una boda, Dorian Gall quiere matar a Micheil Ros. Tú decides: acabar con Micheil o aceptar su contraoferta. En ambos casos acabarás matando a Dorian en su laboratorio, lleno de trampas.</td><td>—</td></tr>
+</tbody></table></div>
+
+<h3 id="cap6-doctor">Órdenes del doctor</h3>
+<p>El demonio Adramahlikh, que encerró al árbol ancestral, se esconde como doctor en la Casa Negra. Es muy difícil porque todos los habitantes del edificio se unen al combate: elimina antes a los que estén más cerca de la salida y no dejes que el doctor se una. La misión acaba con su muerte y da 137.450 de experiencia.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>Si no matas antes a los ocupantes de las habitaciones cercanas a la puerta, se unirán a la pelea en cuanto empiece el combate con el doctor.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="cap7" data-n="7" data-short="Fin de los tiempos" data-group="Historia">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Capítulo 7</p>
+<h2>Fin de los tiempos</h2>
+<p class="sum">El último capítulo: el encuentro con Lucian, Dallis y Braccus Rex, y la elección del final.</p>
+<div class="meta"><span>Misión: <b>Fin de los tiempos</b></span><span>Final: <b>elección propia</b></span></div>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-final"></div><figcaption>Ilustración: Galeón ante un portal de luz</figcaption></figure>
+<div class="walk">
+<h3 id="cap7-preparar">Antes de entrar</h3>
+<p>Antes de entrar conviene llevar al grupo bien equipado y con pociones y consumibles a mano.</p>
+<aside class="warn box"><p class="lab">Ojo</p><p>Si un compañero muere antes de la muerte de Braccus Rex, ese personaje quedará muerto para siempre. Cuida a todo tu grupo durante los combates finales.</p></aside>
+
+<h3 id="cap7-encuentro">El encuentro</h3>
+<p>Al entrar en otra sala te reúnes con quienes se quedaron contigo en el barco, como Malady o Tarquin. Rezan por ti y recuperas todos tus puntos de Fuente. Más allá encuentras a Lucian, Dallis y Braccus Rex. Lucian explica por qué fingió su muerte y te cuenta su plan; Dallis te revela su verdadera forma y te propone un trato en el que debes sacrificar tu alma.</p>
+
+<h3 id="cap7-decision">Decisión: el trato de Dallis</h3>
+<aside class="choice box"><p class="lab">Decisión</p><p>Puedes <b>aceptar</b> sacrificar tu alma o <b>rechazar</b> el trato y enfrentarte a Lucian y Dallis.</p></aside>
+<details class="facts spoil"><summary>Ver qué cambia (contiene spoilers)</summary><div class="spoilin">
+<p>Si rechazas, no malgastes fuerzas con los demás: elimina a uno de los dos y pasarás a la segunda fase, contra Braccus Rex. Si aceptas, la pelea pasa directamente a la segunda fase y Dallis y Lucian se convierten en aliados. Esta elección no te cierra ningún final.</p>
+</div></details>
+
+<details class="boss"><summary><span class="bk">Pelea contra boss:</span> <span class="bn">Braccus Rex</span></summary><div class="bbody"><dl class="bstats"><dt>Fase</dt><dd>Segunda parte del combate final</dd><dt>Aliados del jefe</dt><dd>Un kraken que invoca a otros enemigos, como un Linder Kemm no muerto</dd></dl><p class="bh">Estrategia</p><ol><li>Igual que en la primera fase, céntrate solo en Braccus Rex. Su muerte pone fin al combate.</li><li>Ignora a los demás enemigos siempre que puedas.</li></ol><p class="bh">Consejos</p><ul><li>Si un compañero cae antes de que mueras a Braccus, lo perderás para siempre.</li></ul></div></details>
+
+<h3 id="cap7-final">El final</h3>
+<p>Algunos compañeros pueden querer convertirse en el nuevo Divino. Puedes aceptar o negarte, pero si te niegas tendrás que enfrentarte a ellos. Después eliges uno de los finales disponibles y vuelves a la Lady Vengeance para una última conversación con tus aliados. Habla con la figura de proa para terminar el juego.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="personajes" data-n="A" data-short="Compañeros" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Apéndice A</p>
+<h2>Compañeros</h2>
+<p class="sum"><b>Contiene spoilers leves.</b> Los seis personajes de origen: quién es, dónde lo encuentras en el Fuerte del Júbilo y qué clases le sientan mejor. El que no elijas como protagonista se queda como compañero reclutable.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-hub"></div><figcaption>Ilustración: Fuerte junto al mar al atardecer</figcaption></figure>
+<div class="walk">
+<h3 id="personajes-tabla">Todos los personajes de origen</h3>
+<div class="tbl"><table>
+<thead><tr><th>Personaje</th><th>Raza</th><th>Clase por defecto</th><th>Clases que mejor le encajan</th></tr></thead>
+<tbody>
+<tr><td><b>Ifan ben-Mezd</b></td><td>Humano</td><td>Montaraz</td><td>Pícaro, Filo Sombrío, Explorador o Montaraz.</td></tr>
+<tr><td><b>El Príncipe Rojo</b></td><td>Lagarto</td><td>Luchador</td><td>Su clase por defecto, el Luchador, es un buen punto de partida.</td></tr>
+<tr><td><b>Fane</b></td><td>No muerto</td><td>Mago</td><td>Inquisidor, porque es inmune a sangrado y veneno.</td></tr>
+<tr><td><b>Sebille</b></td><td>Elfa</td><td>Pícaro</td><td>Pícaro, Filo Sombrío, Explorador o Montaraz.</td></tr>
+<tr><td><b>Lohse</b></td><td>Humana</td><td>Encantador</td><td>Empieza como Encantador.</td></tr>
+<tr><td><b>Bestia</b></td><td>Enano</td><td>Mago de batalla</td><td>Mago de batalla, que combate con dos armas.</td></tr>
+</tbody></table></div>
+<p>La raza influye en los diálogos: cada raza reacciona de forma distinta a las demás y algunas misiones son más difíciles, o directamente imposibles, si todo tu grupo es de la misma. Variedad en el equipo, variedad en las soluciones.</p>
+<p>Cada personaje de origen tiene su propia misión de compañero (la de Lohse, Ifan, Sebille, el Príncipe Rojo, Fane y Bestia).</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="clases" data-n="B" data-short="Clases y aptitudes" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Apéndice B</p>
+<h2>Clases, atributos y escuelas</h2>
+<p class="sum">Un vistazo a los nombres que verás al crear a tu grupo: las 14 clases iniciales, los seis atributos y las escuelas de aptitudes.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-barco"></div><figcaption>Ilustración: Barco bajo una niebla del Vacío</figcaption></figure>
+<div class="walk">
+<h3 id="clases-lista">Las clases</h3>
+<p>Clérigo, Conjurador, Encantador, Luchador, Inquisidor, Caballero, Metamorfo, Explorador, Pícaro, Filo Sombrío, Montaraz, Brujo, Mago y Mago de batalla. Una clase es solo un punto de partida: más adelante puedes redistribuir lo que quieras.</p>
+<h3 id="clases-atributos">Atributos</h3>
+<p><b>Fuerza</b>, <b>Pericia</b>, <b>Inteligencia</b>, <b>Constitución</b>, <b>Memoria</b> e <b>Ingenio</b>.</p>
+<h3 id="clases-escuelas">Escuelas de combate</h3>
+<ul>
+<li><b>Aptitudes de armas:</b> A una mano, A dos manos, A distancia y Empuñar dos armas.</li>
+<li><b>Aptitudes de combate:</b> Contienda, Cazador y Canalla.</li>
+<li><b>Escuelas mágicas:</b> Piroquinético, Hidrosofista, Aeroteúrgo, Geomante, Necromante, Invocación y Polimorfismo.</li>
+<li><b>Defensa:</b> Castigo, Liderazgo y Perseverancia.</li>
+</ul>
+<h3 id="clases-civiles">Aptitudes civiles</h3>
+<p>Artesanía, Telequinesis, Sabio, Sigilo, Robo y, en Personalidad: Negociar, Persuasión y Amuleto de la suerte. No te las saltes: son las que te dejan hablar, robar, rebuscar y crear.</p>
+<h3 id="clases-talentos">Algunos talentos</h3>
+<p>Lobo Solitario, Amigo de los animales, Escapista, Madrugador, Nemotécnico, Sanguijuela, Salud de hierro, Armadura viviente, Pilla pilla, Recuperación de flechas, Subidón, Verdugo, Comecadáveres, Rey del hielo y muchos más. Elige los que complementen la clase de cada personaje.</p>
+<h3 id="clases-fuente">Puntos de Fuente</h3>
+<p>Los puntos de Fuente son una forma extra de lanzar las aptitudes más potentes y las de la escuela de Fuente, y también hacen falta para resolver algunos puzles. Mientras lleves el collar no puedes reunirlos. Cuando te lo quites, los recuperas en puntos concretos del mapa que abundan por todo el juego.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="efectos" data-n="C" data-short="Efectos y combinaciones" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Apéndice C</p>
+<h2>Efectos y combinaciones</h2>
+<p class="sum">En Divinity los elementos reaccionan entre sí. Aprender qué hace cada superficie, nube y estado cambia la manera de plantear cada pelea.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-isla"></div><figcaption>Ilustración: Templos junto a la lava</figcaption></figure>
+<div class="walk">
+<h3 id="efectos-superficies">Superficies</h3>
+<div class="tbl"><table>
+<thead><tr><th>Superficie</th><th>Cómo se crea</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><b>Fuego</b></td><td>Aptitudes de la escuela Piroquinético, granadas o flechas de fuego.</td><td>Provoca <em>Quemado</em>, que hace daño por turno (la armadura mágica lo bloquea) y quita <em>Mojado</em>. Se apaga con hielo o agua, y explota con veneno. Con aceite, se incendia.</td></tr>
+<tr><td><b>Agua</b></td><td>Aptitudes de la escuela Hidrosofista, granadas o flechas de agua.</td><td>Deja <em>Mojado</em> y quita <em>Quemado</em>. El fuego la convierte en vapor, el hielo la congela y el aire la electrifica.</td></tr>
+</tbody></table></div>
+<h3 id="efectos-nubes">Nubes</h3>
+<ul>
+<li><b>Nube de fuego.</b> Provoca <em>Quemado</em>. Se apaga con <em>Lluvia</em> o <em>Tornado</em>.</li>
+<li><b>Nube de vapor.</b> Se crea al prender fuego sobre agua; quita <em>Quemado</em> y se puede electrificar. Se disipa con <em>Tornado</em>.</li>
+<li><b>Nube de veneno.</b> Explota con fuego.</li>
+<li><b>Nube de sangre.</b> Se crea al prender fuego sobre sangre.</li>
+</ul>
+<p>También hay versiones benditas y malditas de las superficies y las nubes.</p>
+<h3 id="efectos-estados">Estados útiles</h3>
+<ul>
+<li><b>Ácido:</b> destruye armadura física cada turno. Se quita con <em>Fortalecer</em> o con una purificación en masa.</li>
+<li><b>Adrenalina:</b> el personaje recibe 2 puntos de acción al momento, pero tendrá 2 menos el siguiente turno.</li>
+<li><b>Atrofia:</b> impide usar ataques y aptitudes que requieran arma. La armadura física lo bloquea. Se quita con <em>Primeros auxilios</em>.</li>
+</ul>
+<aside class="box"><p class="lab">Consejo</p><p>Antes de aplicar un estado a un enemigo, rómpele la armadura correspondiente: con la armadura entera, casi nada funciona.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="ch" id="crafteo" data-n="D" data-short="Crafteo útil" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Apéndice D</p>
+<h2>Crafteo y trucos de equipo</h2>
+<p class="sum">El juego tiene cientos de recetas, pero hay un puñado que puedes preparar desde el principio y que rinden mucho.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-costa"></div><figcaption>Ilustración: Aldea costera al atardecer</figcaption></figure>
+<div class="walk">
+<h3 id="crafteo-pociones">Pociones de curación</h3>
+<p>Combina dos pociones de curación menores y obtendrás una mediana (+140 de vitalidad). Si cambias una de las menores por una mediana, el resultado es una poción de curación que restaura 330. Así aprovechas pociones baratas.</p>
+<h3 id="crafteo-lista">Otras recetas útiles</h3>
+<p>Entre las recetas que merecen la pena desde el principio están las granadas de clavos (<em>Nailbomb</em>), las granadas de guerra química (<em>Chemical Warfare</em>), las granadas sagradas (<em>Holy Hand Grenade</em>), las <b>ganzúas</b> (se fabrican de cuatro en cuatro), las botas de invierno (<em>Winter Boots</em>), las botellas de veneno y las puntas de flecha ralentizadoras o envenenadas. Pruébalas en el menú de creación: cada una indica sus ingredientes.</p>
+<h3 id="crafteo-robo">Robar sin que te pillen</h3>
+<p>Al principio, robar sale muy rentable: con 250 de oro compras un libro de aptitud y otro puedes robarlo, y así enseñas dos al precio de una. Con un punto en <em>Robo</em> basta para sacar un libro de aptitud. Haz siempre un guardado antes, activa el sigilo con <kbd>C</kbd> y úsalo para equipar al grupo, no para hacerte rico.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="fuentes" data-n="★" data-short="Créditos y fuentes" data-group="Extras" data-count="no">
+<div class="wrap">
+<header class="chead">
+<p class="kick">Créditos</p>
+<h2>Créditos y fuentes</h2>
+<p class="sum">De dónde sale la información de esta guía y qué nombres no hemos podido confirmar en español.</p>
+</header>
+<figure class="hero"><div class="art" data-scene="dos-final"></div><figcaption>Ilustración: Galeón ante un portal de luz</figcaption></figure>
+<div class="walk">
+<h3 id="fuentes-lista">Fuentes</h3>
+<p>Esta guía es un texto original de Tecnogames, escrito a partir de la guía de <a href="https://www.gamepressure.com/originalsinii/">Gamepressure</a> (en inglés). Cada capítulo está reformulado con palabras propias y reorganizado; no es una traducción literal ni copia su texto. No hemos incluido toda su extensión, sino los pasos, decisiones y avisos que más pesan. Si quieres el detalle misión a misión, conviene visitar la original.</p>
+<ul>
+<li><a href="https://www.gamepressure.com/originalsinii/">Gamepressure · Divinity: Original Sin 2 Guide</a> (estructura de capítulos, misiones, decisiones y cifras).</li>
+<li><a href="https://divinityoriginalsin.wiki.gg/es/">Divinity: Original Sin Wiki en español</a> (nombres de clases, aptitudes, estados, objetos, personajes y misiones tal como aparecen en el juego en español).</li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2495041503">Guía de logros de Steam en español</a> (nombre de la Isla sin Nombre).</li>
+</ul>
+<h3 id="fuentes-nombres">Nombres que no hemos podido confirmar</h3>
+<p>La Wiki en español cubre sobre todo los primeros capítulos, así que de los últimos hay menos nombres confirmados. Lo que no estaba lo hemos dejado en inglés y en cursiva, o lo hemos traducido de forma descriptiva:</p>
+<ul>
+<li>Títulos de misión descriptivos o sin confirmar: <em>Ni un paso más</em>, <em>Prueba de las cuatro estaciones</em>, <em>La vidente elfa</em>, <em>El Templo Hundido</em>, <em>La misericordia del Vigilante</em>, <em>Funcionando como un reloj</em>, <em>El Árbol Madre</em>, <em>Venganza</em>, <em>Un asunto urgente</em>, <em>Buscando a lord Arhu</em>, <em>Errores del pasado</em>, <em>Fuera de clase</em>, <em>La misericordia es poder</em>, <em>Dote de sangre</em> y <em>Fin de los tiempos</em>.</li>
+<li>Nombres propios y términos en inglés: <em>Driftwood</em>, <em>Cloisterwood</em>, <em>Stonegarden</em>, <em>Bloodmoon</em>, <em>The Black Bull</em>, <em>Wreckers Cave</em>, <em>Sallow Man</em>, <em>Seneschal</em>, <em>Toyseller</em>, <em>Seekers</em>, <em>Shriekers</em>, <em>Phase Capacitator</em>, <em>Strange Gem</em>, <em>Obsidian Lancet</em>, <em>Blackroot</em>, <em>Phoenix Heart</em>, <em>Lady Vengeance</em> (el barco se queda con su nombre original).</li>
+<li>Nombres traducidos por nosotros porque no los encontramos: Príncipe de las Sombras, Caballero Maldito de Duna, Vigilante, Árbol Madre, Anillo Negro, Encarnaciones.</li>
+</ul>
+<h3 id="fuentes-capturas">Ilustraciones</h3>
+<p>Todas las ilustraciones de esta guía, incluida la portada, son originales de Tecnogames y no usan material de Larian Studios ni de Gamepressure.</p>
+<p>Divinity: Original Sin 2 lo desarrolla y publica Larian Studios. Esta guía es de fans y no tiene ninguna afiliación con la desarrolladora.</p>
+</div>
+</div>
+</section>
+
+</main>
+<aside class="rail" aria-label="Ficha del juego">
+  <div class="rcard">
+    <div class="rcover"><img src="img/portada.jpg" alt="" width="1093" height="600"></div>
+    <h2>Divinity: Original Sin 2</h2>
+    <dl class="fact">
+      <dt>Edición</dt><dd>Definitive Edition</dd>
+      <dt>Desarrollo</dt><dd>Larian Studios</dd>
+      <dt>Editora</dt><dd>Larian Studios</dd>
+      <dt>Género</dt><dd>RPG por turnos</dd>
+      <dt>Capítulos</dt><dd>7</dd>
+    </dl>
+  </div>
+  <div class="rcard" id="jumpcard"><h2>En esta página</h2><ul class="jump" id="jump"></ul></div>
+</aside>
+</div>
+<footer class="gfoot">Tecnogames · Guía de fans sin afiliación con Larian Studios. Divinity y Original Sin son marcas de sus respectivos propietarios.</footer>
+<script src="../../assets/scenes.js"></script>
+<script src="../../assets/guide.js"></script>
+<script src="../../assets/tecnobot.js?v=20261215"></script>
+<script src="../../assets/tbflotante.js?v=20261215"></script>
+</body>
+</html>
