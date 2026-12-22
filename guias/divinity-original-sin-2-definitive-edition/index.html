@@ -151,6 +151,19 @@
 #grupo .civ{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 #grupo .civ span{border:2px solid var(--c);border-radius:99px;padding:2px 12px;font-weight:700}
 #grupo .pj-n{font-size:15px;color:var(--soft);margin:12px 0 6px}
+#grupo [data-tip]{cursor:help}
+#grupo .tp{all:unset;cursor:help;text-decoration:underline dotted 2px var(--c);text-underline-offset:4px}
+#grupo .tp:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+#grupo .ar-r{border-radius:6px;padding:3px 6px;margin:2px -6px}
+#grupo .ar-r[data-tip]:hover,#grupo .ar-r.on{background:var(--tint)}
+#grupo li[data-tip]:hover,#grupo li.on{border-color:var(--c);background:#fff}
+#grupo .civ span[data-tip]:hover,#grupo .civ span.on{background:var(--tint)}
+#tip{position:fixed;z-index:60;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:var(--ink);border:2px solid var(--c);border-top-width:8px;border-radius:12px;padding:12px 16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:15px;line-height:1.5;pointer-events:none}
+#tip[hidden]{display:none}
+#tip strong{display:block;font:800 20px/1.15 Barlow,sans-serif}
+#tip h4{margin:10px 0 2px;font:800 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--c)}
+#tip p{margin:0}
+#tip.sheet{pointer-events:auto;left:12px!important;right:12px;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom,0px));width:auto;max-width:560px;margin:0 auto;max-height:70dvh}
 </style>
 <div class="wrap">
 <header class="chead">
@@ -167,6 +180,7 @@
 <a href="#grupo-principe" style="--c:#c25e00">⚡ Príncipe Rojo<small>Magia · aturdir</small></a>
 </div>
 <p><b>Puntos que ganas:</b> al subir de nivel, atributos (2) y aptitud de combate (1); aptitud civil en los niveles 2, 6, 10…; talento en los niveles 3, 8, 13 y 18.</p>
+<aside class="box"><p class="lab">Qué hace cada cosa</p><p>Pasa el ratón por encima de cualquier atributo, aptitud o talento para ver qué hace y por qué te conviene subirlo. En el móvil o la consola, tócalo.</p></aside>
 <h3 id="grupo-combo">El combo de cada pelea</h3>
 <div class="flow">
 <div><b>1. Bestia</b><small>Lluvia: moja a los enemigos</small></div>
@@ -177,42 +191,42 @@
 <p>El orden real de turnos depende de la iniciativa. Cada estado solo entra cuando has quitado la armadura que lo bloquea.</p>
 
 <h3 id="grupo-ifan">Ifan · Caballero (tú)</h3>
-<div class="pj" style="--c:#b3261e">
+<div class="pj" data-pj="ifan" style="--c:#b3261e">
 <div class="pj-h"><span class="pj-i" aria-hidden="true">⚔️</span><div><strong>Ifan</strong><em>Caballero (tú)</em></div></div>
-<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Fuerza</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Memoria</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
-<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Contienda</b><small>hasta el máximo</small></li><li><b>A dos manos</b><small>después</small></li><li><b>Perseverancia</b><small>al final</small></li></ol>
-<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Inicio</span><b>Oportunista</b></li><li><span>Nv 3</span><b>Amigo de los animales</b></li><li><span>Nv 8</span><b>Verdugo</b></li><li><span>Nv 13</span><b>A tu gusto</b></li></ol>
-<p class="pj-l">Aptitud civil</p><p class="civ"><span>Persuasión</span></p>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r" data-tip="Fuerza"><span><button type="button" class="tp" aria-describedby="tip">Fuerza</button></span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Constitución"><span><button type="button" class="tp" aria-describedby="tip">Constitución</button></span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Memoria"><span><button type="button" class="tp" aria-describedby="tip">Memoria</button></span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li data-tip="Contienda"><b><button type="button" class="tp" aria-describedby="tip">Contienda</button></b><small>hasta el máximo</small></li><li data-tip="A dos manos"><b><button type="button" class="tp" aria-describedby="tip">A dos manos</button></b><small>después</small></li><li data-tip="Perseverancia"><b><button type="button" class="tp" aria-describedby="tip">Perseverancia</button></b><small>al final</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li data-tip="Oportunista"><span>Inicio</span><b><button type="button" class="tp" aria-describedby="tip">Oportunista</button></b></li><li data-tip="Amigo de los animales"><span>Nv 3</span><b><button type="button" class="tp" aria-describedby="tip">Amigo de los animales</button></b></li><li data-tip="Verdugo"><span>Nv 8</span><b><button type="button" class="tp" aria-describedby="tip">Verdugo</button></b></li><li data-tip="A tu gusto"><span>Nv 13</span><b><button type="button" class="tp" aria-describedby="tip">A tu gusto</button></b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span data-tip="Persuasión"><button type="button" class="tp" aria-describedby="tip">Persuasión</button></span></p>
 <p class="pj-n">Lleva las conversaciones y es quien habla con los animales.</p>
 </div>
 
 <h3 id="grupo-sebille">Sebille · Pícara</h3>
-<div class="pj" style="--c:#6b3fa0">
+<div class="pj" data-pj="sebille" style="--c:#6b3fa0">
 <div class="pj-h"><span class="pj-i" aria-hidden="true">🗡️</span><div><strong>Sebille</strong><em>Pícara</em></div></div>
-<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Pericia</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Astucia</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
-<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Contienda 1</b><small>abre Verdugo</small></li><li><b>Canalla 2 o 3</b><small>Adrenalina</small></li><li><b>Contienda</b><small>hasta el máximo</small></li><li><b>Empuñar dos armas</b><small>después</small></li></ol>
-<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Inicio</span><b>Pilla pilla</b></li><li><span>Nv 3</span><b>Oportunista</b></li><li><span>Espejo</span><b>Cambia Pilla pilla por Verdugo</b></li></ol>
-<p class="pj-l">Aptitud civil</p><p class="civ"><span>Robo</span><span>Sigilo</span></p>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r" data-tip="Pericia"><span><button type="button" class="tp" aria-describedby="tip">Pericia</button></span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Astucia"><span><button type="button" class="tp" aria-describedby="tip">Astucia</button></span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Constitución"><span><button type="button" class="tp" aria-describedby="tip">Constitución</button></span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li data-tip="Contienda 1"><b><button type="button" class="tp" aria-describedby="tip">Contienda 1</button></b><small>abre Verdugo</small></li><li data-tip="Canalla 2 o 3"><b><button type="button" class="tp" aria-describedby="tip">Canalla 2 o 3</button></b><small>Adrenalina</small></li><li data-tip="Contienda"><b><button type="button" class="tp" aria-describedby="tip">Contienda</button></b><small>hasta el máximo</small></li><li data-tip="Canalla"><b><button type="button" class="tp" aria-describedby="tip">Canalla</button></b><small>seguir subiendo</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li data-tip="Pilla pilla"><span>Inicio</span><b><button type="button" class="tp" aria-describedby="tip">Pilla pilla</button></b></li><li data-tip="Oportunista"><span>Nv 3</span><b><button type="button" class="tp" aria-describedby="tip">Oportunista</button></b></li><li data-tip="A tu gusto"><span>Nv 8</span><b><button type="button" class="tp" aria-describedby="tip">A tu gusto</button></b></li><li data-tip="Cambia Pilla pilla por Verdugo"><span>Espejo</span><b><button type="button" class="tp" aria-describedby="tip">Cambia Pilla pilla por Verdugo</button></b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span data-tip="Robo"><button type="button" class="tp" aria-describedby="tip">Robo</button></span><span data-tip="Sigilo"><button type="button" class="tp" aria-describedby="tip">Sigilo</button></span></p>
 <p class="pj-n">Dos dagas y siempre por la espalda. La clase Pícaro empieza con Pilla pilla, que no se puede combinar con Verdugo. Cuando tengas el espejo para redistribuir puntos (en la Lady Vengeance), haz el cambio.</p>
 </div>
 
 <h3 id="grupo-bestia">Bestia · Mago de apoyo</h3>
-<div class="pj" style="--c:#1f6f8b">
+<div class="pj" data-pj="bestia" style="--c:#1f6f8b">
 <div class="pj-h"><span class="pj-i" aria-hidden="true">💧</span><div><strong>Bestia</strong><em>Mago de apoyo</em></div></div>
-<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Inteligencia</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Memoria</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
-<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Hidrosofista</b><small>curar y armadura mágica</small></li><li><b>Geomante</b><small>armadura física</small></li><li><b>Hidrosofista</b><small>seguir subiendo</small></li></ol>
-<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Nv 3</span><b>Afinidad elemental</b></li><li><span>Nv 8</span><b>Nemotécnico</b></li><li><span>Nv 13</span><b>A tu gusto</b></li></ol>
-<p class="pj-l">Aptitud civil</p><p class="civ"><span>Sabio</span></p>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r" data-tip="Inteligencia"><span><button type="button" class="tp" aria-describedby="tip">Inteligencia</button></span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Memoria"><span><button type="button" class="tp" aria-describedby="tip">Memoria</button></span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Constitución"><span><button type="button" class="tp" aria-describedby="tip">Constitución</button></span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li data-tip="Hidrosofista"><b><button type="button" class="tp" aria-describedby="tip">Hidrosofista</button></b><small>curar y armadura mágica</small></li><li data-tip="Geomante"><b><button type="button" class="tp" aria-describedby="tip">Geomante</button></b><small>armadura física</small></li><li data-tip="Hidrosofista"><b><button type="button" class="tp" aria-describedby="tip">Hidrosofista</button></b><small>seguir subiendo</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li data-tip="Afinidad elemental"><span>Nv 3</span><b><button type="button" class="tp" aria-describedby="tip">Afinidad elemental</button></b></li><li data-tip="Nemotécnico"><span>Nv 8</span><b><button type="button" class="tp" aria-describedby="tip">Nemotécnico</button></b></li><li data-tip="A tu gusto"><span>Nv 13</span><b><button type="button" class="tp" aria-describedby="tip">A tu gusto</button></b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span data-tip="Sabio"><button type="button" class="tp" aria-describedby="tip">Sabio</button></span></p>
 <p class="pj-n">Primero moja a los enemigos; el Príncipe los electrocuta después.</p>
 </div>
 
 <h3 id="grupo-principe">Príncipe Rojo · Mago de batalla</h3>
-<div class="pj" style="--c:#c25e00">
+<div class="pj" data-pj="principe" style="--c:#c25e00">
 <div class="pj-h"><span class="pj-i" aria-hidden="true">⚡</span><div><strong>Príncipe Rojo</strong><em>Mago de batalla</em></div></div>
-<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Inteligencia</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Memoria</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
-<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Contienda 1</b><small>abre Verdugo</small></li><li><b>Aeroteúrgo</b><small>principal</small></li><li><b>Contienda 2</b><small>opcional</small></li></ol>
-<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Nv 3</span><b>Verdugo</b></li><li><span>Nv 8</span><b>Afinidad elemental</b></li><li><span>Nv 13</span><b>A tu gusto</b></li></ol>
-<p class="pj-l">Aptitud civil</p><p class="civ"><span>Negociar o Amuleto de la suerte</span></p>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r" data-tip="Inteligencia"><span><button type="button" class="tp" aria-describedby="tip">Inteligencia</button></span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Constitución"><span><button type="button" class="tp" aria-describedby="tip">Constitución</button></span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r" data-tip="Memoria"><span><button type="button" class="tp" aria-describedby="tip">Memoria</button></span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li data-tip="Contienda 1"><b><button type="button" class="tp" aria-describedby="tip">Contienda 1</button></b><small>abre Verdugo</small></li><li data-tip="Aeroteúrgo"><b><button type="button" class="tp" aria-describedby="tip">Aeroteúrgo</button></b><small>principal</small></li><li data-tip="Contienda 2"><b><button type="button" class="tp" aria-describedby="tip">Contienda 2</button></b><small>opcional</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li data-tip="Verdugo"><span>Nv 3</span><b><button type="button" class="tp" aria-describedby="tip">Verdugo</button></b></li><li data-tip="Afinidad elemental"><span>Nv 8</span><b><button type="button" class="tp" aria-describedby="tip">Afinidad elemental</button></b></li><li data-tip="A tu gusto"><span>Nv 13</span><b><button type="button" class="tp" aria-describedby="tip">A tu gusto</button></b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span data-tip="Negociar"><button type="button" class="tp" aria-describedby="tip">Negociar</button></span><span data-tip="Amuleto de la suerte"><button type="button" class="tp" aria-describedby="tip">Amuleto de la suerte</button></span></p>
 <p class="pj-n">Aturde a los mojados que no tengan armadura mágica.</p>
 </div>
 
@@ -693,7 +707,7 @@
 <ul>
 <li><a href="https://www.gamepressure.com/originalsinii/">Gamepressure · Divinity: Original Sin 2 Guide</a> (estructura de capítulos, misiones, decisiones y cifras).</li>
 <li><a href="https://divinityoriginalsin.wiki.gg/es/">Divinity: Original Sin Wiki en español</a> (nombres de clases, aptitudes, estados, objetos, personajes y misiones tal como aparecen en el juego en español).</li>
-<li>Apartado «Tu grupo»: recomendaciones propias, cotejadas con la guía <em>Tactician / Honour Mode Walkthrough</em> de Yuadny.</li>
+<li>Apartado «Tu grupo»: recomendaciones propias, cotejadas con la guía <em>Tactician / Honour Mode Walkthrough</em> de Yuadny y, para los efectos por punto, con la <a href="https://divinityoriginalsin2.wiki.fextralife.com/Abilities">wiki de Fextralife</a>.</li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2495041503">Guía de logros de Steam en español</a> (nombre de la Isla sin Nombre).</li>
 </ul>
 <h3 id="fuentes-nombres">Nombres que no hemos podido confirmar</h3>
@@ -727,6 +741,56 @@
 </aside>
 </div>
 <footer class="gfoot">Tecnogames · Guía de fans sin afiliación con Larian Studios. Divinity y Original Sin son marcas de sus respectivos propietarios.</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+(() => {
+  const Q = {"Fuerza": "Cada punto por encima de 10 suma un 5 % al daño de las armas y aptitudes que dependen de Fuerza: espadas, hachas y mazas. También te deja cargar más peso y mover objetos más pesados, y es el requisito de las armaduras pesadas.", "Pericia": "Cada punto por encima de 10 suma un 5 % al daño de las armas y aptitudes que dependen de Pericia: dagas, lanzas, arcos y ballestas. También es el requisito de las armaduras de cuero.", "Inteligencia": "Cada punto por encima de 10 suma un 5 % al daño de bastones, varitas y hechizos. También es el requisito de las túnicas, que son las que más armadura mágica dan.", "Constitución": "Cada punto por encima de 10 suma un 7 % a la vitalidad máxima. También es el requisito de los escudos. No aumenta ni la armadura física ni la mágica.", "Memoria": "Cada punto da un hueco más para tener aptitudes preparadas. Las más potentes ocupan dos o tres huecos. No aumenta el daño.", "Astucia": "Cada punto suma 1 de iniciativa (actúas antes) y un 1 % de probabilidad de crítico. También ayuda a descubrir trampas y tesoros enterrados.", "Contienda": "Cada punto suma un 5 % a todo el daño físico que haces, con cualquier arma. Además, permite aprender las aptitudes de guerrero, como los golpes que derriban.", "A dos manos": "Con un arma a dos manos, cada punto suma un 5 % de daño y un 5 % al multiplicador de los críticos.", "Perseverancia": "Al recuperarte de un aturdimiento o congelación recuperas un 5 % de armadura mágica por punto. Al recuperarte de un derribo o petrificación, un 5 % de armadura física por punto.", "Canalla": "Cada punto suma un 5 % al multiplicador de los críticos y algo de velocidad de movimiento. Además, permite aprender aptitudes de pícaro, como Adrenalina.", "Hidrosofista": "Cada punto suma un 5 % al daño de agua, a la vitalidad que curas y a la armadura mágica que devuelves. Permite aprender hechizos de agua, hielo y curación.", "Geomante": "Cada punto suma un 5 % al daño de tierra y veneno y a la armadura física que devuelves. Permite aprender hechizos de tierra, aceite y veneno.", "Aeroteúrgo": "Cada punto suma un 5 % al daño de aire, que es el de los rayos. Permite aprender hechizos eléctricos y de teletransporte.", "Oportunista": "Si un enemigo que tienes al lado intenta alejarse, le das un golpe gratis, sin gastar puntos de acción. Funciona una vez por ronda y solo con armas cuerpo a cuerpo.", "Amigo de los animales": "Permite hablar con los animales.", "Verdugo": "Al matar a un enemigo recibes 2 puntos de acción, una vez por turno. Pide Contienda 1 y no se puede combinar con Pilla pilla.", "Pilla pilla": "Cada turno puedes moverte gratis la distancia que costaría 1 punto de acción. Pide Canalla 1 y no se puede combinar con Verdugo.", "Afinidad elemental": "Los hechizos cuestan 1 punto de acción menos (mínimo 1) si pisas una superficie de su mismo elemento.", "Nemotécnico": "Da 3 puntos de Memoria de golpe, es decir, 3 huecos más para aptitudes.", "Persuasión": "Aumenta tus opciones de convencer a los personajes en los diálogos. Solo cuenta la de quien está hablando.", "Robo": "Permite abrir cerraduras más difíciles y robar de los bolsillos objetos de más valor y más peso.", "Sigilo": "Reduce el campo de visión de los demás cuando vas agachado, así que cuesta más que te descubran.", "Sabio": "Permite identificar objetos mágicos y ver las resistencias y estadísticas de los enemigos al examinarlos.", "Negociar": "Mejora los precios con los mercaderes: compras más barato y vendes más caro.", "Amuleto de la suerte": "Da una probabilidad de encontrar tesoro extra al abrir cofres, barriles y otros contenedores. Cuenta la de quien lo abre.", "A tu gusto": "Aquí ya tienes lo importante. Puedes elegir el talento que mejor vaya con tu forma de jugar."};
+  const W = {"ifan": {"Fuerza": "Es tu fuente de daño principal. Mete aquí casi todos los puntos: cuanto antes rompas la armadura física, antes podrás derribar.", "Constitución": "Vas en primera línea y recibes más golpes que nadie. Con unos pocos puntos basta: matar antes protege más que tener mucha vida.", "Memoria": "Sube solo lo justo cuando no te quepa una aptitud que quieras llevar. Un caballero necesita pocas.", "Contienda": "Todo tu daño es físico, así que mejora cada golpe. Se multiplica con la Fuerza, y por eso va antes que A dos manos.", "A dos manos": "Cuando Contienda esté al máximo, es lo siguiente que más daño te da con el espadón.", "Perseverancia": "Te ayuda a no encadenar un derribo tras otro. Es defensa, no daño: déjala para cuando te sobren puntos.", "Oportunista": "Los enemigos que tengas pegados reciben un golpe gratis si huyen. Ya viene con la clase Caballero, no gastas nada.", "Amigo de los animales": "Eres quien lleva las conversaciones, así que lo aprovechas tú. Los animales dan misiones, pistas y experiencia que te perderías.", "Verdugo": "Pegas fuerte y rematas a menudo. Esos 2 puntos de acción suelen ser otro ataque o llegar al siguiente enemigo.", "A tu gusto": "Mi propuesta es Salud de hierro: suma un 3 % de vitalidad por cada punto de Contienda, y tú la tendrás al máximo.", "Persuasión": "Eres el protagonista y sueles hablar tú. Te abre salidas sin combate y mejores resultados en muchas misiones."}, "sebille": {"Pericia": "Es lo que hace daño con las dagas. Súbela primero y casi siempre.", "Astucia": "Te interesa sobre todo por la iniciativa: actuar antes. El crítico importa menos, porque las dagas por la espalda ya son siempre críticas.", "Constitución": "Un par de puntos solo si te matan demasiado. Tu mejor defensa es golpear y salir.", "Contienda 1": "Es el requisito de Verdugo, y ya empieza a subir tu daño físico.", "Canalla 2 o 3": "Te da Adrenalina y las aptitudes para colocarte a la espalda. La clase Pícaro ya empieza con 2 puntos.", "Contienda": "El daño de las dagas es físico, así que cada punto mejora todas tus puñaladas. Es lo que más rinde hasta llegar al máximo.", "Canalla": "Como las puñaladas por la espalda siempre son críticas, subir el daño crítico las mejora todas. Con Contienda al máximo, rinde más que Empuñar dos armas.", "Pilla pilla": "Te deja rodear al enemigo gratis para ponerte a su espalda. Ya viene con la clase Pícaro: aprovéchalo hasta que cambies a Verdugo.", "Oportunista": "Estás siempre pegada a los enemigos, así que consigues puñaladas gratis cuando intentan escapar.", "A tu gusto": "Mi propuesta es Salud de hierro: suma un 3 % de vitalidad por cada punto de Contienda y compensa que aguantes poco.", "Cambia Pilla pilla por Verdugo": "Sebille es quien más remata. Con Verdugo, cada muerte te devuelve 2 puntos de acción para ir a por el siguiente. Hasta tener el espejo no puedes cambiarlo.", "Robo": "Es la forma más rápida de conseguir dinero, libros y equipo al principio. Guarda la partida antes.", "Sigilo": "Hace más seguros los robos y te deja colocarte antes de empezar un combate."}, "bestia": {"Inteligencia": "Sube el daño de tus hechizos de agua y tierra, y te deja vestir túnicas mejores. Las curas dependen más de Hidrosofista que de esto.", "Memoria": "Un apoyo necesita tener a mano curas, armaduras, lluvia y control. Eres quien más huecos va a usar.", "Constitución": "Unos puntos para no caer el primero. Si muere quien cura, sufre todo el grupo.", "Hidrosofista": "Es la base de tu papel: mejora a la vez las curas, la armadura mágica que das y el daño de agua. Además, con Lluvia mojas a los enemigos para el Príncipe.", "Geomante": "Añade la otra mitad de la defensa: devolver armadura física a Ifan y a Sebille. Unos pocos puntos bastan.", "Afinidad elemental": "Tú mismo creas agua con Lluvia. Si la pisas, tus hechizos de agua salen más baratos. Cuidado: si el Príncipe electrifica ese charco, también te puede aturdir a ti.", "Nemotécnico": "Equivale a subir de nivel una vez y media solo para Memoria. Así puedes dedicar esos atributos a Inteligencia o Constitución.", "A tu gusto": "Mi propuesta es Armadura viviente: cada vez que te curas vitalidad, recuperas también parte de tu armadura mágica.", "Sabio": "Te ahorras pagar por identificar objetos y ves qué elemento resiste cada enemigo antes de gastar hechizos."}, "principe": {"Inteligencia": "Es tu fuente de daño principal: rayos y bastón dependen de ella. Súbela primero.", "Constitución": "Un mago de batalla se acerca a los enemigos, así que necesita aguantar más que un mago normal.", "Memoria": "Sube lo justo para que te quepan los rayos y un par de aptitudes de Contienda.", "Contienda 1": "Lo quieres por Verdugo y por los golpes que derriban. No mejora tus rayos. La clase Mago de batalla ya empieza con Contienda.", "Aeroteúrgo": "Es lo que hace que tus rayos quiten la armadura mágica deprisa. Los enemigos mojados por la Bestia reciben más daño de aire y se aturden más fácilmente.", "Contienda 2": "Solo te abre más aptitudes de guerrero para moverte y derribar. No sube tu daño mágico, así que no pases de ahí.", "Verdugo": "Los rayos que alcanzan a varios enemigos rematan con facilidad. La guía de Yuadny lo recomienda también para magos.", "Afinidad elemental": "Abarata tus rayos si pisas agua o sangre electrificada. Hazlo solo con armadura mágica: sin ella, te aturdes tú.", "A tu gusto": "Mi propuesta es Sortilegio salvaje: permite que los hechizos hagan críticos, algo que normalmente no pueden.", "Negociar": "Eres quien compra y vende. Junta aquí las ventas del botín de todo el grupo y ganarás bastante más oro.", "Amuleto de la suerte": "Es la alternativa si prefieres botín a mejores precios. Abre tú los contenedores para que cuente. Elige una de las dos, no repartas."}};
+  const B = {"Contienda 1": "Contienda", "Contienda 2": "Contienda", "Canalla 2 o 3": "Canalla", "Cambia Pilla pilla por Verdugo": "Verdugo"};
+  const N = { ifan: 'a Ifan', sebille: 'a Sebille', bestia: 'a Bestia', principe: 'al Príncipe Rojo' };
+  const tip = document.getElementById('tip'), sec = document.getElementById('grupo');
+  let cur = null, touch = false;
+  const hide = () => { if (cur) cur.classList.remove('on'); cur = null; tip.hidden = true; };
+  function open(el) {
+    if (el === cur) return;
+    hide(); cur = el; el.classList.add('on');
+    const k = el.dataset.tip, box = el.closest('.pj'), pj = box.dataset.pj;
+    tip.replaceChildren();
+    const add = (t, x) => { const n = document.createElement(t); n.textContent = x; tip.append(n); };
+    add('strong', k); add('h4', 'Qué hace'); add('p', Q[B[k] || k]); add('h4', 'Por qué ' + N[pj]); add('p', W[pj][k]);
+    tip.style.setProperty('--c', box.style.getPropertyValue('--c'));
+    tip.classList.toggle('sheet', touch || innerWidth < 600);
+    tip.hidden = false; tip.scrollTop = 0;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let y = r.bottom + 8;
+    if (y + h > innerHeight - 12) y = r.top - h - 8;
+    let x = r.left;
+    if (y < 12) { y = Math.max(12, Math.min(r.top, innerHeight - h - 12)); x = r.right + 8 + w < innerWidth ? r.right + 8 : r.left - w - 8; }
+    tip.style.left = Math.max(12, Math.min(x, innerWidth - w - 12)) + 'px';
+    tip.style.top = y + 'px';
+  }
+  document.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; }, true);
+  sec.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; touch = false; const el = e.target.closest('[data-tip]'); if (el) open(el); else hide(); });
+  sec.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  sec.addEventListener('focusin', e => { if (e.target.matches('.tp:focus-visible') && !touch) open(e.target.closest('[data-tip]')); });
+  sec.addEventListener('focusout', () => { if (!touch) hide(); });
+  document.addEventListener('click', e => {
+    const el = e.target.closest('#grupo [data-tip]');
+    if (el) { if (touch && el === cur) hide(); else open(el); }
+    else if (!e.target.closest('#tip')) hide();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  let mx = -1, my = -1;
+  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
+  addEventListener('scroll', () => {
+    if (touch || tip.classList.contains('sheet')) return;
+    hide();
+    const t = mx < 0 ? null : document.elementFromPoint(mx, my), el = t && t.closest('#grupo [data-tip]');
+    if (el) open(el);
+  }, { passive: true });
+  addEventListener('hashchange', hide);
+})();
+</script>
 <script src="../../assets/scenes.js"></script>
 <script src="../../assets/guide.js?v=20261222"></script>
 </body>
