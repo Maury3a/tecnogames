@@ -9,7 +9,7 @@
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/tg.css?v=20261226">
 </head>
-<body data-guide="divinity-original-sin-2-definitive-edition" data-title="Divinity: Original Sin 2 · Tecnogames" data-updated="20 de diciembre de 2026" data-total="7">
+<body data-guide="divinity-original-sin-2-definitive-edition" data-title="Divinity: Original Sin 2 · Tecnogames" data-updated="22 de diciembre de 2026" data-total="7">
 <header class="top">
   <button class="ib menu-btn" id="menu" aria-label="Índice de la guía" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brand" href="../../" aria-label="Tecnogames, inicio"><img class="mark" src="../../assets/marca.svg" alt="" width="36" height="36"><span class="wm" aria-hidden="true"><span class="w1">Tecno</span><span class="w2">games</span></span></a>
@@ -30,6 +30,7 @@
   </div>
   <nav class="tabs" aria-label="Secciones de la guía">
     <a href="#inicio" data-tab="inicio">Inicio</a>
+    <a href="#grupo" data-tab="grupo">Tu grupo</a>
     <a href="#cap1" data-tab="walk">Capítulos</a>
     <a href="#personajes" data-tab="personajes">Compañeros</a>
     <a href="#fuentes" data-tab="fuentes">Créditos</a>
@@ -54,6 +55,7 @@
 <figure class="hero"><div class="art" data-scene="dos-hub"></div><figcaption>Ilustración: Fuerte junto al mar al atardecer</figcaption></figure>
 <p><a class="cta" id="continue" href="#cap1" hidden>Seguir por <b>Capítulo 1</b></a></p>
 <div class="start-grid">
+  <a href="#grupo"><b>Tu grupo</b><span>Qué subir a cada personaje y en qué orden.</span></a>
   <a href="#cap1"><b>Empezar</b><span>Capítulo 1: el Buenviento y la huida del barco.</span></a>
   <a href="#cap2"><b>Fuerte del Júbilo</b><span>El capítulo más largo en decisiones: cómo escapar y quitarte el collar.</span></a>
   <a href="#personajes"><b>Compañeros</b><span>Quién es quién, qué clase les encaja y dónde reclutarlos.</span></a>
@@ -115,6 +117,106 @@
 
 <h3 id="inicio-primeras">Primeras aptitudes que merece la pena llevar</h3>
 <p>Al empezar tendrás acceso a una selección amplia. Estas son de las más recomendables para los primeros capítulos: <b>Paz de espíritu</b> (cuesta solo 1 punto de acción), <b>Tótem elemental</b>, <b>Conjurar reencarnado</b>, <b>Golpe de tentáculo</b> y <b>Cuernos de toro</b>. Hay muchas más; el apartado de clases te da una idea de qué escuela se combina con qué.</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="grupo" data-n="★" data-short="Tu grupo: qué subir" data-group="Comienzo" data-count="no">
+<style>
+#grupo .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+#grupo .flow div{flex:1 1 140px;border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+#grupo .flow b{display:block;font:800 17px Barlow,sans-serif}
+#grupo .flow small{color:var(--soft)}
+#grupo .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+#grupo .quick a{display:block;padding:12px;border-radius:10px;border-top:8px solid var(--c);background:var(--tint);text-decoration:none;font:800 18px Barlow,sans-serif}
+#grupo .quick a small{display:block;font:400 13px Inter,sans-serif;color:var(--soft)}
+#grupo .pj{border:2px solid var(--c);border-radius:14px;overflow:hidden;padding:0 14px 8px;margin:10px 0 24px}
+#grupo .pj-h{display:flex;gap:12px;align-items:center;background:var(--c);color:#fff;margin:0 -14px;padding:12px 14px}
+#grupo .pj-i{font-size:28px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#grupo .pj-h strong{display:block;font:800 24px/1.1 Barlow,sans-serif}
+#grupo .pj-h em{font-style:normal}
+#grupo .pj-l{font:800 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin:16px 0 6px}
+#grupo .ar-r{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:10px;align-items:center;margin:4px 0;font-weight:700}
+#grupo .ar-r i{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:260px}
+#grupo .ar-r b{height:12px;border-radius:3px;background:var(--line)}
+#grupo .m1 b:nth-child(-n+1),#grupo .m2 b:nth-child(-n+2),#grupo .m3 b{background:var(--c)}
+#grupo ol.ruta,#grupo ol.tal{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;counter-reset:p}
+#grupo .ruta li,#grupo .tal li{margin:0;position:relative;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--tint);line-height:1.25}
+#grupo .ruta li{counter-increment:p;flex:1 1 130px}
+#grupo .ruta li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:800 14px Barlow,sans-serif;margin-bottom:4px}
+#grupo .ruta b,#grupo .tal b{display:block}
+#grupo .ruta small{color:var(--soft);font-size:13px}
+#grupo .tal li{flex:1 1 120px;text-align:center}
+#grupo .tal span{display:inline-block;background:var(--c);color:#fff;border-radius:4px;padding:0 8px;font:800 13px Barlow,sans-serif;margin-bottom:4px}
+#grupo .civ{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#grupo .civ span{border:2px solid var(--c);border-radius:99px;padding:2px 12px;font-weight:700}
+#grupo .pj-n{font-size:15px;color:var(--soft);margin:12px 0 6px}
+</style>
+<div class="wrap">
+<header class="chead">
+<p class="kick">Tu grupo</p>
+<h2>Qué subir y en qué orden</h2>
+<p class="sum">Ifan caballero, Sebille pícara, Bestia de apoyo y el Príncipe Rojo de mago de batalla. Sin spoilers de la historia.</p>
+</header>
+<div class="walk">
+<h3 id="grupo-resumen">El grupo de un vistazo</h3>
+<div class="quick">
+<a href="#grupo-ifan" style="--c:#b3261e">⚔️ Ifan<small>Daño físico · cuerpo a cuerpo</small></a>
+<a href="#grupo-sebille" style="--c:#6b3fa0">🗡️ Sebille<small>Daño físico · puñaladas</small></a>
+<a href="#grupo-bestia" style="--c:#1f6f8b">💧 Bestia<small>Magia · curar y proteger</small></a>
+<a href="#grupo-principe" style="--c:#c25e00">⚡ Príncipe Rojo<small>Magia · aturdir</small></a>
+</div>
+<p><b>Puntos que ganas:</b> al subir de nivel, atributos (2) y aptitud de combate (1); aptitud civil en los niveles 2, 6, 10…; talento en los niveles 3, 8, 13 y 18.</p>
+<h3 id="grupo-combo">El combo de cada pelea</h3>
+<div class="flow">
+<div><b>1. Bestia</b><small>Lluvia: moja a los enemigos</small></div>
+<div><b>2. Príncipe</b><small>Electricidad: quita armadura mágica y aturde</small></div>
+<div><b>3. Ifan</b><small>Rompe armadura física y derriba</small></div>
+<div><b>4. Sebille</b><small>Remata por la espalda</small></div>
+</div>
+<p>El orden real de turnos depende de la iniciativa. Cada estado solo entra cuando has quitado la armadura que lo bloquea.</p>
+
+<h3 id="grupo-ifan">Ifan · Caballero (tú)</h3>
+<div class="pj" style="--c:#b3261e">
+<div class="pj-h"><span class="pj-i" aria-hidden="true">⚔️</span><div><strong>Ifan</strong><em>Caballero (tú)</em></div></div>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Fuerza</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Memoria</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Contienda</b><small>hasta el máximo</small></li><li><b>A dos manos</b><small>después</small></li><li><b>Perseverancia</b><small>al final</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Inicio</span><b>Oportunista</b></li><li><span>Nv 3</span><b>Amigo de los animales</b></li><li><span>Nv 8</span><b>Verdugo</b></li><li><span>Nv 13</span><b>A tu gusto</b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span>Persuasión</span></p>
+<p class="pj-n">Lleva las conversaciones y es quien habla con los animales.</p>
+</div>
+
+<h3 id="grupo-sebille">Sebille · Pícara</h3>
+<div class="pj" style="--c:#6b3fa0">
+<div class="pj-h"><span class="pj-i" aria-hidden="true">🗡️</span><div><strong>Sebille</strong><em>Pícara</em></div></div>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Pericia</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Astucia</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Contienda 1</b><small>abre Verdugo</small></li><li><b>Canalla 2 o 3</b><small>Adrenalina</small></li><li><b>Contienda</b><small>hasta el máximo</small></li><li><b>Empuñar dos armas</b><small>después</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Inicio</span><b>Pilla pilla</b></li><li><span>Nv 3</span><b>Oportunista</b></li><li><span>Espejo</span><b>Cambia Pilla pilla por Verdugo</b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span>Robo</span><span>Sigilo</span></p>
+<p class="pj-n">Dos dagas y siempre por la espalda. La clase Pícaro empieza con Pilla pilla, que no se puede combinar con Verdugo. Cuando tengas el espejo para redistribuir puntos (en la Lady Vengeance), haz el cambio.</p>
+</div>
+
+<h3 id="grupo-bestia">Bestia · Mago de apoyo</h3>
+<div class="pj" style="--c:#1f6f8b">
+<div class="pj-h"><span class="pj-i" aria-hidden="true">💧</span><div><strong>Bestia</strong><em>Mago de apoyo</em></div></div>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Inteligencia</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Memoria</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Hidrosofista</b><small>curar y armadura mágica</small></li><li><b>Geomante</b><small>armadura física</small></li><li><b>Hidrosofista</b><small>seguir subiendo</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Nv 3</span><b>Afinidad elemental</b></li><li><span>Nv 8</span><b>Nemotécnico</b></li><li><span>Nv 13</span><b>A tu gusto</b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span>Sabio</span></p>
+<p class="pj-n">Primero moja a los enemigos; el Príncipe los electrocuta después.</p>
+</div>
+
+<h3 id="grupo-principe">Príncipe Rojo · Mago de batalla</h3>
+<div class="pj" style="--c:#c25e00">
+<div class="pj-h"><span class="pj-i" aria-hidden="true">⚡</span><div><strong>Príncipe Rojo</strong><em>Mago de batalla</em></div></div>
+<p class="pj-l">Atributos (más barras = sube antes)</p><div class="attr"><div class="ar-r"><span>Inteligencia</span><i class="m3" role="img" aria-label="Prioridad 3 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Constitución</span><i class="m2" role="img" aria-label="Prioridad 2 de 3"><b></b><b></b><b></b></i></div><div class="ar-r"><span>Memoria</span><i class="m1" role="img" aria-label="Prioridad 1 de 3"><b></b><b></b><b></b></i></div></div>
+<p class="pj-l">Aptitudes de combate, en este orden</p><ol class="ruta"><li><b>Contienda 1</b><small>abre Verdugo</small></li><li><b>Aeroteúrgo</b><small>principal</small></li><li><b>Contienda 2</b><small>opcional</small></li></ol>
+<p class="pj-l">Talentos por nivel</p><ol class="tal"><li><span>Nv 3</span><b>Verdugo</b></li><li><span>Nv 8</span><b>Afinidad elemental</b></li><li><span>Nv 13</span><b>A tu gusto</b></li></ol>
+<p class="pj-l">Aptitud civil</p><p class="civ"><span>Negociar o Amuleto de la suerte</span></p>
+<p class="pj-n">Aturde a los mojados que no tengan armadura mágica.</p>
+</div>
+
+<aside class="box"><p class="lab">Adrenalina para todos</p><p>Con 1 punto en <b>Canalla</b> puedes aprender <b>Adrenalina</b> (2 puntos de acción ahora, 2 menos el turno siguiente). Cuando vayas sobrado de puntos, dáselo también a Ifan, Bestia y el Príncipe.</p></aside>
 </div>
 </div>
 </section>
@@ -505,7 +607,7 @@
 <h3 id="clases-lista">Las clases</h3>
 <p>Clérigo, Conjurador, Encantador, Luchador, Inquisidor, Caballero, Metamorfo, Explorador, Pícaro, Filo Sombrío, Montaraz, Brujo, Mago y Mago de batalla. Una clase es solo un punto de partida: más adelante puedes redistribuir lo que quieras.</p>
 <h3 id="clases-atributos">Atributos</h3>
-<p><b>Fuerza</b>, <b>Pericia</b>, <b>Inteligencia</b>, <b>Constitución</b>, <b>Memoria</b> e <b>Ingenio</b>.</p>
+<p><b>Fuerza</b>, <b>Pericia</b>, <b>Inteligencia</b>, <b>Constitución</b>, <b>Memoria</b> y <b>Astucia</b>.</p>
 <h3 id="clases-escuelas">Escuelas de combate</h3>
 <ul>
 <li><b>Aptitudes de armas:</b> A una mano, A dos manos, A distancia y Empuñar dos armas.</li>
@@ -591,6 +693,7 @@
 <ul>
 <li><a href="https://www.gamepressure.com/originalsinii/">Gamepressure · Divinity: Original Sin 2 Guide</a> (estructura de capítulos, misiones, decisiones y cifras).</li>
 <li><a href="https://divinityoriginalsin.wiki.gg/es/">Divinity: Original Sin Wiki en español</a> (nombres de clases, aptitudes, estados, objetos, personajes y misiones tal como aparecen en el juego en español).</li>
+<li>Apartado «Tu grupo»: recomendaciones propias, cotejadas con la guía <em>Tactician / Honour Mode Walkthrough</em> de Yuadny.</li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2495041503">Guía de logros de Steam en español</a> (nombre de la Isla sin Nombre).</li>
 </ul>
 <h3 id="fuentes-nombres">Nombres que no hemos podido confirmar</h3>
@@ -625,6 +728,6 @@
 </div>
 <footer class="gfoot">Tecnogames · Guía de fans sin afiliación con Larian Studios. Divinity y Original Sin son marcas de sus respectivos propietarios.</footer>
 <script src="../../assets/scenes.js"></script>
-<script src="../../assets/guide.js"></script>
+<script src="../../assets/guide.js?v=20261222"></script>
 </body>
 </html>

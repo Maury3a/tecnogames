@@ -192,7 +192,7 @@
       current = ch;
       if (window.TGPaint) window.TGPaint(ch);
       shots(ch); buildJump(ch);
-      const tab = ch.id === 'inicio' ? 'inicio' : ch.id === 'personajes' ? 'personajes' : ch.id === 'fuentes' ? 'fuentes' : 'walk';
+      const tab = ch.id === 'inicio' ? 'inicio' : ch.id === 'grupo' ? 'grupo' : ch.id === 'personajes' ? 'personajes' : ch.id === 'fuentes' ? 'fuentes' : 'walk';
       document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
       if (crumb) crumb.textContent = ch.dataset.short || ch.querySelector('h2').textContent;
       document.title = (ch === chapters[0] ? '' : (ch.dataset.short || '') + ' · ') + (body.dataset.title || document.title);
