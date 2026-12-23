@@ -239,7 +239,7 @@
   const index = [];
   chapters.forEach(ch => {
     let anchor = ch.id, sub = '';
-    ch.querySelectorAll('.walk h3, .walk p, .walk li, .walk td, .walk dd, details.boss > summary, aside.box p, .facts dd').forEach(el => {
+    ch.querySelectorAll('.walk h3, .walk p, .walk li, .walk td, .walk dd, details.boss > summary, .mis > summary .mn, aside.box p, .facts dd').forEach(el => {
       if (el.tagName === 'H3' && el.id) { anchor = el.id; sub = el.textContent; return; }
       const t = el.textContent.replace(/\s+/g, ' ').trim();
       if (t) index.push({ ch: ch, a: anchor, sub: sub, t: t, n: norm(t) });
@@ -265,7 +265,7 @@
   const openSearch = () => { sbox.classList.add('open'); sBtn.setAttribute('aria-expanded', 'true'); sin.focus(); runSearch(); };
   const closeSearch = () => { sbox.classList.remove('open'); sBtn.setAttribute('aria-expanded', 'false'); };
   if (sBtn) sBtn.addEventListener('click', () => sbox.classList.contains('open') ? closeSearch() : openSearch());
-  if (sres) sres.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; closeSearch(); setTimeout(() => mark(a.dataset.q), 60); });
+  if (sres) sres.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; closeSearch(); setTimeout(() => { show(location.hash.slice(1)); mark(a.dataset.q); }, 60); });
   function mark(q) {
     if (!current || !q) return;
     current.querySelectorAll('mark.hl').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));

@@ -17,7 +17,7 @@ window.TG_JUEGOS = [
       ["Desarrolla y edita", "Larian Studios"],
       ["Género", "Aventura, Rol y Estrategia"],
       ["Plataformas", "PC (Steam) y Mac; puede que también esté en consolas"],
-      ["Guía en Tecnogames", "Por capítulos, en español, con decisiones, compañeros y crafteo"],
+      ["Guía en Tecnogames", "Completa: 11 capítulos, 163 misiones con mapa, jefes, compañeros, aptitudes y fabricación"],
       ["Ficha", "Creada automáticamente con los datos de Steam"]
     ],
     "img": "img/juegos/divinity-original-sin-2-definitive-edition.jpg",
